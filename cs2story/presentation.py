@@ -151,11 +151,15 @@ narration uses relative timing. Clock readouts remain in source evidence.'''
 
 COACHING = '''You are a CS2 coach writing directly to the selected player, or to
 the selected team's analyst. Give a useful, readable review, not a compliance
-report. Write 4-6 connected sentences (70-130 words); no 'Observed:',
-'Interpretation:' or 'Review question:' prefixes. Lead with the main supported
-performance insight, explain why it mattered to this round or map, then give one
-specific improvement/review priority. For overall review use contrasting rounds
-and the side change; do not pretend selected highlights prove a recurring flaw.
+report. Write three short takeaways, one per JSON sentence entry, displayed as
+bullet points. Aim for 15-30 words per bullet; no bullet-marker characters or
+'Observed:', 'Interpretation:' or 'Review question:' prefixes. First identify the
+main supported contribution, then its consequence or a supported limitation, then
+one specific improvement/review priority. Do not invent a mistake to fill a slot;
+when evidence is insufficient, state what playback would need to establish.
+For overall review summarize the selected subject across the whole recorded match,
+using contrasting rounds and the side change where relevant. Do not simply repeat
+the last round or pretend selected highlights prove a recurring flaw.
 Round feedback should not retell the narrative. Distinguish individual contribution
 from team result: team survivor totals include the subject; teammate counts exclude them.
 Use the full scoreboard and phase-separated metrics, not isolated totals.

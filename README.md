@@ -16,7 +16,7 @@ Raw demos, normalized professional-demo data, generated output and credentials a
 
 ## Read the current output
 
-Start the server and open http://127.0.0.1:8000/?example=current. **Read Vitality–Spirit · Nuke** opens the saved professional example without another API call: a scene-setting introduction, both team rosters, all 18 rounds opening on ZywOo’s action and closing with the team outcome, and a closing conclusion. Read straight through; no round selector is required. Evidence and player/team coaching expand on demand.
+Start the server and open http://127.0.0.1:8000/?example=current. **Read Vitality–Spirit · Nuke** opens the saved professional example without another API call: a scene-setting introduction, both team rosters, all 18 rounds opening on ZywOo’s action and closing with the team outcome, and a closing conclusion. Read straight through; no round selector is required. Player/team coaching appears as visible bullets below each round and in an overall match review. Evidence expands on demand.
 
 ```bash
 .venv/bin/python -m cs2story.cli serve --port 8000
@@ -48,7 +48,7 @@ The browser requires an OpenAI key in the project's `.env`; credentials stay on 
 
 Evidence references open a readable source-record view: player names, recorded sides and locations, weapon, round/tick and phase where available. Passage phase and event phase remain separate (an after-death contribution can occur during a live round). Missing fields remain unrecorded, and raw source data stays available in the same dialog. This is a display of evidence, not a tactical diagnosis or substitute narrative.
 
-The offline evidence-reader checks run with `node --test tests/evidence.test.cjs`. The Python test suite runs them too when Node.js is on PATH; otherwise it reports an explicit skip. They do not call model APIs.
+The offline evidence-reader checks run with `node --test tests/evidence.test.cjs tests/coaching.test.cjs`. The Python test suite runs them too when Node.js is on PATH; otherwise it reports an explicit skip. They do not call model APIs.
 
 ```bash
 .venv/bin/python -m cs2story.cli parse match.dem --out output/match.json
@@ -77,6 +77,8 @@ CS2_GENERATION_WORKERS=3
 ```
 
 Generation uses a bounded output budget (10,000 tokens by default per request) and retries with specific correction instructions. Whole-passage review receives shared context and all selected section facts. Structural checks retain evidence IDs, required decisive actions, bounded passage length and explicit life phases. Numerical/semantic claims and readability are reviewed against the passage, not through isolated keyword rejection.
+
+Coaching is requested as three short, source-linked takeaways per subject: contribution, consequence or limitation, and a concrete review priority. Round takeaways appear below each round; overall takeaways summarize the whole recorded match. Existing reviewed entries display as bullets without truncation or rewriting, so older reports may have longer lists. The browser text export includes these lists. If coaching was not generated, the reader says so instead of substituting a diagnosis.
 
 Coaching may cite measured durations to identify playback review windows; the factual reviewer checks their values and endpoints. Cinematic story prose keeps relative timing. Coaching retries retain earlier correction instructions for unresolved subjects.
 

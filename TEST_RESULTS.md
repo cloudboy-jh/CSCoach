@@ -1,3 +1,11 @@
+## Visible round and overall coaching bullets — 2026-10-09
+
+Final suite: **117 passed, 6 skipped** with the existing deprecation warning. The six missing-fixture skips are unchanged. The Python UI check now runs nine offline JavaScript tests, including three new cases for visible round/overall lists, scope isolation, unchanged reviewed wording/citations, missing-coaching behavior and browser Markdown export order.
+
+The reader displays each existing reviewed feedback entry as a bullet under its round or in the overall match review. Player and team subjects remain separate; source inspection remains expandable. New analyst instructions request three concise takeaways with a conditional, concrete review priority, and the reviewer accepts standalone bullet structure while retaining factual checks. Existing output is neither shortened nor regenerated. The bullet count/length is generation guidance, not a claim that older reports contain exactly three short bullets.
+
+Visually checked the actual rendering functions and styles in a clearly labeled synthetic layout preview, including round and overall panels. This is UI verification, not a new generated match report. No paid calls were made; fresh model adherence/readability is unverified. The separate whole-match article mode remains available.
+
 ## Coaching duration validation and retry history — 2026-10-09
 
 Baseline **111 passed, 6 skipped**; final **117 passed, 6 skipped** using the project `.venv`. The same missing demo/normalized fixtures account for the skips; the existing Starlette/httpx warning remains.

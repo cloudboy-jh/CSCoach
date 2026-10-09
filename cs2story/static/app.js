@@ -50,7 +50,7 @@ function render() {
   const selectedTeams = [...new Set(c.roster.filter(p=>selected.has(p.id)).map(p=>c.teams[p.team]))];
   $('perspective-label').textContent = 'FOLLOWING ' + report.title.split(' — ')[0] + ' · ' + selectedTeams.join(' & ');
   $('scenes').replaceChildren(...report.rounds.map(scene));
-  $('overall-feedback').replaceChildren(feedbackPanel(report.feedback.overall,'Overall performance review'));
+  $('overall-feedback').replaceChildren(feedbackPanel(report.feedback.overall,'Overall match review'));
   $('conclusion').textContent = report.conclusion || '';
   $('conclusion-section').hidden = !report.conclusion;
   $('conclusion-evidence').replaceChildren(...(report.conclusion_narrative ? [traceFacts(report.conclusion_narrative)] : []));
@@ -85,7 +85,7 @@ function scene(r) {
     details.append(list); article.append(details); root.append(article);
   }
   root.append(node('p',r.team_story,'team-story round-ending'),traceFacts(r.team_narrative));
-  root.append(feedbackPanel(report.feedback.rounds.filter(f=>f.round===r.round),'Round '+r.round+' performance review'));
+  root.append(feedbackPanel(report.feedback.rounds.filter(f=>f.round===r.round),'Round '+r.round+' takeaways'));
   return root;
 }
 $('close-dialog').onclick = () => $('evidence-dialog').close();
@@ -96,7 +96,8 @@ function readingText() {
   const lines=[`# ${Object.values(report.match_context.teams).join(' vs ')}`,'',...settingLines(),'',report.opening || ''];
   for(const [id,name] of Object.entries(report.match_context.teams)) lines.push('',`### ${name}`,report.match_context.roster.filter(p=>p.team===id).map(p=>p.name).join(' · '));
   lines.push('',`Following ${report.title.split(' — ')[0]}`);
-  for(const r of report.rounds) { lines.push('',`## Round ${r.round}`); for(const l of r.lives) lines.push('',`### ${l.player} · ${l.status.replaceAll('_',' ')}`,'',l.text); lines.push('',r.team_story); }
+  for(const r of report.rounds) { lines.push('',`## Round ${r.round}`); for(const l of r.lives) lines.push('',`### ${l.player} · ${l.status.replaceAll('_',' ')}`,'',l.text); lines.push('',r.team_story,...feedbackText(report.feedback.rounds.filter(f=>f.round===r.round),'Round '+r.round+' takeaways')); }
+  lines.push(...feedbackText(report.feedback.overall,'Overall match review'));
   lines.push('','## Conclusion','',report.conclusion || '');
   return lines.join('\n');
 }
@@ -135,13 +136,26 @@ function traceFacts(facts, sourceFacts = null, evidenceStore = report?.evidence 
   return details;
 }
 function feedbackPanel(entries, title) {
-  const panel = node('details', null, 'notes performance-review'); panel.append(node('summary', title));
+  const panel = node('section', null, 'performance-review'); panel.append(node('h3', title));
   for (const entry of entries) {
-    if (!entry.narrative) continue;
-    panel.append(node('h3',entry.subject), node('p',entry.text), traceFacts(entry.narrative, [...(entry.analysis_facts || []), ...(report.presentation_facts || []), ...report.summary_facts, {id:'metrics:' + entry.subject_type + ':' + entry.subject_id, ...entry.observation}]));
+    if (!entry.narrative?.length) continue;
+    const subject = node('section', null, 'coaching-subject');
+    subject.append(node('h4',entry.subject + (entry.subject_type === 'team' ? ' · Team' : ' · Player')));
+    const bullets = node('ul', null, 'coaching-bullets');
+    for (const point of entry.narrative) bullets.append(node('li',point.text));
+    subject.append(bullets, traceFacts(entry.narrative, [...(entry.analysis_facts || []), ...(report.presentation_facts || []), ...report.summary_facts, {id:'metrics:' + entry.subject_type + ':' + entry.subject_id, ...entry.observation}]));
+    panel.append(subject);
   }
-  if (!entries.some(entry=>entry.narrative)) panel.append(node('p','Generate a performance review to read the analysis.'));
+  if (!entries.some(entry=>entry.narrative?.length)) panel.append(node('p','Coaching was not generated for this report. Enable “Include player and team performance review” when generating to include takeaways.','coaching-empty'));
   return panel;
+}
+function feedbackText(entries, title) {
+  const available = entries.filter(entry=>entry.narrative?.length);
+  if (!available.length) return [];
+  return ['', '### '+title, ...available.flatMap(entry=>[
+    '', '**'+entry.subject+(entry.subject_type === 'team' ? ' · Team' : ' · Player')+'**', '',
+    ...entry.narrative.map(point=>'- '+point.text)
+  ])];
 }
 
 

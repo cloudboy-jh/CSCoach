@@ -181,6 +181,8 @@ def _review(model, key, section, sentences):
              "cited_facts": [{**{k: v for k, v in facts[fid].items() if k != 'evidence_ids'}, "position_sample": any(ref.startswith("s:") for ref in facts[fid]["evidence_ids"])} for fid in sentence["fact_ids"]]}
             for i, sentence in enumerate(sentences)]
     instructions = AUDIT if section.get("contract_version") == 2 else REVIEW_INSTRUCTIONS
+    if section['kind'] == 'feedback' and section.get('contract_version') == 2:
+        instructions += '\nFeedback entries are displayed as short standalone bullet points, not a prose paragraph. Do not require paragraph transitions, an introduction or a narrative recap. Check each bullet against its citations and the full subject/round or match context. Preserve conditional review questions and reject invented tactical diagnoses.'
     if section['kind'] == 'feedback' and section.get('contract_version') != 2:
         instructions += '\nFor performance feedback, accept explicitly labelled Interpretation only when it follows directly from cited results. Review question is a conditional suggestion to inspect playback, not an assertion that a tactical mistake occurred. Reject invented positions, intent, available support, economy or counterfactual outcomes.'
         instructions += '\nThe tactical_reference supplies conditional review criteria, never evidence of an observed action. Accept an explicitly conditional playback question using applicable criteria, but reject claims that missing visibility, aim, support, map control or communication were observed. Respect uncovered map/mode coverage and principle exceptions.'
