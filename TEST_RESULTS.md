@@ -1,3 +1,11 @@
+## Player narrative phase repair — 2026-10-09
+
+Windows baseline: **104 passed, 6 skipped**. After the fix: **111 passed, 6 skipped**, with the existing Starlette/httpx deprecation warning. All six skips are missing public/professional demo or normalized fixtures, not test failures. Commands used the project's `.venv` interpreter.
+
+A personal-demo round-nine generation exhausted its three attempts: two drafts cited live damage in after-death entries; the middle draft passed structural validation but the model reviewer objected to repeated phase labels that the validator requires. Writer and reviewer now receive the same explicit life-phase contract. Mandatory prefixes remain on every deferred entry; same-phase sentences can share an entry. Earlier live actions must be established with live citations before referring back to them after death. Phase-mismatch errors identify the sentence and conflicting fact IDs/phases and provide correction guidance.
+
+Seven offline regression cases cover separate hit/assist citations, required labels, phase order, death status, actual post-round evidence, unknown references, and the complete retry/review path with a mocked provider. Source facts and the original report remain unchanged. Replaying the three saved real drafts still rejects the two mixed-phase candidates and accepts the structurally valid candidate. No paid generation or new semantic-model review was performed; model adherence and full-output readability on a fresh run remain unverified. Rejected prose was not published or substituted into a report.
+
 ## Closing win/loss/improvement summaries — 2026-10-02
 
 Baseline **107 passed**; final **109 passed**, with the existing Starlette/httpx warning. JavaScript syntax check passes. Added generation of exactly three short, sourced bullets each for win reasons, loss reasons and losing-team improvement priorities. The approved article remains unchanged. Closing validation and factual audit run before a complete review is returned; rejected summaries cannot trigger a rewrite of the approved article or be returned as partial output. Tests cover list sizes, evidence, Markdown reading order, unresolved-result headings and transactional audit rejection.
