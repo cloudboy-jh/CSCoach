@@ -79,7 +79,7 @@ function scene(r) {
     const list = node('ol');
     for (const fact of life.facts) {
       const li = node('li'); const button = node('button',fact.text);
-      button.onclick = () => { $('evidence-text').textContent=fact.text; $('evidence-data').textContent=JSON.stringify({fact_id:fact.id,phase:fact.phase,evidence:fact.evidence_ids.map(id=>report.evidence[id])},null,2); $('evidence-dialog').showModal(); };
+      button.onclick = () => showEvidence(fact.text, {fact_id:fact.id,phase:fact.phase,evidence:fact.evidence_ids.map(id=>({id,...report.evidence[id]}))}, report.match_context, fact.phase);
       li.append(button); list.append(li);
     }
     details.append(list); article.append(details); root.append(article);
@@ -105,15 +105,30 @@ $('download-md').onclick = () => download(reviewActive ? reviewReadingText() : r
 $('writer').onchange = () => { $('model-controls').hidden = $('writer').value !== 'openai'; };
 api('/api/writer-config').then(c => { $('model').value = c.model; $('writer').options[0].disabled = !c.openai_available; }).catch(() => {});
 if (new URLSearchParams(location.search).get('example') === 'current') $('professional').click();
-function traceFacts(facts, sourceFacts = null, evidenceStore = report?.evidence || {}) {
+function showEvidence(text, payload, context, phase) {
+  $('evidence-text').textContent = text;
+  $('evidence-phase').textContent = phase ? 'Passage phase: ' + phase.replaceAll('_',' ') : '';
+  $('evidence-preview-note').textContent = payload.preview_note || '';
+  $('evidence-records').replaceChildren(...payload.evidence.map(record => {
+    const summary = CS2Evidence.summarize(record.id, Object.keys(record).length > 1 ? record : null, context?.roster, context?.teams);
+    const card = node('section', null, 'evidence-record');
+    card.append(node('h4', summary.title));
+    const fields = node('dl');
+    for (const [label, value] of summary.fields) fields.append(node('dt', label), node('dd', value));
+    card.append(fields); return card;
+  }));
+  $('evidence-data').textContent = JSON.stringify(payload,null,2);
+  $('evidence-raw').open = false;
+  $('evidence-dialog').showModal();
+}
+function traceFacts(facts, sourceFacts = null, evidenceStore = report?.evidence || {}, context = report?.match_context) {
   const details = node('details', null, 'fact-details');
   details.append(node('summary', `Inspect evidence · ${facts.length} observations`));
   for (const fact of facts) {
     const button = node('button', fact.text);
     button.onclick = () => {
-      $('evidence-text').textContent = fact.text;
-      const facts = sourceFacts || (report.presentation_facts || []).concat(report.feedback.rounds.concat(report.feedback.overall).flatMap(e=>e.analysis_facts || []), report.summary_facts).concat(...report.rounds.map(r=>r.context_facts.concat(...r.lives.map(l=>l.facts)))); $('evidence-data').textContent = JSON.stringify({fact_ids:fact.fact_ids, facts:fact.fact_ids ? (sourceFacts || facts).filter(f=>fact.fact_ids.includes(f.id)).map(f=>({...f,evidence_count:f.evidence_ids?.length,evidence_ids:f.evidence_ids?.slice(0,25)})) : [], evidence_count:fact.evidence_ids.length, evidence_ids:fact.evidence_ids.slice(0,25), preview_note:fact.evidence_ids.length>25 ? 'Showing the first 25 source records. The complete evidence is retained in the evidence export.' : null, evidence:fact.evidence_ids.slice(0,25).map(id=>({id,...evidenceStore[id]}))},null,2);
-      $('evidence-dialog').showModal();
+      const facts = sourceFacts || (report.presentation_facts || []).concat(report.feedback.rounds.concat(report.feedback.overall).flatMap(e=>e.analysis_facts || []), report.summary_facts).concat(...report.rounds.map(r=>r.context_facts.concat(...r.lives.map(l=>l.facts))));
+      showEvidence(fact.text, {fact_ids:fact.fact_ids, facts:fact.fact_ids ? facts.filter(f=>fact.fact_ids.includes(f.id)).map(f=>({...f,evidence_count:f.evidence_ids?.length,evidence_ids:f.evidence_ids?.slice(0,25)})) : [], evidence_count:fact.evidence_ids.length, evidence_ids:fact.evidence_ids.slice(0,25), preview_note:fact.evidence_ids.length>25 ? 'Showing the first 25 source records. The complete evidence is retained in the evidence export.' : null, evidence:fact.evidence_ids.slice(0,25).map(id=>({id,...evidenceStore[id]}))}, context, fact.phase);
     };
     details.append(button);
   }
@@ -155,11 +170,11 @@ function renderMatchReview() {
   }
   article.append(rosters);
   for(const p of paragraphs.slice(1))article.append(node('p',p));
-  article.append(traceFacts(matchReview.narrative,matchReview.facts,matchReview.evidence));root.append(article);
+  article.append(traceFacts(matchReview.narrative,matchReview.facts,matchReview.evidence,c));root.append(article);
   for(const s of matchReview.closing_sections || []){
     const section=node('section',null,'review-closing');section.append(node('h3',s.title));
     const list=node('ul');for(const b of s.bullets)list.append(node('li',b.text));section.append(list);
-    section.append(traceFacts(s.bullets,matchReview.facts,matchReview.evidence));root.append(section);
+    section.append(traceFacts(s.bullets,matchReview.facts,matchReview.evidence,c));root.append(section);
   }
   const reference=node('details',null,'notes');reference.append(node('summary','Map and mode assessment context'));
   reference.append(node('p','Strategy coverage: '+matchReview.tactical_reference.coverage.map_strategy+' for this map, '+matchReview.tactical_reference.coverage.mode_strategy+' for this mode. Criteria guide interpretation; match claims use demo evidence.'));

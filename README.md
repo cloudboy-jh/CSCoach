@@ -46,6 +46,10 @@ Load an extracted `.dem` or normalized `.json`, select a player or stable roster
 
 The browser requires an OpenAI key in the project's `.env`; credentials stay on the server. Generation sends the selected match material to the provider and incurs API charges. The saved professional example can be read without a new generation request.
 
+Evidence references open a readable source-record view: player names, recorded sides and locations, weapon, round/tick and phase where available. Passage phase and event phase remain separate (an after-death contribution can occur during a live round). Missing fields remain unrecorded, and raw source data stays available in the same dialog. This is a display of evidence, not a tactical diagnosis or substitute narrative.
+
+The offline evidence-reader checks run with `node --test tests/evidence.test.cjs`. The Python test suite runs them too when Node.js is on PATH; otherwise it reports an explicit skip. They do not call model APIs.
+
 ```bash
 .venv/bin/python -m cs2story.cli parse match.dem --out output/match.json
 .venv/bin/python -m cs2story.cli roster output/match.json

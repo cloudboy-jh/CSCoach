@@ -17,3 +17,13 @@
 .review-closing { border-top: 1px solid var(--line); margin-top: 28px; padding-top: 20px; }
 .review-closing h3 { font-size: 19px; line-height: 1.4; }
 .review-closing li { margin: 12px 0; line-height: 1.65; }
+
+#evidence-dialog { max-height: 85vh; overflow: auto; }
+#evidence-phase, #evidence-preview-note { color: #536049; font-size: 12px; }
+.evidence-record { border-top: 1px solid #ccd3c0; padding: 12px 0; }
+.evidence-record h4 { margin: 0 0 10px; font-size: 15px; text-transform: capitalize; }
+.evidence-record dl { display: grid; grid-template-columns: minmax(100px, 1fr) 2fr; gap: 7px 14px; margin: 0; font-size: 12px; }
+.evidence-record dt { color: #536049; }
+.evidence-record dd { margin: 0; overflow-wrap: anywhere; }
+#evidence-raw { border-top: 1px solid #ccd3c0; padding-top: 16px; }
+#evidence-raw summary { cursor: pointer; }
