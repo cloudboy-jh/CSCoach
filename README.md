@@ -78,6 +78,8 @@ CS2_GENERATION_WORKERS=3
 
 Generation uses a bounded output budget (10,000 tokens by default per request) and retries with specific correction instructions. Whole-passage review receives shared context and all selected section facts. Structural checks retain evidence IDs, required decisive actions, bounded passage length and explicit life phases. Numerical/semantic claims and readability are reviewed against the passage, not through isolated keyword rejection.
 
+Coaching may cite measured durations to identify playback review windows; the factual reviewer checks their values and endpoints. Cinematic story prose keeps relative timing. Coaching retries retain earlier correction instructions for unresolved subjects.
+
 If a section still fails, the request fails: no mixed model/local report is published. Rejected drafts and reasons are saved under `output/generation-failures/`. CLI output files are written only after the requested generation stages succeed. The browser clears the previous result when starting a new generation so stale output is not presented as the new result.
 
 The independent model review is fallible. Successful review is not a human accuracy certificate or a readability score. See [REBUILD.md](REBUILD.md) for the reassessment, acceptance criteria and remaining work.

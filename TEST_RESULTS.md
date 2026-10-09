@@ -1,3 +1,11 @@
+## Coaching duration validation and retry history — 2026-10-09
+
+Baseline **111 passed, 6 skipped**; final **117 passed, 6 skipped** using the project `.venv`. The same missing demo/normalized fixtures account for the skips; the existing Starlette/httpx warning remains.
+
+A Cache player-coaching run failed in round 2 after its narrative completed. Attempts one and three were blocked by the cinematic numeric-timing rule for a cited 5.4-second plant-to-result interval; attempt two was correctly rejected for an unsupported tactical priority inferred from equipment advantage. Feedback now allows numerical durations subject to factual review, while story prose retains relative timing (including hyphenated durations) and clock readouts remain excluded. Analyst and reviewer share duration guidance, including units/endpoints and the distinction between observed intervals and configured bomb timers. Coaching retries retain earlier corrections for still-pending subjects without regenerating already accepted subjects.
+
+Six offline cases cover duration routing, preservation of story restrictions, clock readouts, semantic rejection of unsupported tactical claims, and cumulative retry history. The saved three player drafts now pass structural validation, allowing factual review to run; this does not approve their claims. No new paid generation or semantic-model review was performed, and no failed coaching output was published. A fresh full-output review remains necessary after any paid retry.
+
 ## Player narrative phase repair — 2026-10-09
 
 Windows baseline: **104 passed, 6 skipped**. After the fix: **111 passed, 6 skipped**, with the existing Starlette/httpx deprecation warning. All six skips are missing public/professional demo or normalized fixtures, not test failures. Commands used the project's `.venv` interpreter.

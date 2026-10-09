@@ -83,6 +83,7 @@ def enhance_feedback(report, model=None):
                 fact = briefing_fact(output, entries[0]['round'])
                 section['facts'].append(fact)
             repair = None
+            correction_history = {}
             for attempt in range(3):
                 if not pending: break
                 payload = {'match_context': output['match_context'], 'sections': generation_sections(pending), 'revision': repair}
@@ -111,7 +112,13 @@ def enhance_feedback(report, model=None):
                         review['rejections'].append({'subject': name, 'round': destinations[name]['round'],
                             'attempt': attempt + 1, 'reason': str(exc), 'candidate': candidate})
                 pending = {name: pending[name] for name in failures}
-                repair = {'problems': failures, 'previous_candidate': candidate}
+                for name, reason in failures.items():
+                    history = correction_history.setdefault(name, [])
+                    if reason not in history: history.append(reason)
+                repair = {'problems': failures, 'previous_candidate': candidate,
+                          'prior_problems': {name: correction_history[name] for name in pending},
+                          'instruction': 'Correct the current problems while preserving earlier corrections. '
+                                         'Keep factual claims supported and tactical review questions conditional.'}
             if pending:
                 raise GenerationError('Performance analysis did not pass review; no report was published.',
                     {'stage': 'analyst', 'unresolved': list(pending), 'review': review, 'requests': requests})
