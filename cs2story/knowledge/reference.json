@@ -1,0 +1,373 @@
+{
+  "version": "2026-10-02.2",
+  "reviewed_on": "2026-10-02",
+  "sources": [
+    {
+      "id": "aim_glossary",
+      "title": "Leetify Stats Glossary",
+      "published_on": "2021-01-06",
+      "url": "https://leetify.com/blog/leetify-stats-glossary/amp/",
+      "kind": "practitioner primary source"
+    },
+    {
+      "id": "aim_benchmarks",
+      "title": "Leetify CS2 benchmarks",
+      "published_on": "2024-03-27",
+      "url": "https://leetify.com/blog/cs2-benchmarks/",
+      "kind": "practitioner primary source"
+    },
+    {
+      "id": "utility",
+      "title": "Leetify utility quantity and quality",
+      "published_on": "2025-10-24",
+      "url": "https://leetify.com/blog/utility-ratings/",
+      "kind": "practitioner primary source"
+    },
+    {
+      "id": "movement",
+      "title": "Refrag counter-strafing",
+      "published_on": "2024-02-20",
+      "url": "https://refrag.gg/blog/counter-strafing-the-key-to-precision-aim-in-counter-strike-2/",
+      "kind": "practitioner primary source"
+    },
+    {
+      "id": "entry",
+      "title": "Refrag entry-fragging mistakes",
+      "published_on": "2025-10-18",
+      "url": "https://refrag.gg/blog/4-of-the-worst-cs2-entry-fragging-mistakes-that-you-probably-make/",
+      "kind": "practitioner primary source"
+    },
+    {
+      "id": "nuke_outside",
+      "title": "Refrag Nuke outside CT",
+      "published_on": "2025-10-06",
+      "url": "https://refrag.gg/blog/cs2-101-how-to-play-outside-on-nuke-ct-side/",
+      "kind": "practitioner primary source"
+    },
+    {
+      "id": "mirage",
+      "title": "UpForge Mirage coaching guide",
+      "published_on": "2026-05-28",
+      "url": "https://upforge.gg/blog/cs2-mirage-map-guide",
+      "kind": "practitioner primary source"
+    },
+    {
+      "id": "nuke_layout",
+      "title": "Valve: Reintroducing Nuke",
+      "published_on": "2016",
+      "url": "https://www.counter-strike.net/reintroducing_nuke",
+      "kind": "official historical map design; not current-build geometry verification"
+    },
+    {
+      "id": "nuke_smoke_purpose",
+      "title": "Refrag: Start Learning Smokes in CS2",
+      "published_on": "2024-01-15",
+      "url": "https://test.refrag.gg/blog/start-learning-smokes-in-cs2/",
+      "kind": "practitioner primary source"
+    }
+  ],
+  "principles": [
+    {
+      "id": "aim.visible_engagements",
+      "scope": {},
+      "good_looks_like": "Measure aimed engagements with visible targets separately from speculative fire.",
+      "review_concern": "Slow acquisition or inaccurate engagement fire may warrant mechanics practice.",
+      "judgment_requires": [
+        "enemy visibility intervals",
+        "shot-to-hit attribution",
+        "view angles",
+        "weapon and range"
+      ],
+      "exceptions": "Smoke spam, wall penetration and suppression can be useful misses. Headshot kills and damage-event/shot ratios are not accuracy.",
+      "sources": [
+        "aim_glossary",
+        "aim_benchmarks"
+      ],
+      "status": "conditional coaching synthesis"
+    },
+    {
+      "id": "aim.movement",
+      "scope": {},
+      "good_looks_like": "Coordinate pre-aim and weapon-appropriate movement when initiating a duel.",
+      "review_concern": "Firing before movement settles or exposing extra threats can impair a duel.",
+      "judgment_requires": [
+        "velocity at firing",
+        "stance",
+        "weapon accuracy state",
+        "view angles",
+        "visible threats"
+      ],
+      "exceptions": "Crouching and weapon differences matter; sparse positions cannot prove counter-strafing quality.",
+      "sources": [
+        "movement"
+      ],
+      "status": "conditional coaching synthesis"
+    },
+    {
+      "id": "utility.support",
+      "scope": {},
+      "good_looks_like": "Review both utility use and effects: enemy disruption, teammate follow-up and friendly interference.",
+      "review_concern": "Repeated friendly flashes or damage, or poorly timed support, warrant review.",
+      "judgment_requires": [
+        "throws and detonations",
+        "enemy and friendly blind intervals",
+        "friendly damage",
+        "teammate visibility and timing"
+      ],
+      "exceptions": "Smokes and deterrence may help without damage; grenade quantity alone cannot grade support. No imported proprietary rating or population threshold.",
+      "sources": [
+        "utility"
+      ],
+      "status": "conditional coaching synthesis"
+    },
+    {
+      "id": "team.entry_support",
+      "scope": {
+        "objectives": [
+          "bomb_objective"
+        ],
+        "modes": [
+          "professional_5v5",
+          "competitive_5v5",
+          "premier_5v5"
+        ]
+      },
+      "good_looks_like": "Time a site entry with support and follow-up spacing; evaluate whether space becomes usable by teammates.",
+      "review_concern": "An isolated entry or further exposure after a kill may leave a foothold unusable.",
+      "judgment_requires": [
+        "teammate positions and visibility",
+        "utility timing",
+        "entry path",
+        "available support"
+      ],
+      "exceptions": "Contact plays can intentionally omit utility. A subsequent kill is not proof of a planned trade; first death is not automatically bad entry play.",
+      "sources": [
+        "entry"
+      ],
+      "status": "conditional coaching synthesis"
+    },
+    {
+      "id": "objective.conversion",
+      "scope": {
+        "objectives": [
+          "bomb_objective"
+        ]
+      },
+      "good_looks_like": "Relate eliminations and surviving resources to the recorded plant, defuse, explosion or clock result.",
+      "review_concern": "Kills in a clock loss prompt review of when objective access was available.",
+      "judgment_requires": [
+        "recorded result",
+        "objective event times",
+        "bomb carrier and position",
+        "available routes and threats"
+      ],
+      "exceptions": "This is an editorial synthesis: kills do not guarantee access or a win; never claim an earlier plant was feasible from the result alone.",
+      "sources": [
+        "entry"
+      ],
+      "status": "conditional coaching synthesis"
+    },
+    {
+      "id": "team.defensive_delay",
+      "scope": {
+        "objectives": [
+          "bomb_objective"
+        ],
+        "modes": [
+          "professional_5v5",
+          "competitive_5v5",
+          "premier_5v5"
+        ]
+      },
+      "good_looks_like": "Review whether defensive utility and survival allow useful teammate rotations.",
+      "review_concern": "Isolated fights or rotations based on insufficient information may expose another lane.",
+      "judgment_requires": [
+        "defender and rotator positions",
+        "visibility",
+        "remaining utility",
+        "objective and threat timing"
+      ],
+      "exceptions": "Aggression or a save can be appropriate; communication cannot be inferred from movement.",
+      "sources": [
+        "mirage"
+      ],
+      "status": "conditional coaching synthesis"
+    },
+    {
+      "id": "nuke.outside_information",
+      "scope": {
+        "objectives": [
+          "bomb_objective"
+        ],
+        "modes": [
+          "professional_5v5",
+          "competitive_5v5",
+          "premier_5v5"
+        ],
+        "maps": [
+          "de_nuke"
+        ]
+      },
+      "good_looks_like": "Outside pressure and information affect defensive rotations; review Garage, Main and Secret responsibilities together.",
+      "review_concern": "A deeper outside position can sacrifice information unless another player covers the gap.",
+      "judgment_requires": [
+        "outside visibility",
+        "other defender positions",
+        "smoke coverage",
+        "rotation timing"
+      ],
+      "exceptions": "An outside defender need not stop every attack. A Garage sample does not prove yard control or communication. Map revision remains unverified.",
+      "sources": [
+        "nuke_outside"
+      ],
+      "status": "conditional coaching synthesis"
+    },
+    {
+      "id": "mirage.mid_routes",
+      "scope": {
+        "objectives": [
+          "bomb_objective"
+        ],
+        "modes": [
+          "professional_5v5",
+          "competitive_5v5",
+          "premier_5v5"
+        ],
+        "maps": [
+          "de_mirage"
+        ]
+      },
+      "good_looks_like": "Mid links Window, Connector and Catwalk to site splits; review pressure together with the eventual route and objective.",
+      "review_concern": "Won mid space that cannot support a site hit may have limited objective value.",
+      "judgment_requires": [
+        "lane visibility",
+        "synchronized player paths",
+        "utility coverage",
+        "site commitment timing"
+      ],
+      "exceptions": "Direct site hits remain valid; a mid kill or a position sample does not prove control.",
+      "sources": [
+        "mirage"
+      ],
+      "status": "conditional coaching synthesis"
+    },
+    {
+      "id": "mirage.site_support",
+      "scope": {
+        "objectives": [
+          "bomb_objective"
+        ],
+        "modes": [
+          "professional_5v5",
+          "competitive_5v5",
+          "premier_5v5"
+        ],
+        "maps": [
+          "de_mirage"
+        ]
+      },
+      "good_looks_like": "Review A Ramp/Palace or B Apartments/Short pressure with clearing, trade spacing and defensive delay.",
+      "review_concern": "Smoke without a usable follow-up or disconnected site entries warrant playback review.",
+      "judgment_requires": [
+        "entry timing",
+        "defender visibility",
+        "smoke bloom and coverage",
+        "teammate support"
+      ],
+      "exceptions": "Do not assume a standard execute was intended or that a particular lineup was mandatory.",
+      "sources": [
+        "mirage"
+      ],
+      "status": "conditional coaching synthesis"
+    },
+    {
+      "id": "nuke.objective_separation",
+      "scope": {
+        "maps": [
+          "de_nuke"
+        ],
+        "objectives": [
+          "bomb_objective"
+        ],
+        "modes": [
+          "professional_5v5",
+          "competitive_5v5",
+          "premier_5v5"
+        ]
+      },
+      "good_looks_like": "Connect fights to access to upper A or lower B and the completed objective; defense can win by denying the plant until the clock ends, while a planted bomb changes what defenders must accomplish. Nuke has stacked sites; Outside, Ramp and site fights are distinct contests, not interchangeable kills.",
+      "review_concern": "An advantage obtained too late to finish the objective can lose the round. A defender surviving the bomb explosion has not completed a defuse.",
+      "judgment_requires": [
+        "recorded fight locations",
+        "alive counts at plant",
+        "bomb plant and resolution",
+        "round time limit and result"
+      ],
+      "exceptions": "Upper A/lower B are broad orientation. The historical Valve page is not proof of exact CS2 build geometry, sightlines, travel times or opportunity. A missing plant does not prove an earlier safe plant was available.",
+      "sources": [
+        "nuke_layout",
+        "nuke_outside"
+      ],
+      "status": "conditional coaching synthesis"
+    },
+    {
+      "id": "nuke.utility_access",
+      "scope": {
+        "maps": [
+          "de_nuke"
+        ],
+        "objectives": [
+          "bomb_objective"
+        ],
+        "modes": [
+          "professional_5v5",
+          "competitive_5v5",
+          "premier_5v5"
+        ]
+      },
+      "good_looks_like": "Outside and door smokes can support access toward Secret or the inside sites when their actual coverage and timing permit it; utility damage and credited assists may establish specific recorded support.",
+      "review_concern": "Grenade quantity alone cannot explain which team gained useful access. Examine effects, friendly interference and what follows.",
+      "judgment_requires": [
+        "grenade effect coordinates",
+        "geometry and visibility",
+        "teammate follow-up",
+        "enemy and friendly damage",
+        "flash victim duration or native flash-assist attribution"
+      ],
+      "exceptions": "A smoke detonation and an actor position do not establish the smoke blocked a relevant line or caused a safe crossing. No flash assists is not proof flashes were ineffective. Sources are reference ideas, not evidence of this match.",
+      "sources": [
+        "nuke_smoke_purpose",
+        "utility"
+      ],
+      "status": "conditional coaching synthesis"
+    }
+  ],
+  "coverage_plan": {
+    "policy": "Open-ended map and mode registries; unknown identifiers remain uncovered. This is a development plan, not a list of current official offerings.",
+    "implemented_partial_maps": [
+      "de_nuke",
+      "de_mirage"
+    ],
+    "implemented_partial_modes": [
+      "professional_5v5",
+      "competitive_5v5",
+      "premier_5v5"
+    ],
+    "planned_modes": [
+      "casual",
+      "wingman",
+      "deathmatch",
+      "arms_race",
+      "hostage_rescue",
+      "custom"
+    ],
+    "requirements_for_new_profile": [
+      "sourced objectives and server rules",
+      "map revision and callout mapping",
+      "mode-specific impact criteria and exceptions",
+      "required extraction and missing-evidence policy",
+      "real-demo regression fixture and human review"
+    ],
+    "custom_maps": "Profiles use exact map identifiers; no active-duty whitelist or guessed alias mapping."
+  }
+}

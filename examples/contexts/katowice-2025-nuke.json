@@ -1,0 +1,26 @@
+{
+  "source_url": "https://www.hltv.org/matches/2378917/vitality-vs-spirit-iem-katowice-2025",
+  "map_name": "de_nuke",
+  "game_mode": "professional_5v5",
+  "players": [
+    "ZywOo",
+    "apEX",
+    "chopper",
+    "donk",
+    "flameZ",
+    "magixx",
+    "mezii",
+    "ropz",
+    "sh1ro",
+    "zont1x"
+  ],
+  "score": {
+    "Team Vitality": 13,
+    "Team Spirit": 5
+  },
+  "description": "On 9 February 2025, Vitality faces Spirit in the IEM Katowice 2025 best-of-five LAN grand final. This recording is Nuke, map 2, picked by Vitality. Vitality enters it with a 1–0 series lead after winning Dust2 13–6; a Nuke win would put Vitality one map win from the title. Nuke is one map of the series, not the entire final.",
+  "format": "Best of five, LAN grand final; Nuke is map 2, picked by Vitality",
+  "demo_source": "https://api.figshare.com/v2/file/download/52429013",
+  "fixture_attribution": "https://github.com/pnxenopoulos/awpy/blob/main/tests/conftest.py",
+  "demo_sha256": "679efc6ae7d750e98124149ce5462956d7694b1c0936a655621475c7ed864136"
+}
