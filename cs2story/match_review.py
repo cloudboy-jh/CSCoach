@@ -202,9 +202,13 @@ def generate_match_review(match, model=None, *, revision=None):
 
 
 def review_markdown(review):
+    from .player_summary import summary_markdown
     teams=' vs '.join(review['match_context']['teams'].values())
     roster='\n\n'.join('**'+name+'**: '+', '.join(p['name'] for p in review['match_context']['roster'] if p['team']==tid)
                          for tid,name in review['match_context']['teams'].items())
     closing=''.join('\n\n## '+s['title']+'\n\n'+'\n'.join('- '+b['text'] for b in s['bullets'])
                     for s in review.get('closing_sections',[]))
-    return '# '+teams+' · Match review\n\n'+roster+'\n\n'+review['text']+closing+'\n'
+    summary = next((s for s in review.get('player_summaries', []) if s['subject_id'] == review.get('active_summary_player')), None)
+    points = review.get('article_paragraphs') or [review['text']]
+    body = '\n'.join('- '+point.replace('\n', '\n  ') for point in points)
+    return '# '+teams+' · Match review\n\n'+roster+'\n\n'+body+closing+summary_markdown([summary])+'\n'

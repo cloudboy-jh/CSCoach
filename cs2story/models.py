@@ -45,6 +45,7 @@ class Sample(BaseModel):
     walking: bool | None = None
     scoped: bool | None = None
     airborne: bool | None = None
+    move_type: int | None = None  # Source 2 MoveType_t; WALK=2, LADDER=9
     ammo_clip: int | None = None
     reloading: bool | None = None
     inspecting_weapon: bool | None = None
@@ -70,6 +71,8 @@ class Round(BaseModel):
     side_teams: dict[str, str] = Field(default_factory=dict)
     events: list[Event] = Field(default_factory=list)
     samples: list[Sample] = Field(default_factory=list)
+    # Dense shooting-window state, separate from the bounded narrative cadence.
+    movement_samples: list[Sample] = Field(default_factory=list)
 
 
 class Match(BaseModel):
@@ -111,7 +114,7 @@ class Match(BaseModel):
                 raise ValueError("Invalid live start")
             if r.end_tick is not None and not r.start_tick <= r.end_tick <= r.observed_until:
                 raise ValueError("Invalid round end")
-            for x in [*r.events, *r.samples]:
+            for x in [*r.events, *r.samples, *r.movement_samples]:
                 if x.id in evidence_ids:
                     raise ValueError("Evidence IDs must be unique")
                 evidence_ids.add(x.id)
@@ -120,7 +123,7 @@ class Match(BaseModel):
             for e in r.events:
                 if any(x is not None and x not in known for x in [e.actor, e.target, e.assister]):
                     raise ValueError("Event references an unknown player")
-            if any(s.player not in known for s in r.samples):
+            if any(s.player not in known for s in [*r.samples, *r.movement_samples]):
                 raise ValueError("Sample references an unknown player")
         if self.broadcast_context:
             from .analysis import attach_context

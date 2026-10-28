@@ -1,0 +1,4078 @@
+{
+  "version": 3,
+  "checked_on": "2026-10-14",
+  "validation": "Source photographs, instructions and console positions inspected on 2026-10-14. No lineup has been rethrown on the current game build. Inspection date is not publication date. Nearby setup matches on the six added maps do not establish tactical fit; Nuke also checks mapped contact regions.",
+  "sources": [
+    {
+      "id": "refrag-support",
+      "title": "Refrag — Using Refrag As A Support Player",
+      "url": "https://refrag.gg/blog/using-refrag-as-a-support-player/",
+      "published": "2025-08-01",
+      "checked_on": "2026-10-14",
+      "claim": "High-level support training pairs precise flashes with teammates’ peeks, uses smoke and fire to help take space, and retains the ability to join the fight. This is role guidance, not a statistical pro benchmark."
+    },
+    {
+      "id": "refrag-nadr",
+      "title": "Refrag — Getting started with NADR & Utility Hub",
+      "url": "https://refrag.gg/blog/getting-started-with-nadr-utility-hub/",
+      "published": "2026-07-14",
+      "checked_on": "2026-10-14",
+      "claim": "Current training guidance recommends testing utility and checking flash duration against practice opponents at multiple positions. Apply that validation method to the conditional alternatives here."
+    }
+  ],
+  "execution_coverage": "54 published setups across Cache, Nuke, Inferno, Dust II, Mirage, Ancient and Anubis. Every map includes T and CT utility, smoke, flash, HE, T Molotov and CT incendiary. T-side HE recipes are still missing on Cache, Inferno and Mirage. Includes stationary, running, walking, forward-tap jump and crouch-jump controls. Own-throw inputs are not reconstructed.",
+  "lineups": [
+    {
+      "id": "nuke-main-roof",
+      "map": "de_nuke",
+      "family": "smoke",
+      "grenade": "Smoke",
+      "side": 2,
+      "title": "A Main from T Roof",
+      "origin": "T Roof",
+      "target": "A Main",
+      "source_url": "https://csnades.gg/nuke/smokes/a-main-from-t-roof",
+      "source_updated": "2025-01-26",
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/nuke-main-roof-aim.jpg",
+      "image_credit": "CSNADES.gg — inspected source video frame",
+      "position": [
+        -105.03125,
+        -280.03125,
+        -107.965271
+      ],
+      "angles": [
+        -11.498542,
+        -58.413708,
+        0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "Jump throw",
+        "buttons": "Both left + right buttons (middle strength)",
+        "steps": "Stop at the published position. Match the centre of the aim photo. Hold both mouse buttons, jump and release both for the jump throw. No forward run or crouch is specified by the source."
+      },
+      "use": "Conditional A-entry practice: isolate the Main doorway sightline while teammates enter from another route. Check whether this blocks your own intended route or trade.",
+      "position_photo": {
+        "url": "/static/utility-reference/nuke-main-roof-stand.jpg",
+        "source_url": "https://assets.csnades.gg/nades/nuke-smoke-EO2jbfxk5s/hq.webm",
+        "timestamp_seconds": 6,
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Tuck into the T Roof wall and curved ventilation-pipe corner shown.",
+        "sha256": "a6f3776d6e80f04cdaca6ee199f3074c94ae0d4d1906b316f8de81cfaaa71484"
+      },
+      "aim_photo": {
+        "url": "/static/utility-reference/nuke-main-roof-aim.jpg",
+        "source_url": "https://assets.csnades.gg/nades/nuke-smoke-EO2jbfxk5s/hq.webm",
+        "timestamp_seconds": 12,
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Published aim alignment before release.",
+        "sha256": "d30bae9af950b2c89bc423d86b6b8655cc2d1ac9c506ad854b55892182692ba0"
+      },
+      "video_url": "https://assets.csnades.gg/nades/nuke-smoke-EO2jbfxk5s/hq.webm",
+      "weapon": "smokegrenade",
+      "origin_places": [
+        "Roof"
+      ],
+      "context_places": [
+        "BombsiteA",
+        "Mini",
+        "Hut",
+        "Lobby"
+      ],
+      "position_basis": "Published setpos position treated as standing-eye coordinates. Compare demo origin +64 Z with a 64-unit tolerance; approximate setup proximity, not exact execution or floor reconstruction."
+    },
+    {
+      "id": "nuke-flash-roof",
+      "map": "de_nuke",
+      "family": "flash",
+      "grenade": "Flashbang",
+      "side": 2,
+      "title": "A Site from T Roof",
+      "origin": "T Roof",
+      "target": "A Site",
+      "source_url": "https://csnades.gg/nuke/flashbangs/a-site-from-t-roof-b",
+      "source_updated": "2025-02-05",
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/nuke-flash-roof-aim.jpg",
+      "image_credit": "CSNADES.gg — inspected source video frame",
+      "position": [
+        -29.392334,
+        -338.03125,
+        -50.925575
+      ],
+      "angles": [
+        -23.826445,
+        -33.284031,
+        0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Stop at the published position, align with the centre of the photo, hold left mouse and release while stationary. Coordinate the pop with the entry; test friendly exposure."
+      },
+      "use": "Conditional A-entry support: a teammate should be ready to peek after the pop. It cannot be assumed to blind every site position or facing direction.",
+      "position_photo": {
+        "url": "/static/utility-reference/nuke-flash-roof-stand.jpg",
+        "source_url": "https://assets.csnades.gg/nades/nuke-flashbang-YNl0B4UNhN/hq.webm",
+        "timestamp_seconds": 5,
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Use the roof wall and ventilation-pipe corner shown; match this flash’s own coordinates.",
+        "sha256": "9677c8dd06a8b87ebcbf685818d134b0516fe11e2be62d25304373bdf4cad18b"
+      },
+      "aim_photo": {
+        "url": "/static/utility-reference/nuke-flash-roof-aim.jpg",
+        "source_url": "https://assets.csnades.gg/nades/nuke-flashbang-YNl0B4UNhN/hq.webm",
+        "timestamp_seconds": 12,
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Published aim alignment before release.",
+        "sha256": "b56ade1fc5a24192127beac47b1a4472e62e863364471ed9ba7ab9ed0dda0c16"
+      },
+      "video_url": "https://assets.csnades.gg/nades/nuke-flashbang-YNl0B4UNhN/hq.webm",
+      "weapon": "flashbang",
+      "origin_places": [
+        "Roof"
+      ],
+      "context_places": [
+        "BombsiteA",
+        "Hut",
+        "Lobby",
+        "Heaven"
+      ],
+      "position_basis": "Published setpos position treated as standing-eye coordinates. Compare demo origin +64 Z with a 64-unit tolerance; approximate setup proximity, not exact execution or floor reconstruction."
+    },
+    {
+      "id": "nuke-hut-silo",
+      "map": "de_nuke",
+      "family": "fire",
+      "grenade": "Molotov",
+      "side": 2,
+      "title": "Hut Roof from Silo",
+      "origin": "Silo",
+      "target": "Hut Roof",
+      "source_url": "https://csnades.gg/nuke/molotovs/hut-roof-from-silo",
+      "source_updated": "2024-01-19",
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/nuke-hut-silo-aim.jpg",
+      "image_credit": "CSNADES.gg — inspected source video frame",
+      "position": [
+        -19.397888,
+        -1461.60376,
+        17.179848
+      ],
+      "angles": [
+        -11.131254,
+        29.823231,
+        0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Use a T-side Molotov. Stop at the published Silo position, align with the centre of the photo, then release left mouse without jumping. Do not assume the CT incendiary has the same result."
+      },
+      "use": "Conditional A-clear practice: test clearing the top of Hut before an entry, then cover the defender’s possible exit. Source age makes current-build spread especially important to check.",
+      "position_photo": {
+        "url": "/static/utility-reference/nuke-hut-silo-stand.jpg",
+        "source_url": "https://assets.csnades.gg/nades/nuke-molotov-eHZ28JYnl1/hq.webm",
+        "timestamp_seconds": 2,
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Align on the Silo rim using the seam and pipe below shown in the setup frame.",
+        "sha256": "e3b9add9c11322d276b5b479f2b7f99e0e5a50cde31a66b0d038f87a673aa9fc"
+      },
+      "aim_photo": {
+        "url": "/static/utility-reference/nuke-hut-silo-aim.jpg",
+        "source_url": "https://assets.csnades.gg/nades/nuke-molotov-eHZ28JYnl1/hq.webm",
+        "timestamp_seconds": 7,
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Published aim alignment before release.",
+        "sha256": "8668e45a936bc730f826d76d00b13a81caf8e0a20f1b09246ff2d6256972c31f"
+      },
+      "video_url": "https://assets.csnades.gg/nades/nuke-molotov-eHZ28JYnl1/hq.webm",
+      "weapon": "molotov",
+      "origin_places": [
+        "Silo"
+      ],
+      "context_places": [
+        "BombsiteA",
+        "Hut"
+      ],
+      "position_basis": "Published setpos position treated as standing-eye coordinates. Compare demo origin +64 Z with a 64-unit tolerance; approximate setup proximity, not exact execution or floor reconstruction."
+    },
+    {
+      "id": "nuke-he-red",
+      "map": "de_nuke",
+      "family": "he",
+      "grenade": "HE grenade",
+      "side": 2,
+      "title": "T Red from Under Silo",
+      "origin": "Under Silo",
+      "target": "T Red",
+      "source_url": "https://csnades.gg/nuke/hegrenades/t-red-from-under-silo",
+      "source_updated": "2023-11-10",
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/nuke-he-red-aim.jpg",
+      "image_credit": "CSNADES.gg — inspected source video frame",
+      "position": [
+        -158.359314,
+        -1886.600708,
+        -351.962219
+      ],
+      "angles": [
+        -11.990535,
+        -17.124968,
+        0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Stop at the published position under Silo, aim at the centre of the photo and release left mouse without jumping. Check the burst position with a practice opponent before using it in a match."
+      },
+      "use": "Conditional outside practice only when the player has confirmed an opponent near T Red. Compare damage before a rifle peek; do not recommend this based on unseen spectator positions.",
+      "position_photo": {
+        "url": "/static/utility-reference/nuke-he-red-stand.jpg",
+        "source_url": "https://assets.csnades.gg/nades/nuke-he-ixVQss1Yyg/hq.webm",
+        "timestamp_seconds": 2,
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Stand on the yellow ground marking beside the Silo and blue container shown.",
+        "sha256": "87c97a73645d973b07ca0c81fd60edc193df1421c70e8edc84f094c00eeb02a6"
+      },
+      "aim_photo": {
+        "url": "/static/utility-reference/nuke-he-red-aim.jpg",
+        "source_url": "https://assets.csnades.gg/nades/nuke-he-ixVQss1Yyg/hq.webm",
+        "timestamp_seconds": 8,
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Published aim alignment before release.",
+        "sha256": "1da488bc093a8824e231328c8e5aef222f17ddfe852fb7144722f3b12772d4c9"
+      },
+      "video_url": "https://assets.csnades.gg/nades/nuke-he-ixVQss1Yyg/hq.webm",
+      "weapon": "hegrenade",
+      "origin_places": [
+        "Outside"
+      ],
+      "context_places": [
+        "Outside"
+      ],
+      "position_basis": "Published setpos position treated as standing-eye coordinates. Compare demo origin +64 Z with a 64-unit tolerance; approximate setup proximity, not exact execution or floor reconstruction."
+    },
+    {
+      "id": "nuke-ct-he-ramp",
+      "family": "he",
+      "grenade": "HE grenade",
+      "side": 3,
+      "title": "Trophy from Ramp",
+      "origin": "Ramp",
+      "target": "Trophy",
+      "source_url": "https://csnades.gg/nuke/hegrenades/trophy-from-ramp-a",
+      "source_updated": "2023-11-10",
+      "position": [
+        699.579346,
+        44.059563,
+        -351.96875
+      ],
+      "angles": [
+        -8.410567,
+        171.143005,
+        0
+      ],
+      "execution": {
+        "movement": "Running",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Begin at the Ramp setup shown, aim toward Trophy and run forward for the left-button release shown in the source video. The source does not specify a numeric run duration; reproduce its release landmark in practice."
+      },
+      "use": "Conditional Ramp defense: test damage into the Trophy approach when opponents are confirmed there. Do not equip it during an immediate trade.",
+      "position_photo": {
+        "url": "/static/utility-reference/nuke-ct-he-ramp-stand.jpg",
+        "source_url": "https://assets.csnades.gg/nades/nuke-he-epK6U2SmEl/hq.webm",
+        "timestamp_seconds": 2,
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Start by the Ramp floor marking, facing Trophy; this is the setup before the forward run.",
+        "sha256": "bc6fd33afe9fe7582c707533411c9e126b1b22de308036146b4c3f2c195fbacd"
+      },
+      "aim_photo": {
+        "url": "/static/utility-reference/nuke-ct-he-ramp-aim.jpg",
+        "source_url": "https://assets.csnades.gg/nades/nuke-he-epK6U2SmEl/hq.webm",
+        "timestamp_seconds": 4,
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Published aim alignment before release.",
+        "sha256": "bdb7b43ec684ab03b93b4274b8d74bbdedba58217c0b02df297b801760cdcdfe"
+      },
+      "image_url": "/static/utility-reference/nuke-ct-he-ramp-aim.jpg",
+      "image_credit": "CSNADES.gg — inspected source video frame",
+      "video_url": "https://assets.csnades.gg/nades/nuke-he-epK6U2SmEl/hq.webm",
+      "map": "de_nuke",
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "weapon": "hegrenade",
+      "origin_places": [
+        "Ramp"
+      ],
+      "context_places": [
+        "Ramp",
+        "Trophy",
+        "Control"
+      ],
+      "position_basis": "Published setpos position treated as standing-eye coordinates. Compare demo origin +64 Z with a 64-unit tolerance; approximate setup proximity, not exact execution or floor reconstruction."
+    },
+    {
+      "id": "nuke-ct-inc-dark",
+      "family": "fire",
+      "grenade": "Incendiary",
+      "side": 3,
+      "title": "B Dark from Ramp",
+      "origin": "Ramp",
+      "target": "B Dark",
+      "source_url": "https://gonade.app/nade/nuke-b-dark-from-ramp-incendiary",
+      "source_updated": null,
+      "position": [
+        749.969543,
+        140.658249,
+        -564.483154
+      ],
+      "angles": [
+        0.246584,
+        -65.690125,
+        0
+      ],
+      "image_credit": "GO NADE — inspected published in-game photograph",
+      "use": "Conditional B retake: test clearing Dark from lower Ramp with an incendiary, then hold the exit.",
+      "execution": {
+        "movement": "Stationary",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Use the incendiary. Stand at the pictured corner, match the aim photograph and release left mouse while standing still. Test the landing and timing in practice."
+      },
+      "position_photo": {
+        "url": "/static/utility-reference/nuke-ct-inc-dark-stand.jpg",
+        "source_url": "https://gonade.app/images/maps/6/3006/lineup0.png?v=1784807955",
+        "timestamp_seconds": null,
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Stand against the lower Ramp doorway corner shown, beside the metal floor edge.",
+        "sha256": "3979f980953a28156128a102cffcb890cf84670f26da703dc08bcbeb77a44dc1"
+      },
+      "aim_photo": {
+        "url": "/static/utility-reference/nuke-ct-inc-dark-aim.jpg",
+        "source_url": "https://gonade.app/images/maps/6/3006/lineup1.png?v=1784807955",
+        "timestamp_seconds": null,
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Published aim alignment.",
+        "sha256": "46dfd71750c2e708fe0b021e87cec03c2f0d1d15f7cae8b7ffc24efbdff0defb"
+      },
+      "image_url": "/static/utility-reference/nuke-ct-inc-dark-aim.jpg",
+      "map": "de_nuke",
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "weapon": "incgrenade",
+      "origin_places": [
+        "Ramp"
+      ],
+      "context_places": [
+        "BombsiteB",
+        "Ramp",
+        "Decon"
+      ],
+      "position_basis": "Published setpos position treated as standing-eye coordinates. Compare demo origin +64 Z with a 64-unit tolerance; approximate setup proximity, not exact execution or floor reconstruction."
+    },
+    {
+      "id": "nuke-ct-flash-heaven",
+      "family": "flash",
+      "grenade": "Flashbang",
+      "side": 3,
+      "title": "A Site from A Heaven",
+      "origin": "A Heaven",
+      "target": "A Site",
+      "source_url": "https://gonade.app/nade/nuke-a-site-from-a-heaven-flash",
+      "source_updated": null,
+      "position": [
+        1269.939331,
+        -459.967224,
+        -64
+      ],
+      "angles": [
+        -21.358587,
+        10.504164,
+        0
+      ],
+      "image_credit": "GO NADE — inspected published in-game photograph",
+      "use": "Conditional A support: coordinate the flash with a teammate’s site peek and test friendly exposure.",
+      "execution": {
+        "movement": "Stationary",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Use the flashbang. Stand at the pictured corner, match the aim photograph and release left mouse while standing still. Test the landing and timing in practice."
+      },
+      "position_photo": {
+        "url": "/static/utility-reference/nuke-ct-flash-heaven-stand.jpg",
+        "source_url": "https://gonade.app/images/maps/6/3001/lineup0.png?v=1784807954",
+        "timestamp_seconds": null,
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Tuck into the Heaven corner beside the yellow support and fire extinguisher.",
+        "sha256": "7a2e4b856e2eef30aacefefdb38e3d2259fed0a619b0ab665a29713460724a24"
+      },
+      "aim_photo": {
+        "url": "/static/utility-reference/nuke-ct-flash-heaven-aim.jpg",
+        "source_url": "https://gonade.app/images/maps/6/3001/lineup1.png?v=1784807954",
+        "timestamp_seconds": null,
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Published aim alignment.",
+        "sha256": "27e2493ae71e830deb701550aa95c7189e04158ac6e1e8744e52e042e71f982d"
+      },
+      "image_url": "/static/utility-reference/nuke-ct-flash-heaven-aim.jpg",
+      "map": "de_nuke",
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "weapon": "flashbang",
+      "origin_places": [
+        "Heaven"
+      ],
+      "context_places": [
+        "BombsiteA",
+        "Hut",
+        "Heaven"
+      ],
+      "position_basis": "Published setpos position treated as standing-eye coordinates. Compare demo origin +64 Z with a 64-unit tolerance; approximate setup proximity, not exact execution or floor reconstruction."
+    },
+    {
+      "id": "nuke-ct-smoke-hut",
+      "family": "smoke",
+      "grenade": "Smoke",
+      "side": 3,
+      "title": "Hut from A Heaven",
+      "origin": "A Heaven",
+      "target": "Hut",
+      "source_url": "https://gonade.app/nade/nuke-hut-from-a-heaven-smoke",
+      "source_updated": null,
+      "position": [
+        1259.96875,
+        -316.042786,
+        -64
+      ],
+      "angles": [
+        -3.179859,
+        -150.260742,
+        0
+      ],
+      "image_credit": "GO NADE — inspected published in-game photograph",
+      "use": "Conditional A defense: test blocking Hut while keeping your own sightlines and trades clear.",
+      "execution": {
+        "movement": "Stationary",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Use the smoke. Stand at the pictured corner, match the aim photograph and release left mouse while standing still. Test the landing and timing in practice."
+      },
+      "position_photo": {
+        "url": "/static/utility-reference/nuke-ct-smoke-hut-stand.jpg",
+        "source_url": "https://gonade.app/images/maps/6/3029/lineup0.png?v=1784807956",
+        "timestamp_seconds": null,
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Stand in the Heaven corner against the yellow support shown.",
+        "sha256": "bc9fe379837891102e7f6fb72137088035eb76231dedb17b7b5442b5593fa3a2"
+      },
+      "aim_photo": {
+        "url": "/static/utility-reference/nuke-ct-smoke-hut-aim.jpg",
+        "source_url": "https://gonade.app/images/maps/6/3029/lineup1.png?v=1784807956",
+        "timestamp_seconds": null,
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Published aim alignment.",
+        "sha256": "5b39e5ebf95bb2e26f9b1433d715506dcc09c004e126b38f387e7fc18ff67c1c"
+      },
+      "image_url": "/static/utility-reference/nuke-ct-smoke-hut-aim.jpg",
+      "map": "de_nuke",
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "weapon": "smokegrenade",
+      "origin_places": [
+        "Heaven"
+      ],
+      "context_places": [
+        "BombsiteA",
+        "Hut",
+        "Heaven"
+      ],
+      "position_basis": "Published setpos position treated as standing-eye coordinates. Compare demo origin +64 Z with a 64-unit tolerance; approximate setup proximity, not exact execution or floor reconstruction."
+    },
+    {
+      "id": "cache-a-cross-from-a-main-smoke",
+      "map": "de_cache",
+      "family": "smoke",
+      "grenade": "Smoke",
+      "side": 2,
+      "title": "A Cross from A Main",
+      "origin": "A Main",
+      "target": "A Cross",
+      "source_url": "https://gonade.app/nade/cache-a-cross-from-a-main-smoke",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/cache-a-cross-from-a-main-smoke-step-1.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        619.21582,
+        1474.030396,
+        1764.0
+      ],
+      "angles": [
+        -5.385081,
+        126.403465,
+        0.0
+      ],
+      "execution": {
+        "movement": "Running (W)",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Run forward with W to the pictured release alignment. Hold left mouse and release while moving."
+      },
+      "use": "Conditional practice from A Main toward A Cross. Check sightline coverage and whether your own route remains usable.",
+      "photos": [
+        {
+          "role": "Start position and aim",
+          "url": "/static/utility-reference/cache-a-cross-from-a-main-smoke-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/19/19030/lineup0.png?v=1784807936",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the initial crosshair alignment beside the warehouse doorway.",
+          "sha256": "ef26d0392343a0e1f37ce38b318217c37cf116f32ba57de6c1c4cd392535f93d"
+        },
+        {
+          "role": "Release alignment",
+          "url": "/static/utility-reference/cache-a-cross-from-a-main-smoke-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/19/19030/lineup1.png?v=1784807936",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the pictured release landmark while moving; this is not the starting aim.",
+          "sha256": "079bfbc9d9224f0fc4f6e81cdb12f03f44c2ba21e96deaa231e9b7c7e1b483a4"
+        }
+      ],
+      "position_photo": {
+        "role": "Start position and aim",
+        "url": "/static/utility-reference/cache-a-cross-from-a-main-smoke-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/19/19030/lineup0.png?v=1784807936",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the initial crosshair alignment beside the warehouse doorway.",
+        "sha256": "ef26d0392343a0e1f37ce38b318217c37cf116f32ba57de6c1c4cd392535f93d"
+      },
+      "aim_photo": {
+        "role": "Start position and aim",
+        "url": "/static/utility-reference/cache-a-cross-from-a-main-smoke-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/19/19030/lineup0.png?v=1784807936",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the initial crosshair alignment beside the warehouse doorway.",
+        "sha256": "ef26d0392343a0e1f37ce38b318217c37cf116f32ba57de6c1c4cd392535f93d"
+      },
+      "weapon": "smokegrenade",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "cache-a-site-from-a-main-flash",
+      "map": "de_cache",
+      "family": "flash",
+      "grenade": "Flashbang",
+      "side": 2,
+      "title": "A Site from A Main",
+      "origin": "A Main",
+      "target": "A Site",
+      "source_url": "https://gonade.app/nade/cache-a-site-from-a-main-flash",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/cache-a-site-from-a-main-flash-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        791.917664,
+        1125.963135,
+        1746.0
+      ],
+      "angles": [
+        -31.080732,
+        118.826851,
+        0.0
+      ],
+      "execution": {
+        "movement": "Crouching",
+        "jump": "No jump",
+        "buttons": "Both left + right buttons (middle strength)",
+        "steps": "Match the setup and aim photographs. Crouch before aligning. Hold both mouse buttons and release. Check friendly exposure before using this flash with a site entry."
+      },
+      "use": "Conditional practice from A Main toward A Site. Coordinate the pop with a teammate’s peek and check friendly exposure.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/cache-a-site-from-a-main-flash-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/19/19035/lineup0.png?v=1784807936",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Tuck into the door-frame corner, then crouch for the ceiling alignment.",
+          "sha256": "bce480f5ac53814cbc0633d2ff4465993737f029a01bde757677068769375123"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/cache-a-site-from-a-main-flash-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/19/19035/lineup1.png?v=1784807936",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "7679dcff5b813ffa1ae46da218ce936f406652e5eb298d9415773611d9298691"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/cache-a-site-from-a-main-flash-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/19/19035/lineup0.png?v=1784807936",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Tuck into the door-frame corner, then crouch for the ceiling alignment.",
+        "sha256": "bce480f5ac53814cbc0633d2ff4465993737f029a01bde757677068769375123"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/cache-a-site-from-a-main-flash-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/19/19035/lineup1.png?v=1784807936",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "7679dcff5b813ffa1ae46da218ce936f406652e5eb298d9415773611d9298691"
+      },
+      "weapon": "flashbang",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 46,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "cache-white-box-from-outside-a-main-molotov",
+      "map": "de_cache",
+      "family": "fire",
+      "grenade": "Molotov",
+      "side": 2,
+      "title": "White Box from Outside A Main",
+      "origin": "Outside A Main",
+      "target": "White Box",
+      "source_url": "https://gonade.app/nade/cache-white-box-from-outside-a-main-molotov",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/cache-white-box-from-outside-a-main-molotov-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        1866.163574,
+        587.96875,
+        1672.0
+      ],
+      "angles": [
+        5.737951,
+        -175.635361,
+        0.0
+      ],
+      "execution": {
+        "movement": "Running (W)",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Run forward with W to the pictured release alignment. Hold left mouse and release while moving. Aim at the barrel’s lower-right edge; release when your view reaches its top."
+      },
+      "use": "Conditional practice from Outside A Main toward White Box. Check floor coverage, extinguishing smokes and your own team’s route.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/cache-white-box-from-outside-a-main-molotov-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/19/19008/lineup0.png?v=1784807933",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Start beside the rusty truck, facing down the lane.",
+          "sha256": "94dc175863e7b72f6ba95dba153dea793bfa70015c952cce107d9271f9698a49"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/cache-white-box-from-outside-a-main-molotov-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/19/19008/lineup1.png?v=1784807933",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "d3b363ece7582e4644fca28ad67a0db1690339be3794f3156165544c2fc289b0"
+        },
+        {
+          "role": "Release alignment",
+          "url": "/static/utility-reference/cache-white-box-from-outside-a-main-molotov-step-3.jpg",
+          "source_url": "https://gonade.app/images/maps/19/19008/lineup2.png?v=1784807933",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the pictured release landmark while moving; this is not the starting aim.",
+          "sha256": "dec348706a34d20faa76a1e40bc5e2467a6209ffb7bc45b19bc9d03273095d99"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/cache-white-box-from-outside-a-main-molotov-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/19/19008/lineup0.png?v=1784807933",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Start beside the rusty truck, facing down the lane.",
+        "sha256": "94dc175863e7b72f6ba95dba153dea793bfa70015c952cce107d9271f9698a49"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/cache-white-box-from-outside-a-main-molotov-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/19/19008/lineup1.png?v=1784807933",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "d3b363ece7582e4644fca28ad67a0db1690339be3794f3156165544c2fc289b0"
+      },
+      "weapon": "molotov",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "cache-a-main-from-car-smoke",
+      "map": "de_cache",
+      "family": "smoke",
+      "grenade": "Smoke",
+      "side": 3,
+      "title": "A Main from Car",
+      "origin": "Car",
+      "target": "A Main",
+      "source_url": "https://gonade.app/nade/cache-a-main-from-car-smoke",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/cache-a-main-from-car-smoke-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        -916.03125,
+        1089.56665,
+        1751.368164
+      ],
+      "angles": [
+        -21.401434,
+        22.409636,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold left mouse and release."
+      },
+      "use": "Conditional practice from Car toward A Main. Check sightline coverage and whether your own route remains usable.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/cache-a-main-from-car-smoke-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/19/19005/lineup0.png?v=1784807932",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Use the corner beside the green truck hood.",
+          "sha256": "fa750c7c8c81eca72bc22c0439e980ccd8dff43bdf0abeaa27d135af7324715b"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/cache-a-main-from-car-smoke-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/19/19005/lineup1.png?v=1784807932",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "858eb7fb739642ab869dc9bb6674cf35f909b76c66a2d1d9e1834feb71969960"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/cache-a-main-from-car-smoke-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/19/19005/lineup0.png?v=1784807932",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Use the corner beside the green truck hood.",
+        "sha256": "fa750c7c8c81eca72bc22c0439e980ccd8dff43bdf0abeaa27d135af7324715b"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/cache-a-main-from-car-smoke-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/19/19005/lineup1.png?v=1784807932",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "858eb7fb739642ab869dc9bb6674cf35f909b76c66a2d1d9e1834feb71969960"
+      },
+      "weapon": "smokegrenade",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "cache-a-main-from-back-a-site-flash",
+      "map": "de_cache",
+      "family": "flash",
+      "grenade": "Flashbang",
+      "side": 3,
+      "title": "A Main from Back A Site",
+      "origin": "Back A Site",
+      "target": "A Main",
+      "source_url": "https://gonade.app/nade/cache-a-main-from-back-a-site-flash",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/cache-a-main-from-back-a-site-flash-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        -445.019653,
+        1437.937134,
+        1752.0
+      ],
+      "angles": [
+        -10.947186,
+        19.276804,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold left mouse and release."
+      },
+      "use": "Conditional practice from Back A Site toward A Main. Coordinate the pop with a teammate’s peek and check friendly exposure.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/cache-a-main-from-back-a-site-flash-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/19/19004/lineup0.png?v=1784807932",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Use the back-site wall corner beside the red line.",
+          "sha256": "b356bb7b88033d44e3681233fe3c65c5f6c0b3f4a62ecc9b4e608a241ee73471"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/cache-a-main-from-back-a-site-flash-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/19/19004/lineup1.png?v=1784807932",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "11ace3b71af76379eb60c771aeded9601877c94e772c444e3a352d7d7e442622"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/cache-a-main-from-back-a-site-flash-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/19/19004/lineup0.png?v=1784807932",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Use the back-site wall corner beside the red line.",
+        "sha256": "b356bb7b88033d44e3681233fe3c65c5f6c0b3f4a62ecc9b4e608a241ee73471"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/cache-a-main-from-back-a-site-flash-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/19/19004/lineup1.png?v=1784807932",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "11ace3b71af76379eb60c771aeded9601877c94e772c444e3a352d7d7e442622"
+      },
+      "weapon": "flashbang",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "cache-mid-heavenoutside-a-main-from-mid-connectorz-he",
+      "map": "de_cache",
+      "family": "he",
+      "grenade": "HE grenade",
+      "side": 3,
+      "title": "Mid Heaven/Outside A Main from Mid Connector/Z",
+      "origin": "Mid Connector/Z",
+      "target": "Mid Heaven/Outside A Main",
+      "source_url": "https://gonade.app/nade/cache-mid-heavenoutside-a-main-from-mid-connectorz-he",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/cache-mid-heavenoutside-a-main-from-mid-connectorz-he-step-1.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        -395.664062,
+        -50.098022,
+        1730.25
+      ],
+      "angles": [
+        -16.649309,
+        25.401478,
+        0.0
+      ],
+      "execution": {
+        "movement": "Running (W)",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Run forward with W to the pictured release alignment. Hold left mouse and release while moving. The source suggests a teammate’s Garage smoke as support; do not assume that cover is present."
+      },
+      "use": "Conditional practice from Mid Connector/Z toward Mid Heaven/Outside A Main. Use only against a confirmed occupied area; verify the burst and weapon-ready timing.",
+      "photos": [
+        {
+          "role": "Start position and aim",
+          "url": "/static/utility-reference/cache-mid-heavenoutside-a-main-from-mid-connectorz-he-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/19/19006/lineup0.png?v=1784807933",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Start at the connector doorway with the pictured crosshair alignment.",
+          "sha256": "5f5f6b3f9f71167cefcea2b4b80ac1ce615224cbcc2a7382ec854137fb68515e"
+        },
+        {
+          "role": "Release alignment",
+          "url": "/static/utility-reference/cache-mid-heavenoutside-a-main-from-mid-connectorz-he-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/19/19006/lineup1.png?v=1784807933",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the pictured release landmark while moving; this is not the starting aim.",
+          "sha256": "018aebe45b2e47caa4a3ee79abf40d31477552822c3782bda467d240638d1489"
+        }
+      ],
+      "position_photo": {
+        "role": "Start position and aim",
+        "url": "/static/utility-reference/cache-mid-heavenoutside-a-main-from-mid-connectorz-he-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/19/19006/lineup0.png?v=1784807933",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Start at the connector doorway with the pictured crosshair alignment.",
+        "sha256": "5f5f6b3f9f71167cefcea2b4b80ac1ce615224cbcc2a7382ec854137fb68515e"
+      },
+      "aim_photo": {
+        "role": "Start position and aim",
+        "url": "/static/utility-reference/cache-mid-heavenoutside-a-main-from-mid-connectorz-he-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/19/19006/lineup0.png?v=1784807933",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Start at the connector doorway with the pictured crosshair alignment.",
+        "sha256": "5f5f6b3f9f71167cefcea2b4b80ac1ce615224cbcc2a7382ec854137fb68515e"
+      },
+      "weapon": "hegrenade",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "cache-quad-from-car-incendiary",
+      "map": "de_cache",
+      "family": "fire",
+      "grenade": "Incendiary",
+      "side": 3,
+      "title": "Quad from Car",
+      "origin": "Car",
+      "target": "Quad",
+      "source_url": "https://gonade.app/nade/cache-quad-from-car-incendiary",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/cache-quad-from-car-incendiary-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        -866.937012,
+        948.944824,
+        1774.093018
+      ],
+      "angles": [
+        5.644823,
+        65.351913,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "Jump throw",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold left mouse, jump and release. Retake practice; confirm Quad is occupied and check your own team’s route."
+      },
+      "use": "Conditional practice from Car toward Quad. Check floor coverage, extinguishing smokes and your own team’s route.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/cache-quad-from-car-incendiary-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/19/19043/lineup0.png?v=1787834668",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Set up behind the truck and match the view over its hood.",
+          "sha256": "f8a3a11e8445f2578d96fd1a05ef61b19289cc96c37ff5b2803c07d8e5c4880a"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/cache-quad-from-car-incendiary-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/19/19043/lineup1.png?v=1787834668",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "f796e08a693abeb0d4d83c7d8083d67e160bb72bfa07d2d35bd39ef4084da623"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/cache-quad-from-car-incendiary-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/19/19043/lineup0.png?v=1787834668",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Set up behind the truck and match the view over its hood.",
+        "sha256": "f8a3a11e8445f2578d96fd1a05ef61b19289cc96c37ff5b2803c07d8e5c4880a"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/cache-quad-from-car-incendiary-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/19/19043/lineup1.png?v=1787834668",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "f796e08a693abeb0d4d83c7d8083d67e160bb72bfa07d2d35bd39ef4084da623"
+      },
+      "weapon": "incgrenade",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "inferno-coffins-from-car-smoke",
+      "map": "de_inferno",
+      "family": "smoke",
+      "grenade": "Smoke",
+      "side": 2,
+      "title": "Coffins from Car",
+      "origin": "Car",
+      "target": "Coffins",
+      "source_url": "https://gonade.app/nade/inferno-coffins-from-car-smoke",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/inferno-coffins-from-car-smoke-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        457.275574,
+        1833.330078,
+        181.999969
+      ],
+      "angles": [
+        -1.675512,
+        85.152924,
+        0.0
+      ],
+      "execution": {
+        "movement": "Crouching",
+        "jump": "Jump throw",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Crouch before aligning. Hold left mouse, jump and release. Use the close-up to identify the distinctive wooden seam; aim above it."
+      },
+      "use": "Conditional practice from Car toward Coffins. Check sightline coverage and whether your own route remains usable.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/inferno-coffins-from-car-smoke-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/3/7002/lineup0.png?v=1788294280",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Use the flowerpot and doorway corner at Car.",
+          "sha256": "42b6365c08522393e77f42d372bdf3194614f07c0a0283aa62fefd0978284c38"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/inferno-coffins-from-car-smoke-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/3/7002/lineup1.png?v=1788294280",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "2cd67efbc7c3255b598c04779206798b71ec8cd285ca6134c2d5e4a26a76bc27"
+        },
+        {
+          "role": "Zoomed aim landmark",
+          "url": "/static/utility-reference/inferno-coffins-from-car-smoke-step-3.jpg",
+          "source_url": "https://gonade.app/images/maps/3/7002/lineup2.png?v=1788294280",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "9aa4090171748566fe393640ee79be8040ceba0a978184d049efac25d792ee4f"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/inferno-coffins-from-car-smoke-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/3/7002/lineup0.png?v=1788294280",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Use the flowerpot and doorway corner at Car.",
+        "sha256": "42b6365c08522393e77f42d372bdf3194614f07c0a0283aa62fefd0978284c38"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/inferno-coffins-from-car-smoke-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/3/7002/lineup1.png?v=1788294280",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "2cd67efbc7c3255b598c04779206798b71ec8cd285ca6134c2d5e4a26a76bc27"
+      },
+      "weapon": "smokegrenade",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 46,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "inferno-b-site-from-banana-flash",
+      "map": "de_inferno",
+      "family": "flash",
+      "grenade": "Flashbang",
+      "side": 2,
+      "title": "B Site from Banana",
+      "origin": "Banana",
+      "target": "B Site",
+      "source_url": "https://gonade.app/nade/inferno-b-site-from-banana-flash",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/inferno-b-site-from-banana-flash-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        120.599251,
+        1593.886597,
+        169.996765
+      ],
+      "angles": [
+        -1.380479,
+        61.526981,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "Jump throw",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold left mouse, jump and release."
+      },
+      "use": "Conditional practice from Banana toward B Site. Coordinate the pop with a teammate’s peek and check friendly exposure.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/inferno-b-site-from-banana-flash-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/3/7019/lineup0.png?v=1788383811",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Set up beside the barrels and hand truck on Banana.",
+          "sha256": "f916bf701dfff90ea93c8e069cbea3f6de7ecedc0cc202b60168f783a0101303"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/inferno-b-site-from-banana-flash-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/3/7019/lineup1.png?v=1788383811",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "a34fbab2acc5dcd18f21c2d13abed25b1a18a0512f688dbc98f7d8eb93e72d91"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/inferno-b-site-from-banana-flash-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/3/7019/lineup0.png?v=1788383811",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Set up beside the barrels and hand truck on Banana.",
+        "sha256": "f916bf701dfff90ea93c8e069cbea3f6de7ecedc0cc202b60168f783a0101303"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/inferno-b-site-from-banana-flash-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/3/7019/lineup1.png?v=1788383811",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "a34fbab2acc5dcd18f21c2d13abed25b1a18a0512f688dbc98f7d8eb93e72d91"
+      },
+      "weapon": "flashbang",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "inferno-a-default-from-a-long-he",
+      "map": "de_inferno",
+      "family": "he",
+      "grenade": "HE grenade",
+      "side": 3,
+      "title": "A Default from A Long",
+      "origin": "A Long",
+      "target": "A Default",
+      "source_url": "https://gonade.app/nade/inferno-a-default-from-a-long-he",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/inferno-a-default-from-a-long-he-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        1928.581787,
+        1235.96875,
+        283.009949
+      ],
+      "angles": [
+        -10.212255,
+        -84.300774,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold left mouse and release."
+      },
+      "use": "Conditional practice from A Long toward A Default. Use only against a confirmed occupied area; verify the burst and weapon-ready timing.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/inferno-a-default-from-a-long-he-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/3/7026/lineup0.png?v=1788380623",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Use the wall corner in the A Long alcove.",
+          "sha256": "00ce9b28ba5cb2718bcd095bf9a2fd8b784e7acb453f0f5fccffffafd10328f9"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/inferno-a-default-from-a-long-he-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/3/7026/lineup1.png?v=1788380623",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "fc5b50d3ff0311bd51e90bc4930a37a8c2051e592ee34d51e5305808e7730447"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/inferno-a-default-from-a-long-he-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/3/7026/lineup0.png?v=1788380623",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Use the wall corner in the A Long alcove.",
+        "sha256": "00ce9b28ba5cb2718bcd095bf9a2fd8b784e7acb453f0f5fccffffafd10328f9"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/inferno-a-default-from-a-long-he-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/3/7026/lineup1.png?v=1788380623",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "fc5b50d3ff0311bd51e90bc4930a37a8c2051e592ee34d51e5305808e7730447"
+      },
+      "weapon": "hegrenade",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "inferno-mid-from-pit-flash",
+      "map": "de_inferno",
+      "family": "flash",
+      "grenade": "Flashbang",
+      "side": 3,
+      "title": "Mid from Pit",
+      "origin": "Pit",
+      "target": "Mid",
+      "source_url": "https://gonade.app/nade/inferno-mid-from-pit-flash",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/inferno-mid-from-pit-flash-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        2445.050781,
+        -226.03125,
+        165.046875
+      ],
+      "angles": [
+        -13.792064,
+        159.149857,
+        -0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "Jump throw",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold left mouse, jump and release."
+      },
+      "use": "Conditional practice from Pit toward Mid. Coordinate the pop with a teammate’s peek and check friendly exposure.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/inferno-mid-from-pit-flash-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/3/7022/lineup0.png?v=1788384169",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Tuck into the Pit corner beside the barrel.",
+          "sha256": "0bbca9c3d216ad2489d2cdecc228d6767702c7a28c9b64fec1338f4b5fea8d6e"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/inferno-mid-from-pit-flash-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/3/7022/lineup1.png?v=1788384169",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "556df7b6203a61d4de6ab04aa0ff7ba0866811c9bafda17edb675d017b74178f"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/inferno-mid-from-pit-flash-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/3/7022/lineup0.png?v=1788384169",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Tuck into the Pit corner beside the barrel.",
+        "sha256": "0bbca9c3d216ad2489d2cdecc228d6767702c7a28c9b64fec1338f4b5fea8d6e"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/inferno-mid-from-pit-flash-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/3/7022/lineup1.png?v=1788384169",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "556df7b6203a61d4de6ab04aa0ff7ba0866811c9bafda17edb675d017b74178f"
+      },
+      "weapon": "flashbang",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "inferno-deep-banana-from-corner-he",
+      "map": "de_inferno",
+      "family": "he",
+      "grenade": "HE grenade",
+      "side": 3,
+      "title": "Deep Banana from Corner",
+      "origin": "Corner",
+      "target": "Deep Banana",
+      "source_url": "https://gonade.app/nade/inferno-deep-banana-from-corner-he",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/inferno-deep-banana-from-corner-he-step-1.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        846.865417,
+        2348.536133,
+        202.865555
+      ],
+      "angles": [
+        -17.732559,
+        -126.555893,
+        0.0
+      ],
+      "execution": {
+        "movement": "Running (W)",
+        "jump": "No jump",
+        "buttons": "Both left + right buttons (middle strength)",
+        "steps": "Match the setup and aim photographs. Run forward with W to the pictured release alignment. Hold both mouse buttons and release while moving. Track the same landmark as you run, rather than holding a fixed screen angle."
+      },
+      "use": "Conditional practice from Corner toward Deep Banana. Use only against a confirmed occupied area; verify the burst and weapon-ready timing.",
+      "photos": [
+        {
+          "role": "Start position and aim",
+          "url": "/static/utility-reference/inferno-deep-banana-from-corner-he-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/3/7049/lineup0.png?v=1787940981",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the initial Banana corner alignment.",
+          "sha256": "adf01eac7775e567c8dc39342bd2d38e730b2a9ddc44b425832dfa7781817c23"
+        },
+        {
+          "role": "Release alignment",
+          "url": "/static/utility-reference/inferno-deep-banana-from-corner-he-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/3/7049/lineup1.png?v=1787940981",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the pictured release landmark while moving; this is not the starting aim.",
+          "sha256": "0c46b3095a57a6667a296e7f1f3b93599b5570e6a5463e1ba2fa1c01708c1e25"
+        }
+      ],
+      "position_photo": {
+        "role": "Start position and aim",
+        "url": "/static/utility-reference/inferno-deep-banana-from-corner-he-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/3/7049/lineup0.png?v=1787940981",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the initial Banana corner alignment.",
+        "sha256": "adf01eac7775e567c8dc39342bd2d38e730b2a9ddc44b425832dfa7781817c23"
+      },
+      "aim_photo": {
+        "role": "Start position and aim",
+        "url": "/static/utility-reference/inferno-deep-banana-from-corner-he-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/3/7049/lineup0.png?v=1787940981",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the initial Banana corner alignment.",
+        "sha256": "adf01eac7775e567c8dc39342bd2d38e730b2a9ddc44b425832dfa7781817c23"
+      },
+      "weapon": "hegrenade",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "inferno-car-from-ct-b-incendiary",
+      "map": "de_inferno",
+      "family": "fire",
+      "grenade": "Incendiary",
+      "side": 3,
+      "title": "Car from CT B",
+      "origin": "CT B",
+      "target": "Car",
+      "source_url": "https://gonade.app/nade/inferno-car-from-ct-b-incendiary",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/inferno-car-from-ct-b-incendiary-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        971.231262,
+        2779.951416,
+        196.115448
+      ],
+      "angles": [
+        1.178788,
+        -123.035927,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "Jump throw",
+        "buttons": "Both left + right buttons (middle strength)",
+        "steps": "Match the setup and aim photographs. Hold both mouse buttons, jump and release."
+      },
+      "use": "Conditional practice from CT B toward Car. Check floor coverage, extinguishing smokes and your own team’s route.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/inferno-car-from-ct-b-incendiary-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/3/7017/lineup0.png?v=1784807944",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Align with the pictured floor tile at CT B.",
+          "sha256": "7cf724adf888df34e918dd265e46b10d6ccba535b518796223fcb1fa75f32160"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/inferno-car-from-ct-b-incendiary-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/3/7017/lineup1.png?v=1784807944",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "d731e742ed70e1265fe8ba9e936e5555da241c1cb66e8f9aaf2b038d8524b85b"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/inferno-car-from-ct-b-incendiary-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/3/7017/lineup0.png?v=1784807944",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Align with the pictured floor tile at CT B.",
+        "sha256": "7cf724adf888df34e918dd265e46b10d6ccba535b518796223fcb1fa75f32160"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/inferno-car-from-ct-b-incendiary-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/3/7017/lineup1.png?v=1784807944",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "d731e742ed70e1265fe8ba9e936e5555da241c1cb66e8f9aaf2b038d8524b85b"
+      },
+      "weapon": "incgrenade",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "dust2-b-doors-from-upper-tunnels-smoke",
+      "map": "de_dust2",
+      "family": "smoke",
+      "grenade": "Smoke",
+      "side": 2,
+      "title": "B Doors from Upper Tunnels",
+      "origin": "Upper Tunnels",
+      "target": "B Doors",
+      "source_url": "https://gonade.app/nade/dust2-b-doors-from-upper-tunnels-smoke",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/dust2-b-doors-from-upper-tunnels-smoke-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        -2168.952637,
+        1042.031494,
+        103.574188
+      ],
+      "angles": [
+        -47.408104,
+        55.054226,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold left mouse and release."
+      },
+      "use": "Conditional practice from Upper Tunnels toward B Doors. Check sightline coverage and whether your own route remains usable.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/dust2-b-doors-from-upper-tunnels-smoke-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/4/8012/lineup0.png?v=1784807947",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Use the stone corner inside Upper Tunnels.",
+          "sha256": "47a94397b29823dfea762076215ab10a9a569b9156a05b9326d09142b1c8d9ba"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/dust2-b-doors-from-upper-tunnels-smoke-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/4/8012/lineup1.png?v=1784807947",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "1add67d61707b6c488355a9540b1b9a9be1675bc1276bf3632fb156f3a54996d"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/dust2-b-doors-from-upper-tunnels-smoke-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/4/8012/lineup0.png?v=1784807947",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Use the stone corner inside Upper Tunnels.",
+        "sha256": "47a94397b29823dfea762076215ab10a9a569b9156a05b9326d09142b1c8d9ba"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/dust2-b-doors-from-upper-tunnels-smoke-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/4/8012/lineup1.png?v=1784807947",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "1add67d61707b6c488355a9540b1b9a9be1675bc1276bf3632fb156f3a54996d"
+      },
+      "weapon": "smokegrenade",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "dust2-b-site-from-upper-tunnels-flash",
+      "map": "de_dust2",
+      "family": "flash",
+      "grenade": "Flashbang",
+      "side": 2,
+      "title": "B Site from Upper Tunnels",
+      "origin": "Upper Tunnels",
+      "target": "B Site",
+      "source_url": "https://gonade.app/nade/dust2-b-site-from-upper-tunnels-flash",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/dust2-b-site-from-upper-tunnels-flash-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        -2168.858643,
+        1042.062744,
+        103.573364
+      ],
+      "angles": [
+        -17.227493,
+        48.617905,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "Jump throw",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold left mouse, jump and release."
+      },
+      "use": "Conditional practice from Upper Tunnels toward B Site. Coordinate the pop with a teammate’s peek and check friendly exposure.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/dust2-b-site-from-upper-tunnels-flash-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/4/8004/lineup0.png?v=1784807947",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Use the stone corner inside Upper Tunnels.",
+          "sha256": "47a94397b29823dfea762076215ab10a9a569b9156a05b9326d09142b1c8d9ba"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/dust2-b-site-from-upper-tunnels-flash-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/4/8004/lineup1.png?v=1784807947",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "54af738a3edec70d5db0f9dcf454bb0c26572d417204ab4680d94ef38b05a167"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/dust2-b-site-from-upper-tunnels-flash-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/4/8004/lineup0.png?v=1784807947",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Use the stone corner inside Upper Tunnels.",
+        "sha256": "47a94397b29823dfea762076215ab10a9a569b9156a05b9326d09142b1c8d9ba"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/dust2-b-site-from-upper-tunnels-flash-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/4/8004/lineup1.png?v=1784807947",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "54af738a3edec70d5db0f9dcf454bb0c26572d417204ab4680d94ef38b05a167"
+      },
+      "weapon": "flashbang",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "dust2-lower-tunnels-from-upper-tunnels-he",
+      "map": "de_dust2",
+      "family": "he",
+      "grenade": "HE grenade",
+      "side": 2,
+      "title": "Lower Tunnels from Upper Tunnels",
+      "origin": "Upper Tunnels",
+      "target": "Lower Tunnels",
+      "source_url": "https://gonade.app/nade/dust2-lower-tunnels-from-upper-tunnels-he",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/dust2-lower-tunnels-from-upper-tunnels-he-step-1.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        -1320.936157,
+        1059.064941,
+        100.333847
+      ],
+      "angles": [
+        20.904493,
+        45.687138,
+        0.0
+      ],
+      "execution": {
+        "movement": "Running (W)",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Run forward with W to the pictured release alignment. Hold left mouse and release while moving."
+      },
+      "use": "Conditional practice from Upper Tunnels toward Lower Tunnels. Use only against a confirmed occupied area; verify the burst and weapon-ready timing.",
+      "photos": [
+        {
+          "role": "Start position and aim",
+          "url": "/static/utility-reference/dust2-lower-tunnels-from-upper-tunnels-he-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/4/8022/lineup0.png?v=1784807948",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the initial view beside the crates and tunnel stairs.",
+          "sha256": "4a145dbfa4b24f1db92af65f998238d67adc989fa323dc49a5dbd50836e9b6d9"
+        },
+        {
+          "role": "Release alignment",
+          "url": "/static/utility-reference/dust2-lower-tunnels-from-upper-tunnels-he-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/4/8022/lineup1.png?v=1784807948",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the pictured release landmark while moving; this is not the starting aim.",
+          "sha256": "5570cef67aa7126b4c317399a283293dcff5c92d8cb5a0ec712b8071d80c25bc"
+        }
+      ],
+      "position_photo": {
+        "role": "Start position and aim",
+        "url": "/static/utility-reference/dust2-lower-tunnels-from-upper-tunnels-he-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/4/8022/lineup0.png?v=1784807948",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the initial view beside the crates and tunnel stairs.",
+        "sha256": "4a145dbfa4b24f1db92af65f998238d67adc989fa323dc49a5dbd50836e9b6d9"
+      },
+      "aim_photo": {
+        "role": "Start position and aim",
+        "url": "/static/utility-reference/dust2-lower-tunnels-from-upper-tunnels-he-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/4/8022/lineup0.png?v=1784807948",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the initial view beside the crates and tunnel stairs.",
+        "sha256": "4a145dbfa4b24f1db92af65f998238d67adc989fa323dc49a5dbd50836e9b6d9"
+      },
+      "weapon": "hegrenade",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "dust2-goose-from-a-short-molotov",
+      "map": "de_dust2",
+      "family": "fire",
+      "grenade": "Molotov",
+      "side": 2,
+      "title": "Goose from A Short",
+      "origin": "A Short",
+      "target": "Goose",
+      "source_url": "https://gonade.app/nade/dust2-goose-from-a-short-molotov",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/dust2-goose-from-a-short-molotov-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        428.920593,
+        1943.96875,
+        160.0
+      ],
+      "angles": [
+        -17.626881,
+        53.863544,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold left mouse and release."
+      },
+      "use": "Conditional practice from A Short toward Goose. Check floor coverage, extinguishing smokes and your own team’s route.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/dust2-goose-from-a-short-molotov-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/4/8009/lineup0.png?v=1784807947",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Align with the crate edge on A Short.",
+          "sha256": "d2c7b7907cf082fbfb5aaac4cf381ad32c3c66fda4dba834e7623f16cf45d2f6"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/dust2-goose-from-a-short-molotov-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/4/8009/lineup1.png?v=1784807947",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "5a8c7c041b00e3da60a925dd878c27f3c96dd7e4a44707b1e222150cad10f9f3"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/dust2-goose-from-a-short-molotov-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/4/8009/lineup0.png?v=1784807947",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Align with the crate edge on A Short.",
+        "sha256": "d2c7b7907cf082fbfb5aaac4cf381ad32c3c66fda4dba834e7623f16cf45d2f6"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/dust2-goose-from-a-short-molotov-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/4/8009/lineup1.png?v=1784807947",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "5a8c7c041b00e3da60a925dd878c27f3c96dd7e4a44707b1e222150cad10f9f3"
+      },
+      "weapon": "molotov",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "dust2-a-short-from-a-site-smoke",
+      "map": "de_dust2",
+      "family": "smoke",
+      "grenade": "Smoke",
+      "side": 3,
+      "title": "A Short from A Site",
+      "origin": "A Site",
+      "target": "A Short",
+      "source_url": "https://gonade.app/nade/dust2-a-short-from-a-site-smoke",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/dust2-a-short-from-a-site-smoke-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        1235.958984,
+        2561.03125,
+        162.586212
+      ],
+      "angles": [
+        -17.083506,
+        -153.179092,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold left mouse and release."
+      },
+      "use": "Conditional practice from A Site toward A Short. Check sightline coverage and whether your own route remains usable.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/dust2-a-short-from-a-site-smoke-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/4/8019/lineup0.png?v=1784807948",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Use the corner beside the blue crate on A Site.",
+          "sha256": "7350c694e348b19c05faaffbd79164f253afb949c93c9853e55e7fae4277c0be"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/dust2-a-short-from-a-site-smoke-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/4/8019/lineup1.png?v=1784807948",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "405245477f0a5a40af2adde7661b2f9ed0d1cc8ead4424f56999004a4186df69"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/dust2-a-short-from-a-site-smoke-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/4/8019/lineup0.png?v=1784807948",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Use the corner beside the blue crate on A Site.",
+        "sha256": "7350c694e348b19c05faaffbd79164f253afb949c93c9853e55e7fae4277c0be"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/dust2-a-short-from-a-site-smoke-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/4/8019/lineup1.png?v=1784807948",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "405245477f0a5a40af2adde7661b2f9ed0d1cc8ead4424f56999004a4186df69"
+      },
+      "weapon": "smokegrenade",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "dust2-a-short-from-a-site-flash",
+      "map": "de_dust2",
+      "family": "flash",
+      "grenade": "Flashbang",
+      "side": 3,
+      "title": "A Short from A Site",
+      "origin": "A Site",
+      "target": "A Short",
+      "source_url": "https://gonade.app/nade/dust2-a-short-from-a-site-flash",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/dust2-a-short-from-a-site-flash-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        1235.958984,
+        2561.03125,
+        162.586212
+      ],
+      "angles": [
+        -26.013332,
+        -146.427551,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold left mouse and release."
+      },
+      "use": "Conditional practice from A Site toward A Short. Coordinate the pop with a teammate’s peek and check friendly exposure.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/dust2-a-short-from-a-site-flash-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/4/8018/lineup0.png?v=1784807948",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Use the corner beside the blue crate on A Site.",
+          "sha256": "7350c694e348b19c05faaffbd79164f253afb949c93c9853e55e7fae4277c0be"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/dust2-a-short-from-a-site-flash-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/4/8018/lineup1.png?v=1784807948",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "7e5cb8e8e724ca2b0c913d606147b310933babc6192915b6439f72ec16049be9"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/dust2-a-short-from-a-site-flash-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/4/8018/lineup0.png?v=1784807948",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Use the corner beside the blue crate on A Site.",
+        "sha256": "7350c694e348b19c05faaffbd79164f253afb949c93c9853e55e7fae4277c0be"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/dust2-a-short-from-a-site-flash-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/4/8018/lineup1.png?v=1784807948",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "7e5cb8e8e724ca2b0c913d606147b310933babc6192915b6439f72ec16049be9"
+      },
+      "weapon": "flashbang",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "dust2-mid-doors-cross-from-ct-spawn-he",
+      "map": "de_dust2",
+      "family": "he",
+      "grenade": "HE grenade",
+      "side": 3,
+      "title": "Mid Doors Cross from CT Spawn",
+      "origin": "CT Spawn",
+      "target": "Mid Doors Cross",
+      "source_url": "https://gonade.app/nade/dust2-mid-doors-cross-from-ct-spawn-he",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/dust2-mid-doors-cross-from-ct-spawn-he-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        -131.96759,
+        2208.970215,
+        -62.816956
+      ],
+      "angles": [
+        -13.886471,
+        -147.887238,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold left mouse and release."
+      },
+      "use": "Conditional practice from CT Spawn toward Mid Doors Cross. Use only against a confirmed occupied area; verify the burst and weapon-ready timing.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/dust2-mid-doors-cross-from-ct-spawn-he-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/4/8051/lineup0.png?v=1787879780",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Use the wooden crate corner at CT Spawn.",
+          "sha256": "4f93172c3de606edc5cefcd85d3dfd28df6cd5ce19a0b9ed2aa9bde95b285a26"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/dust2-mid-doors-cross-from-ct-spawn-he-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/4/8051/lineup1.png?v=1787879780",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "7cde15ab543087a1f24b7164d968adee33de701f00a625e02c014a0466c43238"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/dust2-mid-doors-cross-from-ct-spawn-he-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/4/8051/lineup0.png?v=1787879780",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Use the wooden crate corner at CT Spawn.",
+        "sha256": "4f93172c3de606edc5cefcd85d3dfd28df6cd5ce19a0b9ed2aa9bde95b285a26"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/dust2-mid-doors-cross-from-ct-spawn-he-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/4/8051/lineup1.png?v=1787879780",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "7cde15ab543087a1f24b7164d968adee33de701f00a625e02c014a0466c43238"
+      },
+      "weapon": "hegrenade",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "dust2-catwalk-from-mid-doors-incendiary",
+      "map": "de_dust2",
+      "family": "fire",
+      "grenade": "Incendiary",
+      "side": 3,
+      "title": "Catwalk from Mid Doors",
+      "origin": "Mid Doors",
+      "target": "Catwalk",
+      "source_url": "https://gonade.app/nade/dust2-catwalk-from-mid-doors-incendiary",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/dust2-catwalk-from-mid-doors-incendiary-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        -276.057007,
+        1772.96875,
+        -41.873291
+      ],
+      "angles": [
+        -13.033427,
+        -138.297668,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "Jump throw",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold left mouse, jump and release."
+      },
+      "use": "Conditional practice from Mid Doors toward Catwalk. Check floor coverage, extinguishing smokes and your own team’s route.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/dust2-catwalk-from-mid-doors-incendiary-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/4/8026/lineup0.png?v=1784807948",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Use the stone wall corner beside Mid Doors.",
+          "sha256": "d8fc4a50572c96a25c75e5ab49c0d14b3fdde419d4bb20eaa98e8ae7e524c2d5"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/dust2-catwalk-from-mid-doors-incendiary-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/4/8026/lineup1.png?v=1784807948",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "d33330c5644d62f24c235d24ce1e67d0813e9e28b0db3c5cd196a66d3cc96d62"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/dust2-catwalk-from-mid-doors-incendiary-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/4/8026/lineup0.png?v=1784807948",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Use the stone wall corner beside Mid Doors.",
+        "sha256": "d8fc4a50572c96a25c75e5ab49c0d14b3fdde419d4bb20eaa98e8ae7e524c2d5"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/dust2-catwalk-from-mid-doors-incendiary-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/4/8026/lineup1.png?v=1784807948",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "d33330c5644d62f24c235d24ce1e67d0813e9e28b0db3c5cd196a66d3cc96d62"
+      },
+      "weapon": "incgrenade",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "mirage-stairs-from-outside-ramp-smoke",
+      "map": "de_mirage",
+      "family": "smoke",
+      "grenade": "Smoke",
+      "side": 2,
+      "title": "Stairs from Outside Ramp",
+      "origin": "Outside Ramp",
+      "target": "Stairs",
+      "source_url": "https://gonade.app/nade/mirage-stairs-from-outside-ramp-smoke",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/mirage-stairs-from-outside-ramp-smoke-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        908.461182,
+        -1036.03125,
+        -195.171875
+      ],
+      "angles": [
+        -64.288162,
+        -158.557617,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "Jump throw",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold left mouse, jump and release."
+      },
+      "use": "Conditional practice from Outside Ramp toward Stairs. Check sightline coverage and whether your own route remains usable.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/mirage-stairs-from-outside-ramp-smoke-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/5/6021/lineup0.png?v=1784807952",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Align with the pictured mortar line on the outside Ramp wall.",
+          "sha256": "385096a253eb024ee02118d16520422bb7b22df1c979ea4bb2d0c0d2eee612ed"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/mirage-stairs-from-outside-ramp-smoke-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/5/6021/lineup1.png?v=1784807952",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "5278a96f9690dd6320e4963f7808ed0428c900f6c36f235c6a4548f81b66a046"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/mirage-stairs-from-outside-ramp-smoke-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/5/6021/lineup0.png?v=1784807952",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Align with the pictured mortar line on the outside Ramp wall.",
+        "sha256": "385096a253eb024ee02118d16520422bb7b22df1c979ea4bb2d0c0d2eee612ed"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/mirage-stairs-from-outside-ramp-smoke-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/5/6021/lineup1.png?v=1784807952",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "5278a96f9690dd6320e4963f7808ed0428c900f6c36f235c6a4548f81b66a046"
+      },
+      "weapon": "smokegrenade",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "mirage-b-site-from-apartments-flash",
+      "map": "de_mirage",
+      "family": "flash",
+      "grenade": "Flashbang",
+      "side": 2,
+      "title": "B Site from Apartments",
+      "origin": "Apartments",
+      "target": "B Site",
+      "source_url": "https://gonade.app/nade/mirage-b-site-from-apartments-flash",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/mirage-b-site-from-apartments-flash-step-1.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        -1019.272339,
+        535.407898,
+        -16.0
+      ],
+      "angles": [
+        -6.044783,
+        144.011642,
+        0.0
+      ],
+      "execution": {
+        "movement": "Running (W)",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Run forward with W to the pictured release alignment. Hold left mouse and release while moving."
+      },
+      "use": "Conditional practice from Apartments toward B Site. Coordinate the pop with a teammate’s peek and check friendly exposure.",
+      "photos": [
+        {
+          "role": "Start position and aim",
+          "url": "/static/utility-reference/mirage-b-site-from-apartments-flash-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/5/6029/lineup0.png?v=1784807952",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Start with the pictured corridor alignment inside Apartments.",
+          "sha256": "7e120c93d6e11eddef755a0226f2d9a98eda020d7c74e40841f9c44437d312a7"
+        },
+        {
+          "role": "Release alignment",
+          "url": "/static/utility-reference/mirage-b-site-from-apartments-flash-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/5/6029/lineup1.png?v=1784807952",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the pictured release landmark while moving; this is not the starting aim.",
+          "sha256": "272073d7d45ac9ea306dd71d02f2afb4b0c95a5823cb6d00ddcb5016977e583a"
+        }
+      ],
+      "position_photo": {
+        "role": "Start position and aim",
+        "url": "/static/utility-reference/mirage-b-site-from-apartments-flash-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/5/6029/lineup0.png?v=1784807952",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Start with the pictured corridor alignment inside Apartments.",
+        "sha256": "7e120c93d6e11eddef755a0226f2d9a98eda020d7c74e40841f9c44437d312a7"
+      },
+      "aim_photo": {
+        "role": "Start position and aim",
+        "url": "/static/utility-reference/mirage-b-site-from-apartments-flash-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/5/6029/lineup0.png?v=1784807952",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Start with the pictured corridor alignment inside Apartments.",
+        "sha256": "7e120c93d6e11eddef755a0226f2d9a98eda020d7c74e40841f9c44437d312a7"
+      },
+      "weapon": "flashbang",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "mirage-ramp-from-a-triple-smoke",
+      "map": "de_mirage",
+      "family": "smoke",
+      "grenade": "Smoke",
+      "side": 3,
+      "title": "Ramp from A Triple",
+      "origin": "A Triple",
+      "target": "Ramp",
+      "source_url": "https://gonade.app/nade/mirage-ramp-from-a-triple-smoke",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/mirage-ramp-from-a-triple-smoke-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        -880.051147,
+        -2264.494629,
+        -108.693787
+      ],
+      "angles": [
+        -8.549417,
+        32.715431,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold left mouse and release."
+      },
+      "use": "Conditional practice from A Triple toward Ramp. Check sightline coverage and whether your own route remains usable.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/mirage-ramp-from-a-triple-smoke-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/5/6025/lineup0.png?v=1784807952",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Use the wall beside the stack of cylinders at Triple.",
+          "sha256": "2a8822b2ee449e96ade82a985698a5b69b0ef158b88f732291ca274bddadd911"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/mirage-ramp-from-a-triple-smoke-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/5/6025/lineup1.png?v=1784807952",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "2fed012fc948133b61370ff661af6d7983bddc8b87cb620b0149e93c5d168925"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/mirage-ramp-from-a-triple-smoke-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/5/6025/lineup0.png?v=1784807952",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Use the wall beside the stack of cylinders at Triple.",
+        "sha256": "2a8822b2ee449e96ade82a985698a5b69b0ef158b88f732291ca274bddadd911"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/mirage-ramp-from-a-triple-smoke-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/5/6025/lineup1.png?v=1784807952",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "2fed012fc948133b61370ff661af6d7983bddc8b87cb620b0149e93c5d168925"
+      },
+      "weapon": "smokegrenade",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "mirage-ramp-from-a-triple-flash",
+      "map": "de_mirage",
+      "family": "flash",
+      "grenade": "Flashbang",
+      "side": 3,
+      "title": "Ramp from A Triple",
+      "origin": "A Triple",
+      "target": "Ramp",
+      "source_url": "https://gonade.app/nade/mirage-ramp-from-a-triple-flash",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/mirage-ramp-from-a-triple-flash-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        -554.96875,
+        -2103.717773,
+        -116.0
+      ],
+      "angles": [
+        -12.723193,
+        38.081459,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold left mouse and release."
+      },
+      "use": "Conditional practice from A Triple toward Ramp. Coordinate the pop with a teammate’s peek and check friendly exposure.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/mirage-ramp-from-a-triple-flash-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/5/6042/lineup0.png?v=1784807954",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Use the pictured crate corner at Triple.",
+          "sha256": "35d0bd12228a7d34b6b75e5fae97254ea99778fe72002124d4709349df5fa829"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/mirage-ramp-from-a-triple-flash-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/5/6042/lineup1.png?v=1784807954",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "70f5844850219d1a8d03cce6f582a8a3495ff93ba28ef52b16e0fb8b22e99aa8"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/mirage-ramp-from-a-triple-flash-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/5/6042/lineup0.png?v=1784807954",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Use the pictured crate corner at Triple.",
+        "sha256": "35d0bd12228a7d34b6b75e5fae97254ea99778fe72002124d4709349df5fa829"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/mirage-ramp-from-a-triple-flash-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/5/6042/lineup1.png?v=1784807954",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "70f5844850219d1a8d03cce6f582a8a3495ff93ba28ef52b16e0fb8b22e99aa8"
+      },
+      "weapon": "flashbang",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "mirage-a-default-from-ct-spawn-incendiary",
+      "map": "de_mirage",
+      "family": "fire",
+      "grenade": "Incendiary",
+      "side": 3,
+      "title": "A Default from CT Spawn",
+      "origin": "CT Spawn",
+      "target": "A Default",
+      "source_url": "https://gonade.app/nade/mirage-a-default-from-ct-spawn-incendiary",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/mirage-a-default-from-ct-spawn-incendiary-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        -1547.39978,
+        -2407.937256,
+        -178.068298
+      ],
+      "angles": [
+        -19.820581,
+        11.280244,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold left mouse and release. The source warns that this incendiary does not cover the whole site."
+      },
+      "use": "Conditional practice from CT Spawn toward A Default. Check floor coverage, extinguishing smokes and your own team’s route.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/mirage-a-default-from-ct-spawn-incendiary-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/5/6026/lineup0.png?v=1784807952",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Use the stone corner beside the CT stairs.",
+          "sha256": "0f1cbea15d1c7fd1165e1c2125736e352fd840e19652c8d4ab8030cc1be9b2d1"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/mirage-a-default-from-ct-spawn-incendiary-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/5/6026/lineup1.png?v=1784807952",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "3c743133e60bc1b52c07b4bdec05f0a50c9b40433c97dd3ac7c55c9f949b6e6b"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/mirage-a-default-from-ct-spawn-incendiary-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/5/6026/lineup0.png?v=1784807952",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Use the stone corner beside the CT stairs.",
+        "sha256": "0f1cbea15d1c7fd1165e1c2125736e352fd840e19652c8d4ab8030cc1be9b2d1"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/mirage-a-default-from-ct-spawn-incendiary-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/5/6026/lineup1.png?v=1784807952",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "3c743133e60bc1b52c07b4bdec05f0a50c9b40433c97dd3ac7c55c9f949b6e6b"
+      },
+      "weapon": "incgrenade",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "ancient-b-site-from-ruins-flash",
+      "map": "de_ancient",
+      "family": "flash",
+      "grenade": "Flashbang",
+      "side": 2,
+      "title": "B Site from Ruins",
+      "origin": "Ruins",
+      "target": "B Site",
+      "source_url": "https://gonade.app/nade/ancient-b-site-from-ruins-flash",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/ancient-b-site-from-ruins-flash-step-1.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        1255.939575,
+        -1483.970581,
+        90.345474
+      ],
+      "angles": [
+        -0.799004,
+        103.745842,
+        0.0
+      ],
+      "execution": {
+        "movement": "Walking (W + Shift)",
+        "jump": "Jump throw",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold W + Shift to walk toward the pictured release alignment. Hold left mouse, jump and release while moving."
+      },
+      "use": "Conditional practice from Ruins toward B Site. Coordinate the pop with a teammate’s peek and check friendly exposure.",
+      "photos": [
+        {
+          "role": "Start position and aim",
+          "url": "/static/utility-reference/ancient-b-site-from-ruins-flash-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/1/2018/lineup0.png?v=1784807918",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the initial alignment beside the Ruins wall.",
+          "sha256": "990c330288cf0695c10183e4041fc281ce7eff9c79eb985693c3c4ff6e7cb1c1"
+        },
+        {
+          "role": "Release alignment",
+          "url": "/static/utility-reference/ancient-b-site-from-ruins-flash-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/1/2018/lineup1.png?v=1784807918",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the pictured release landmark while moving; this is not the starting aim.",
+          "sha256": "8e4bcfb92d98d27c7b1517e00c2c4a206c4e36cdb6dedc7acd118369a1e0a69f"
+        }
+      ],
+      "position_photo": {
+        "role": "Start position and aim",
+        "url": "/static/utility-reference/ancient-b-site-from-ruins-flash-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/1/2018/lineup0.png?v=1784807918",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the initial alignment beside the Ruins wall.",
+        "sha256": "990c330288cf0695c10183e4041fc281ce7eff9c79eb985693c3c4ff6e7cb1c1"
+      },
+      "aim_photo": {
+        "role": "Start position and aim",
+        "url": "/static/utility-reference/ancient-b-site-from-ruins-flash-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/1/2018/lineup0.png?v=1784807918",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the initial alignment beside the Ruins wall.",
+        "sha256": "990c330288cf0695c10183e4041fc281ce7eff9c79eb985693c3c4ff6e7cb1c1"
+      },
+      "weapon": "flashbang",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "ancient-b-long-from-lane-he",
+      "map": "de_ancient",
+      "family": "he",
+      "grenade": "HE grenade",
+      "side": 2,
+      "title": "B Long from Lane",
+      "origin": "Lane",
+      "target": "B Long",
+      "source_url": "https://gonade.app/nade/ancient-b-long-from-lane-he",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/ancient-b-long-from-lane-he-step-1.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        530.173889,
+        -859.96875,
+        180.842499
+      ],
+      "angles": [
+        -17.605927,
+        58.485931,
+        0.0
+      ],
+      "execution": {
+        "movement": "Walking (W + Shift)",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold W + Shift to walk toward the pictured release alignment. Hold left mouse and release while moving."
+      },
+      "use": "Conditional practice from Lane toward B Long. Use only against a confirmed occupied area; verify the burst and weapon-ready timing.",
+      "photos": [
+        {
+          "role": "Start position and aim",
+          "url": "/static/utility-reference/ancient-b-long-from-lane-he-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/1/2023/lineup0.png?v=1784807919",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Use the pictured wall alignment at Lane before walking.",
+          "sha256": "7d9b445ed6b32ee3651d1b3e496672c07bb5543808f49abc9fe762c23557247d"
+        },
+        {
+          "role": "Release alignment",
+          "url": "/static/utility-reference/ancient-b-long-from-lane-he-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/1/2023/lineup1.png?v=1784807919",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the pictured release landmark while moving; this is not the starting aim.",
+          "sha256": "07c38ccf2adc148883faaf0d2a168af6d8d666f7b787c9e5679a2de7034a9a1e"
+        }
+      ],
+      "position_photo": {
+        "role": "Start position and aim",
+        "url": "/static/utility-reference/ancient-b-long-from-lane-he-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/1/2023/lineup0.png?v=1784807919",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Use the pictured wall alignment at Lane before walking.",
+        "sha256": "7d9b445ed6b32ee3651d1b3e496672c07bb5543808f49abc9fe762c23557247d"
+      },
+      "aim_photo": {
+        "role": "Start position and aim",
+        "url": "/static/utility-reference/ancient-b-long-from-lane-he-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/1/2023/lineup0.png?v=1784807919",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Use the pictured wall alignment at Lane before walking.",
+        "sha256": "7d9b445ed6b32ee3651d1b3e496672c07bb5543808f49abc9fe762c23557247d"
+      },
+      "weapon": "hegrenade",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "ancient-b-dark-from-b-doors-molotov",
+      "map": "de_ancient",
+      "family": "fire",
+      "grenade": "Molotov",
+      "side": 2,
+      "title": "B Dark from B Doors",
+      "origin": "B Doors",
+      "target": "B Dark",
+      "source_url": "https://gonade.app/nade/ancient-b-dark-from-b-doors-molotov",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/ancient-b-dark-from-b-doors-molotov-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        1056.941162,
+        -915.466797,
+        70.640625
+      ],
+      "angles": [
+        -29.040295,
+        130.267807,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold left mouse and release."
+      },
+      "use": "Conditional practice from B Doors toward B Dark. Check floor coverage, extinguishing smokes and your own team’s route.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/ancient-b-dark-from-b-doors-molotov-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/1/2010/lineup0.png?v=1784807917",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Tuck into the stone doorpost corner at B Doors.",
+          "sha256": "17b334bb9fc0be2dd5470f91612de859b2cab338bacfcc1096cd85a1964f7ff4"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/ancient-b-dark-from-b-doors-molotov-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/1/2010/lineup1.png?v=1784807917",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "c0e9e3690b64345ff317102c705eec4e83cf700fd201cf7bb42a3ba6253065f6"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/ancient-b-dark-from-b-doors-molotov-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/1/2010/lineup0.png?v=1784807917",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Tuck into the stone doorpost corner at B Doors.",
+        "sha256": "17b334bb9fc0be2dd5470f91612de859b2cab338bacfcc1096cd85a1964f7ff4"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/ancient-b-dark-from-b-doors-molotov-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/1/2010/lineup1.png?v=1784807917",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "c0e9e3690b64345ff317102c705eec4e83cf700fd201cf7bb42a3ba6253065f6"
+      },
+      "weapon": "molotov",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "ancient-mid-elbow-from-red-smoke",
+      "map": "de_ancient",
+      "family": "smoke",
+      "grenade": "Smoke",
+      "side": 3,
+      "title": "Mid Elbow from Red",
+      "origin": "Red",
+      "target": "Mid Elbow",
+      "source_url": "https://gonade.app/nade/ancient-mid-elbow-from-red-smoke",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/ancient-mid-elbow-from-red-smoke-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        -476.072876,
+        232.608353,
+        226.84375
+      ],
+      "angles": [
+        -15.845036,
+        -117.182983,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold left mouse and release. A repeat smoke for Mid control; this is not an instant spawn smoke."
+      },
+      "use": "Conditional practice from Red toward Mid Elbow. Check sightline coverage and whether your own route remains usable.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/ancient-mid-elbow-from-red-smoke-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/1/2009/lineup0.png?v=1784807916",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Use the stone corner in Red.",
+          "sha256": "c9b7cad7528773ed22761c554f22bfafde4067b024d32ffa5f74833003c3fea5"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/ancient-mid-elbow-from-red-smoke-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/1/2009/lineup1.png?v=1784807916",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "9aad5e72c457bbd52cfc3f92d94d4b8af5a1d404425ac8055aef4ebc4af4947e"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/ancient-mid-elbow-from-red-smoke-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/1/2009/lineup0.png?v=1784807916",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Use the stone corner in Red.",
+        "sha256": "c9b7cad7528773ed22761c554f22bfafde4067b024d32ffa5f74833003c3fea5"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/ancient-mid-elbow-from-red-smoke-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/1/2009/lineup1.png?v=1784807916",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "9aad5e72c457bbd52cfc3f92d94d4b8af5a1d404425ac8055aef4ebc4af4947e"
+      },
+      "weapon": "smokegrenade",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "ancient-a-main-from-a-triple-flash",
+      "map": "de_ancient",
+      "family": "flash",
+      "grenade": "Flashbang",
+      "side": 3,
+      "title": "A Main from A Triple",
+      "origin": "A Triple",
+      "target": "A Main",
+      "source_url": "https://gonade.app/nade/ancient-a-main-from-a-triple-flash",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/ancient-a-main-from-a-triple-flash-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        -1026.028198,
+        826.02832,
+        134.931091
+      ],
+      "angles": [
+        -14.12114,
+        -161.867523,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold left mouse and release."
+      },
+      "use": "Conditional practice from A Triple toward A Main. Coordinate the pop with a teammate’s peek and check friendly exposure.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/ancient-a-main-from-a-triple-flash-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/1/2021/lineup0.png?v=1784807918",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Use the pictured stone corner at A Triple.",
+          "sha256": "0291deb612b7cc239c16597accd77dacd0fbc696766c436a290208f244bac9f9"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/ancient-a-main-from-a-triple-flash-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/1/2021/lineup1.png?v=1784807918",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "50184ae5682e59b5972470b483cd9089840883da22e504433a5a304fc924ed0f"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/ancient-a-main-from-a-triple-flash-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/1/2021/lineup0.png?v=1784807918",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Use the pictured stone corner at A Triple.",
+        "sha256": "0291deb612b7cc239c16597accd77dacd0fbc696766c436a290208f244bac9f9"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/ancient-a-main-from-a-triple-flash-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/1/2021/lineup1.png?v=1784807918",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "50184ae5682e59b5972470b483cd9089840883da22e504433a5a304fc924ed0f"
+      },
+      "weapon": "flashbang",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "ancient-lane-from-b-short-he",
+      "map": "de_ancient",
+      "family": "he",
+      "grenade": "HE grenade",
+      "side": 3,
+      "title": "Lane from B Short",
+      "origin": "B Short",
+      "target": "Lane",
+      "source_url": "https://gonade.app/nade/ancient-lane-from-b-short-he",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/ancient-lane-from-b-short-he-step-1.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        650.26123,
+        448.360718,
+        187.080902
+      ],
+      "angles": [
+        -10.190413,
+        -78.442955,
+        0.0
+      ],
+      "execution": {
+        "movement": "Running (W)",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Run forward with W to the pictured release alignment. Hold left mouse and release while moving."
+      },
+      "use": "Conditional practice from B Short toward Lane. Use only against a confirmed occupied area; verify the burst and weapon-ready timing.",
+      "photos": [
+        {
+          "role": "Start position and aim",
+          "url": "/static/utility-reference/ancient-lane-from-b-short-he-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/1/2046/lineup0.png?v=1784807922",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the initial alignment beside the B Short wall and blue crate.",
+          "sha256": "c95a2ac1128a9bfa31c224a10c73b2419a0c068b6fadddf8e16baabc05c1bb25"
+        },
+        {
+          "role": "Release alignment",
+          "url": "/static/utility-reference/ancient-lane-from-b-short-he-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/1/2046/lineup1.png?v=1784807922",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the pictured release landmark while moving; this is not the starting aim.",
+          "sha256": "64329c4eeab4185dff2d581afc0e42dd6c1740ec8ab02450622187036e455990"
+        }
+      ],
+      "position_photo": {
+        "role": "Start position and aim",
+        "url": "/static/utility-reference/ancient-lane-from-b-short-he-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/1/2046/lineup0.png?v=1784807922",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the initial alignment beside the B Short wall and blue crate.",
+        "sha256": "c95a2ac1128a9bfa31c224a10c73b2419a0c068b6fadddf8e16baabc05c1bb25"
+      },
+      "aim_photo": {
+        "role": "Start position and aim",
+        "url": "/static/utility-reference/ancient-lane-from-b-short-he-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/1/2046/lineup0.png?v=1784807922",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the initial alignment beside the B Short wall and blue crate.",
+        "sha256": "c95a2ac1128a9bfa31c224a10c73b2419a0c068b6fadddf8e16baabc05c1bb25"
+      },
+      "weapon": "hegrenade",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "ancient-deep-mid-from-red-incendiary",
+      "map": "de_ancient",
+      "family": "fire",
+      "grenade": "Incendiary",
+      "side": 3,
+      "title": "Deep Mid from Red",
+      "origin": "Red",
+      "target": "Deep Mid",
+      "source_url": "https://gonade.app/nade/ancient-deep-mid-from-red-incendiary",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/ancient-deep-mid-from-red-incendiary-step-1.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        -544.645813,
+        229.726578,
+        226.875
+      ],
+      "angles": [
+        -5.808113,
+        -105.058769,
+        0.0
+      ],
+      "execution": {
+        "movement": "Running (W)",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Run forward with W to the pictured release alignment. Hold left mouse and release while moving. Check the bounce in practice: an excessive bounce can leave part of the intended area uncovered."
+      },
+      "use": "Conditional practice from Red toward Deep Mid. Check floor coverage, extinguishing smokes and your own team’s route.",
+      "photos": [
+        {
+          "role": "Start position and aim",
+          "url": "/static/utility-reference/ancient-deep-mid-from-red-incendiary-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/1/2011/lineup0.png?v=1784807917",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the initial view toward Mid from Red.",
+          "sha256": "f980131908fd778745cd95baaa63dfebe7d9d313e05cedb9c9021a27ee650f9f"
+        },
+        {
+          "role": "Release alignment",
+          "url": "/static/utility-reference/ancient-deep-mid-from-red-incendiary-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/1/2011/lineup1.png?v=1784807917",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the pictured release landmark while moving; this is not the starting aim.",
+          "sha256": "09d8c7ba3446bc34cc4915706242b20200530feea2a4bf00025a6981a4d53037"
+        }
+      ],
+      "position_photo": {
+        "role": "Start position and aim",
+        "url": "/static/utility-reference/ancient-deep-mid-from-red-incendiary-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/1/2011/lineup0.png?v=1784807917",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the initial view toward Mid from Red.",
+        "sha256": "f980131908fd778745cd95baaa63dfebe7d9d313e05cedb9c9021a27ee650f9f"
+      },
+      "aim_photo": {
+        "role": "Start position and aim",
+        "url": "/static/utility-reference/ancient-deep-mid-from-red-incendiary-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/1/2011/lineup0.png?v=1784807917",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the initial view toward Mid from Red.",
+        "sha256": "f980131908fd778745cd95baaa63dfebe7d9d313e05cedb9c9021a27ee650f9f"
+      },
+      "weapon": "incgrenade",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "anubis-camera-from-outside-a-main-smoke",
+      "map": "de_anubis",
+      "family": "smoke",
+      "grenade": "Smoke",
+      "side": 2,
+      "title": "Camera from Outside A Main",
+      "origin": "Outside A Main",
+      "target": "Camera",
+      "source_url": "https://gonade.app/nade/anubis-camera-from-outside-a-main-smoke",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/anubis-camera-from-outside-a-main-smoke-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        1259.969116,
+        600.045166,
+        -52.0
+      ],
+      "angles": [
+        -22.009529,
+        125.524048,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold left mouse and release."
+      },
+      "use": "Conditional practice from Outside A Main toward Camera. Check sightline coverage and whether your own route remains usable.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/anubis-camera-from-outside-a-main-smoke-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/2/1017/lineup0.png?v=1784807939",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Use the wall and crate corner outside A Main.",
+          "sha256": "55d1a6c425ace9f10e3b69269e225e8db9ec99d4d21110223a81248928cd7c0b"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/anubis-camera-from-outside-a-main-smoke-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/2/1017/lineup1.png?v=1784807939",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "b3c34ace6f17dcc20cdb576e5f81fbb9f7a1951c5dff80b0f01326cedc52f8f6"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/anubis-camera-from-outside-a-main-smoke-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/2/1017/lineup0.png?v=1784807939",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Use the wall and crate corner outside A Main.",
+        "sha256": "55d1a6c425ace9f10e3b69269e225e8db9ec99d4d21110223a81248928cd7c0b"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/anubis-camera-from-outside-a-main-smoke-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/2/1017/lineup1.png?v=1784807939",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "b3c34ace6f17dcc20cdb576e5f81fbb9f7a1951c5dff80b0f01326cedc52f8f6"
+      },
+      "weapon": "smokegrenade",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "anubis-a-site-from-outside-a-main-flash",
+      "map": "de_anubis",
+      "family": "flash",
+      "grenade": "Flashbang",
+      "side": 2,
+      "title": "A Site from Outside A Main",
+      "origin": "Outside A Main",
+      "target": "A Site",
+      "source_url": "https://gonade.app/nade/anubis-a-site-from-outside-a-main-flash",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/anubis-a-site-from-outside-a-main-flash-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        1259.951172,
+        600.062622,
+        -52.0
+      ],
+      "angles": [
+        -25.825167,
+        103.42305,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold left mouse and release."
+      },
+      "use": "Conditional practice from Outside A Main toward A Site. Coordinate the pop with a teammate’s peek and check friendly exposure.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/anubis-a-site-from-outside-a-main-flash-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/2/1001/lineup0.png?v=1784807938",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Use the wall and crate corner outside A Main.",
+          "sha256": "0a353f96c6273d301efa7bde4a8d59f3fefd952e11ccf1fe2cf5b910e98259c3"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/anubis-a-site-from-outside-a-main-flash-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/2/1001/lineup1.png?v=1784807938",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "e96aa5262ca0235f9b8a5f6177aecd74ba648611f9e789a8696bcb983308d725"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/anubis-a-site-from-outside-a-main-flash-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/2/1001/lineup0.png?v=1784807938",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Use the wall and crate corner outside A Main.",
+        "sha256": "0a353f96c6273d301efa7bde4a8d59f3fefd952e11ccf1fe2cf5b910e98259c3"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/anubis-a-site-from-outside-a-main-flash-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/2/1001/lineup1.png?v=1784807938",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "e96aa5262ca0235f9b8a5f6177aecd74ba648611f9e789a8696bcb983308d725"
+      },
+      "weapon": "flashbang",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "anubis-mid-window-from-outside-t-spawn-he",
+      "map": "de_anubis",
+      "family": "he",
+      "grenade": "HE grenade",
+      "side": 2,
+      "title": "Mid Window from Outside T Spawn",
+      "origin": "Outside T Spawn",
+      "target": "Mid Window",
+      "source_url": "https://gonade.app/nade/anubis-mid-window-from-outside-t-spawn-he",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/anubis-mid-window-from-outside-t-spawn-he-step-1.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        -893.559387,
+        -859.071899,
+        145.492416
+      ],
+      "angles": [
+        -8.210843,
+        47.632919,
+        0.0
+      ],
+      "execution": {
+        "movement": "Running (W)",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Run forward with W to the pictured release alignment. Hold left mouse and release while moving. Track the marked wall feature with your crosshair while running."
+      },
+      "use": "Conditional practice from Outside T Spawn toward Mid Window. Use only against a confirmed occupied area; verify the burst and weapon-ready timing.",
+      "photos": [
+        {
+          "role": "Start position and aim",
+          "url": "/static/utility-reference/anubis-mid-window-from-outside-t-spawn-he-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/2/1040/lineup0.png?v=1784807941",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the initial view beside the arch outside T Spawn.",
+          "sha256": "6ab80f49fdf01186e474a401fba6f59912dfec7872038dd1177e68f851f6abd4"
+        },
+        {
+          "role": "Release alignment",
+          "url": "/static/utility-reference/anubis-mid-window-from-outside-t-spawn-he-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/2/1040/lineup1.png?v=1784807941",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the pictured release landmark while moving; this is not the starting aim.",
+          "sha256": "f863ba1ce5e0b0c5d99c6c893942a870bc688728219b008e58d51738fbf45a4c"
+        }
+      ],
+      "position_photo": {
+        "role": "Start position and aim",
+        "url": "/static/utility-reference/anubis-mid-window-from-outside-t-spawn-he-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/2/1040/lineup0.png?v=1784807941",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the initial view beside the arch outside T Spawn.",
+        "sha256": "6ab80f49fdf01186e474a401fba6f59912dfec7872038dd1177e68f851f6abd4"
+      },
+      "aim_photo": {
+        "role": "Start position and aim",
+        "url": "/static/utility-reference/anubis-mid-window-from-outside-t-spawn-he-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/2/1040/lineup0.png?v=1784807941",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the initial view beside the arch outside T Spawn.",
+        "sha256": "6ab80f49fdf01186e474a401fba6f59912dfec7872038dd1177e68f851f6abd4"
+      },
+      "weapon": "hegrenade",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "anubis-a-close-from-outside-a-main-molotov",
+      "map": "de_anubis",
+      "family": "fire",
+      "grenade": "Molotov",
+      "side": 2,
+      "title": "A Close from Outside A Main",
+      "origin": "Outside A Main",
+      "target": "A Close",
+      "source_url": "https://gonade.app/nade/anubis-a-close-from-outside-a-main-molotov",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/anubis-a-close-from-outside-a-main-molotov-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        1259.96875,
+        600.045166,
+        -52.0
+      ],
+      "angles": [
+        0.989996,
+        104.988815,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "Jump throw",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold left mouse, jump and release."
+      },
+      "use": "Conditional practice from Outside A Main toward A Close. Check floor coverage, extinguishing smokes and your own team’s route.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/anubis-a-close-from-outside-a-main-molotov-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/2/1009/lineup0.png?v=1784807938",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Use the wall and crate corner outside A Main.",
+          "sha256": "0a353f96c6273d301efa7bde4a8d59f3fefd952e11ccf1fe2cf5b910e98259c3"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/anubis-a-close-from-outside-a-main-molotov-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/2/1009/lineup1.png?v=1784807938",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "0ab8ba38695e4c7fc92fd1b1e9e4323b822d18968d4eff55b1e7b986f02e0931"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/anubis-a-close-from-outside-a-main-molotov-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/2/1009/lineup0.png?v=1784807938",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Use the wall and crate corner outside A Main.",
+        "sha256": "0a353f96c6273d301efa7bde4a8d59f3fefd952e11ccf1fe2cf5b910e98259c3"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/anubis-a-close-from-outside-a-main-molotov-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/2/1009/lineup1.png?v=1784807938",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "0ab8ba38695e4c7fc92fd1b1e9e4323b822d18968d4eff55b1e7b986f02e0931"
+      },
+      "weapon": "molotov",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "anubis-mid-bridge-from-ct-spawn-smoke",
+      "map": "de_anubis",
+      "family": "smoke",
+      "grenade": "Smoke",
+      "side": 3,
+      "title": "Mid Bridge from CT Spawn",
+      "origin": "CT Spawn",
+      "target": "Mid Bridge",
+      "source_url": "https://gonade.app/nade/anubis-mid-bridge-from-ct-spawn-smoke",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/anubis-mid-bridge-from-ct-spawn-smoke-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        -368.966125,
+        2360.88208,
+        88.000244
+      ],
+      "angles": [
+        -31.542225,
+        -82.442856,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "Jump throw",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold left mouse, jump and release. Attackers may reach the crossing before this smoke blooms; do not assume it denies the opening cross."
+      },
+      "use": "Conditional practice from CT Spawn toward Mid Bridge. Check sightline coverage and whether your own route remains usable.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/anubis-mid-bridge-from-ct-spawn-smoke-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/2/1022/lineup0.png?v=1784807940",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Use the pictured wall corner at CT Spawn.",
+          "sha256": "e3bbb767c3c92370596e78bf95e3758033ce3c861fdaad60a873436d59323193"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/anubis-mid-bridge-from-ct-spawn-smoke-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/2/1022/lineup1.png?v=1784807940",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "d07b9e54ecd71163a09e9e0eb1b190139b1549abb94ef8a6e9186d942b7ebe36"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/anubis-mid-bridge-from-ct-spawn-smoke-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/2/1022/lineup0.png?v=1784807940",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Use the pictured wall corner at CT Spawn.",
+        "sha256": "e3bbb767c3c92370596e78bf95e3758033ce3c861fdaad60a873436d59323193"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/anubis-mid-bridge-from-ct-spawn-smoke-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/2/1022/lineup1.png?v=1784807940",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "d07b9e54ecd71163a09e9e0eb1b190139b1549abb94ef8a6e9186d942b7ebe36"
+      },
+      "weapon": "smokegrenade",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "anubis-b-main-from-alley-flash",
+      "map": "de_anubis",
+      "family": "flash",
+      "grenade": "Flashbang",
+      "side": 3,
+      "title": "B Main from Alley",
+      "origin": "Alley",
+      "target": "B Main",
+      "source_url": "https://gonade.app/nade/anubis-b-main-from-alley-flash",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/anubis-b-main-from-alley-flash-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        -1121.056519,
+        1236.035767,
+        65.0
+      ],
+      "angles": [
+        -17.588615,
+        -115.292282,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "Jump throw",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold left mouse, jump and release."
+      },
+      "use": "Conditional practice from Alley toward B Main. Coordinate the pop with a teammate’s peek and check friendly exposure.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/anubis-b-main-from-alley-flash-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/2/1004/lineup0.png?v=1784807938",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Align with the pictured groove in the Alley wall.",
+          "sha256": "e5b2053d0a19eb873a7de7b5c28e0c8f93502d678716cffead757545bf1059b7"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/anubis-b-main-from-alley-flash-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/2/1004/lineup1.png?v=1784807938",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "ee3ef7a9d177e036e3e177f59cd34fca73c1dc5e83bd2e0c18e898b315af8028"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/anubis-b-main-from-alley-flash-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/2/1004/lineup0.png?v=1784807938",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Align with the pictured groove in the Alley wall.",
+        "sha256": "e5b2053d0a19eb873a7de7b5c28e0c8f93502d678716cffead757545bf1059b7"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/anubis-b-main-from-alley-flash-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/2/1004/lineup1.png?v=1784807938",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "ee3ef7a9d177e036e3e177f59cd34fca73c1dc5e83bd2e0c18e898b315af8028"
+      },
+      "weapon": "flashbang",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "anubis-rugs-from-camera-he",
+      "map": "de_anubis",
+      "family": "he",
+      "grenade": "HE grenade",
+      "side": 3,
+      "title": "Rugs from Camera",
+      "origin": "Camera",
+      "target": "Rugs",
+      "source_url": "https://gonade.app/nade/anubis-rugs-from-camera-he",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/anubis-rugs-from-camera-he-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        750.075623,
+        1400.19043,
+        -24.0
+      ],
+      "angles": [
+        5.728394,
+        -60.044804,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "Jump throw",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold left mouse, jump and release."
+      },
+      "use": "Conditional practice from Camera toward Rugs. Use only against a confirmed occupied area; verify the burst and weapon-ready timing.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/anubis-rugs-from-camera-he-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/2/1036/lineup0.png?v=1784807941",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Use the floor and column alignment at Camera.",
+          "sha256": "26cefdb7727402965435512aa0cfa9a61aa8315b4d89c38a716b7e4de6d47cb7"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/anubis-rugs-from-camera-he-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/2/1036/lineup1.png?v=1784807941",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "52b836bae75eb7c26ef791fab9fe703bac2bdc11c60f135e3e9fa7819d23c198"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/anubis-rugs-from-camera-he-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/2/1036/lineup0.png?v=1784807941",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Use the floor and column alignment at Camera.",
+        "sha256": "26cefdb7727402965435512aa0cfa9a61aa8315b4d89c38a716b7e4de6d47cb7"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/anubis-rugs-from-camera-he-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/2/1036/lineup1.png?v=1784807941",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "52b836bae75eb7c26ef791fab9fe703bac2bdc11c60f135e3e9fa7819d23c198"
+      },
+      "weapon": "hegrenade",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "anubis-a-entrance-from-camera-incendiary",
+      "map": "de_anubis",
+      "family": "fire",
+      "grenade": "Incendiary",
+      "side": 3,
+      "title": "A Entrance from Camera",
+      "origin": "Camera",
+      "target": "A Entrance",
+      "source_url": "https://gonade.app/nade/anubis-a-entrance-from-camera-incendiary",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/anubis-a-entrance-from-camera-incendiary-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        667.96875,
+        1379.968994,
+        -24.0
+      ],
+      "angles": [
+        6.569231,
+        -46.424446,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "Jump throw",
+        "buttons": "Both left + right buttons (middle strength)",
+        "steps": "Match the setup and aim photographs. Hold both mouse buttons, jump and release."
+      },
+      "use": "Conditional practice from Camera toward A Entrance. Check floor coverage, extinguishing smokes and your own team’s route.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/anubis-a-entrance-from-camera-incendiary-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/2/1010/lineup0.png?v=1784807939",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Use the corner beside the Camera stairs.",
+          "sha256": "d73125df68196e9303323c7f4cae3f12ce96f7c1430fdf49774340dd9b13f9f9"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/anubis-a-entrance-from-camera-incendiary-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/2/1010/lineup1.png?v=1784807939",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "a76aa0af0295da80af302d7c74585ade50994e4197386c89c3d5665e4b7acd07"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/anubis-a-entrance-from-camera-incendiary-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/2/1010/lineup0.png?v=1784807939",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Use the corner beside the Camera stairs.",
+        "sha256": "d73125df68196e9303323c7f4cae3f12ce96f7c1430fdf49774340dd9b13f9f9"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/anubis-a-entrance-from-camera-incendiary-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/2/1010/lineup1.png?v=1784807939",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "a76aa0af0295da80af302d7c74585ade50994e4197386c89c3d5665e4b7acd07"
+      },
+      "weapon": "incgrenade",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "inferno-b-dark-from-car-molotov",
+      "map": "de_inferno",
+      "family": "fire",
+      "grenade": "Molotov",
+      "side": 2,
+      "title": "B Dark from Car",
+      "origin": "Car",
+      "target": "B Dark",
+      "source_url": "https://gonade.app/nade/inferno-b-dark-from-car-molotov",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/inferno-b-dark-from-car-molotov-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        457.258545,
+        1833.322266,
+        199.999969
+      ],
+      "angles": [
+        -0.401785,
+        103.204956,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "Jump throw",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold left mouse, jump and release."
+      },
+      "use": "Conditional practice from Car toward B Dark. Check floor coverage, extinguishing smokes and your own team’s route.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/inferno-b-dark-from-car-molotov-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/3/7014/lineup0.png?v=1788300020",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Use the flowerpot and doorway corner at Car.",
+          "sha256": "c012080a9217874924adcd554f0bc78f5d9a2f9991ee8229a63cc453455689b3"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/inferno-b-dark-from-car-molotov-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/3/7014/lineup1.png?v=1788300020",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "257f9d085862cf55e857d58c15e821715b3ce7d3f09a6203cfcdb7fb5b583d93"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/inferno-b-dark-from-car-molotov-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/3/7014/lineup0.png?v=1788300020",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Use the flowerpot and doorway corner at Car.",
+        "sha256": "c012080a9217874924adcd554f0bc78f5d9a2f9991ee8229a63cc453455689b3"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/inferno-b-dark-from-car-molotov-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/3/7014/lineup1.png?v=1788300020",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "257f9d085862cf55e857d58c15e821715b3ce7d3f09a6203cfcdb7fb5b583d93"
+      },
+      "weapon": "molotov",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "inferno-bottom-banana-from-ct-spawn-smoke",
+      "map": "de_inferno",
+      "family": "smoke",
+      "grenade": "Smoke",
+      "side": 3,
+      "title": "Bottom Banana from CT Spawn",
+      "origin": "CT Spawn",
+      "target": "Bottom Banana",
+      "source_url": "https://gonade.app/nade/inferno-bottom-banana-from-ct-spawn-smoke",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/inferno-bottom-banana-from-ct-spawn-smoke-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        2035.966797,
+        1914.96875,
+        201.571518
+      ],
+      "angles": [
+        -38.44519,
+        -158.028625,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "Jump throw",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold left mouse, jump and release."
+      },
+      "use": "Conditional practice from CT Spawn toward Bottom Banana. Check sightline coverage and whether your own route remains usable.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/inferno-bottom-banana-from-ct-spawn-smoke-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/3/7037/lineup0.png?v=1784807945",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Use the CT Spawn wall corner beside the chair.",
+          "sha256": "029bc2d9e9a7527a906903e497dc9049cc099729f614b80b449c121246df35c1"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/inferno-bottom-banana-from-ct-spawn-smoke-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/3/7037/lineup1.png?v=1784807945",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "b6d84bf14fe3c9bc702a355291d45853e912e7cb55ec9d8df60b756cda531ea3"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/inferno-bottom-banana-from-ct-spawn-smoke-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/3/7037/lineup0.png?v=1784807945",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Use the CT Spawn wall corner beside the chair.",
+        "sha256": "029bc2d9e9a7527a906903e497dc9049cc099729f614b80b449c121246df35c1"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/inferno-bottom-banana-from-ct-spawn-smoke-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/3/7037/lineup1.png?v=1784807945",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "b6d84bf14fe3c9bc702a355291d45853e912e7cb55ec9d8df60b756cda531ea3"
+      },
+      "weapon": "smokegrenade",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "mirage-a-default-from-top-connector-he",
+      "map": "de_mirage",
+      "family": "he",
+      "grenade": "HE grenade",
+      "side": 3,
+      "title": "A Default from Top Connector",
+      "origin": "Top Connector",
+      "target": "A Default",
+      "source_url": "https://gonade.app/nade/mirage-a-default-from-top-connector-he",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/mirage-a-default-from-top-connector-he-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        -618.03125,
+        -1255.687378,
+        -104.0
+      ],
+      "angles": [
+        -13.721439,
+        -71.620178,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold left mouse and release. Retake or plant-denial practice; verify the timing against an actual plant."
+      },
+      "use": "Conditional practice from Top Connector toward A Default. Use only against a confirmed occupied area; verify the burst and weapon-ready timing.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/mirage-a-default-from-top-connector-he-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/5/6046/lineup0.png?v=1784807954",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Use the corner at the top of Connector.",
+          "sha256": "1ee9b2769a1f7c4b105d87a5888ab84b5d00a31fb3ca4a44e5665da7fdf7eb8b"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/mirage-a-default-from-top-connector-he-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/5/6046/lineup1.png?v=1784807954",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "5fb2b1fde4ba8b0bcd76878d27a63013b2c8f54ec62901352ca83798dd3b3666"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/mirage-a-default-from-top-connector-he-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/5/6046/lineup0.png?v=1784807954",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Use the corner at the top of Connector.",
+        "sha256": "1ee9b2769a1f7c4b105d87a5888ab84b5d00a31fb3ca4a44e5665da7fdf7eb8b"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/mirage-a-default-from-top-connector-he-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/5/6046/lineup1.png?v=1784807954",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "5fb2b1fde4ba8b0bcd76878d27a63013b2c8f54ec62901352ca83798dd3b3666"
+      },
+      "weapon": "hegrenade",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "ancient-a-donut-from-outside-a-main-smoke",
+      "map": "de_ancient",
+      "family": "smoke",
+      "grenade": "Smoke",
+      "side": 2,
+      "title": "A Donut from Outside A Main",
+      "origin": "Outside A Main",
+      "target": "A Donut",
+      "source_url": "https://gonade.app/nade/ancient-a-donut-from-outside-a-main-smoke",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/ancient-a-donut-from-outside-a-main-smoke-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        -2143.96875,
+        -1003.960388,
+        52.808655
+      ],
+      "angles": [
+        -35.900837,
+        71.504608,
+        0.0
+      ],
+      "execution": {
+        "movement": "Forward tap (W)",
+        "jump": "Jump throw",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Tap W for the forward movement specified by the source. Hold left mouse, jump and release. Practise the tap/jump timing; the source does not quantify the tap duration."
+      },
+      "use": "Conditional practice from Outside A Main toward A Donut. Check sightline coverage and whether your own route remains usable.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/ancient-a-donut-from-outside-a-main-smoke-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/1/2004/lineup0.png?v=1784807915",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Use the leaf-covered corner outside A Main.",
+          "sha256": "3bfa0dca4543a03ec8b05f1287cecc6448225d75010aa7e55f00f5a73fe4fd56"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/ancient-a-donut-from-outside-a-main-smoke-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/1/2004/lineup1.png?v=1784807915",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "5a99acce9c05e013a194387ae1c5e7fb0c708a7fb15acac01d9e6e437f50783f"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/ancient-a-donut-from-outside-a-main-smoke-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/1/2004/lineup0.png?v=1784807915",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Use the leaf-covered corner outside A Main.",
+        "sha256": "3bfa0dca4543a03ec8b05f1287cecc6448225d75010aa7e55f00f5a73fe4fd56"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/ancient-a-donut-from-outside-a-main-smoke-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/1/2004/lineup1.png?v=1784807915",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "5a99acce9c05e013a194387ae1c5e7fb0c708a7fb15acac01d9e6e437f50783f"
+      },
+      "weapon": "smokegrenade",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    },
+    {
+      "id": "mirage-sandwich-from-t-roof-molotov",
+      "map": "de_mirage",
+      "family": "fire",
+      "grenade": "Molotov",
+      "side": 2,
+      "title": "Sandwich from T Roof",
+      "origin": "T Roof",
+      "target": "Sandwich",
+      "source_url": "https://gonade.app/nade/mirage-sandwich-from-t-roof-molotov",
+      "source_updated": null,
+      "checked_on": "2026-10-14",
+      "validation": "source_inspected_not_rethrown",
+      "image_url": "/static/utility-reference/mirage-sandwich-from-t-roof-molotov-step-2.jpg",
+      "image_credit": "GO NADE — published lineup photograph",
+      "position": [
+        832.696777,
+        -1255.122925,
+        -45.0
+      ],
+      "angles": [
+        -19.714586,
+        -165.037933,
+        0.0
+      ],
+      "execution": {
+        "movement": "Stationary",
+        "jump": "No jump",
+        "buttons": "Left button (full strength)",
+        "steps": "Match the setup and aim photographs. Hold left mouse and release."
+      },
+      "use": "Conditional practice from T Roof toward Sandwich. Check floor coverage, extinguishing smokes and your own team’s route.",
+      "photos": [
+        {
+          "role": "Where to stand",
+          "url": "/static/utility-reference/mirage-sandwich-from-t-roof-molotov-step-1.jpg",
+          "source_url": "https://gonade.app/images/maps/5/6010/lineup0.png?v=1784807951",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Use the ledge beside the wall on T Roof.",
+          "sha256": "b75617d88b46fef92aa0b5eb07b626e5c144c807d473ce8e949ee23336e55517"
+        },
+        {
+          "role": "Where to aim",
+          "url": "/static/utility-reference/mirage-sandwich-from-t-roof-molotov-step-2.jpg",
+          "source_url": "https://gonade.app/images/maps/5/6010/lineup1.png?v=1784807951",
+          "checked_on": "2026-10-14",
+          "verification": "visually_inspected_source_photo",
+          "caption": "Match the crosshair and landmark in this source photograph.",
+          "sha256": "12eaed3ba3671181599a1d8bcd4809da84734a31bf3a599ef49a51c884fd828a"
+        }
+      ],
+      "position_photo": {
+        "role": "Where to stand",
+        "url": "/static/utility-reference/mirage-sandwich-from-t-roof-molotov-step-1.jpg",
+        "source_url": "https://gonade.app/images/maps/5/6010/lineup0.png?v=1784807951",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Use the ledge beside the wall on T Roof.",
+        "sha256": "b75617d88b46fef92aa0b5eb07b626e5c144c807d473ce8e949ee23336e55517"
+      },
+      "aim_photo": {
+        "role": "Where to aim",
+        "url": "/static/utility-reference/mirage-sandwich-from-t-roof-molotov-step-2.jpg",
+        "source_url": "https://gonade.app/images/maps/5/6010/lineup1.png?v=1784807951",
+        "checked_on": "2026-10-14",
+        "verification": "visually_inspected_source_photo",
+        "caption": "Match the crosshair and landmark in this source photograph.",
+        "sha256": "12eaed3ba3671181599a1d8bcd4809da84734a31bf3a599ef49a51c884fd828a"
+      },
+      "weapon": "molotov",
+      "origin_places": [],
+      "context_places": [],
+      "matching_mode": "nearby_setup_only",
+      "eye_height": 64,
+      "position_basis": "Published setpos treated as eye coordinates; approximate demo-origin comparison within 128 horizontal and 48 vertical units. No verified demo-callout or tactical-context mapping."
+    }
+  ]
+}

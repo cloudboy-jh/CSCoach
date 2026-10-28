@@ -7,7 +7,7 @@ name = "cs2-narrative"
 version = "0.1.0"
 description = "Evidence-backed, cinematic writing from CS2 demos"
 requires-python = ">=3.11"
-dependencies = ["demoparser2==0.42.0", "fastapi>=0.115,<1", "uvicorn>=0.30,<1", "python-multipart>=0.0.18", "pydantic>=2.9,<3", "python-dotenv>=1,<2", "certifi>=2024"]
+dependencies = ["demoparser2==0.42.0", "fastapi>=0.115,<1", "uvicorn>=0.30,<1", "python-multipart>=0.0.18", "pydantic>=2.9,<3", "python-dotenv>=1,<2", "certifi>=2024", "pillow>=11,<13"]
 
 [project.optional-dependencies]
 test = ["pytest>=8", "httpx>=0.27"]
@@ -16,7 +16,7 @@ test = ["pytest>=8", "httpx>=0.27"]
 cs2story = "cs2story.cli:main"
 
 [tool.setuptools.package-data]
-cs2story = ["static/*", "knowledge/*.json"]
+cs2story = ["static/*", "static/site/*", "static/utility-reference/*.jpg", "knowledge/*.json"]
 
 [tool.setuptools.packages.find]
 include = ["cs2story*"]

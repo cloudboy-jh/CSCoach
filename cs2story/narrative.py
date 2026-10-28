@@ -1,6 +1,7 @@
 """Validate a readable narrative separately from the canonical fact timeline."""
 import re
 from decimal import Decimal
+from .writing_style import GAME_LANGUAGE
 
 
 INSTRUCTIONS = """Write readable, cinematic Counter-Strike 2 match prose from evidence.
@@ -9,13 +10,14 @@ Use supplied insight candidates for scene significance, never as performance gra
 Tell what changed in the round; avoid routine knife inventories and small damage totals.
 You are writing scenes, not a commentary log. Combine related facts into flowing
 sentences with an opening, decisive exchange, objective consequence and ending.
-Prefer a short paragraph for each life. Vary sentence length; avoid repeatedly
+Each JSON sentence entry displays as a bullet. Prefer 2-4 concise bullets for each
+life; one point and consequence per entry, without literal bullet markers. Avoid repeatedly
 starting with the player's name or 'At ... seconds'. Omit routine timestamps,
 minor hits, repetitive positions and statistics that interrupt the story. Keep
 the decisive eliminations, death or survival, objective actions and required facts.
 The match overview should tell the observed arc rather than enumerate a stat sheet.
 Round context should briefly frame the sides, objective developments and result.
-Target 50-90 words for a life, 100-160 for the overview, and 20-50 for round context.
+Target 40-70 words for a life, 75-120 for the overview, and 15-35 for round context.
 The overview should establish the sourced event and stakes when supplied, map,
 starting sides, score at the side change, meaningful recorded streaks, the final
 result and selected player's contribution. Explain how those results connect.
@@ -61,7 +63,7 @@ When supplied with revision problems, correct each identified problem using the
 fact timeline. Survival WHEN the round is decided belongs to live play, not
 post_round. Only actions strictly after the result are post_round. Preserve the
 phase recorded on each non-background fact; do not relabel round-end survival.
-"""
+""" + '\n\n' + GAME_LANGUAGE
 
 
 def schema_for(sections):
@@ -77,6 +79,8 @@ def schema_for(sections):
                 "required": ["text", "phase", "fact_ids"], "additionalProperties": False}}},
             "required": ["sentences"], "additionalProperties": False}
     for key, section in sections.items():
+        if section.get('scene_style') == 'player_summary':
+            properties[key]['properties']['sentences'].update(minItems=5, maxItems=5)
         if section.get('scene_style') in {'player_trace', 'match_review'}:
             sentence = properties[key]['properties']['sentences']['items']
             properties[key]['properties']['sentences']['maxItems'] = 32

@@ -42,6 +42,26 @@ def test_model_key_requires_correct_provider(monkeypatch):
     with pytest.raises(ValueError, match='ANTHROPIC_API_KEY'): model_key('claude-sonnet-5-5')
 
 
+def test_image_transport_uses_vision_role_without_logging_images_or_keys(monkeypatch):
+    from io import BytesIO
+    body={'model':'gpt-6.1-sol','instructions':'Inspect pixels.','store':False,
+          'input':[{'role':'user','content':[{'type':'input_image','image_url':'data:image/jpeg;base64,private-pixels'}]}],
+          'text':{'format':{'name':'visual_detection','schema':{'type':'object'}}}}
+    monkeypatch.setenv('OPENAI_VISION_EFFORT','low')
+    def send(request,**kwargs):
+        payload=json.loads(request.data)
+        assert payload['input']==body['input']
+        assert payload['reasoning']['effort']=='low'
+        assert payload['store'] is False
+        return BytesIO(json.dumps({'status':'completed','output':[{'content':[{'type':'output_text','text':'{}'}]}]}).encode())
+    monkeypatch.setattr('urllib.request.urlopen',send)
+    log=[];token=REQUEST_LOG.set(log)
+    try:assert _send(body,'test-secret')=='{}'
+    finally:REQUEST_LOG.reset(token)
+    assert log[0]['role']=='vision' and log[0]['input_bytes']>0
+    assert 'private-pixels' not in json.dumps(log) and 'test-secret' not in json.dumps(log)
+
+
 def test_compact_packet_preserves_facts_and_canonical_evidence(monkeypatch):
     source = {'life': {'kind': 'life', 'facts': [{'id': 'position', 'text': 'Observed at Ramp.',
         'tick': 12, 'phase': 'live', 'evidence_ids': ['s:opening']}], 'required_fact_ids': ['position']}}

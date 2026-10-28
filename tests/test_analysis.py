@@ -53,11 +53,21 @@ def test_model_feedback_preserves_metrics_and_canonical_evidence(match, monkeypa
     original = copy.deepcopy(report)
     def send(body, key):
         sections = json.loads(body['input'])['sections']
-        return json.dumps({name: {'sentences': [
+        result = {name: {'sentences': [
             {'text': 'Observed: ' + section['facts'][0]['text'], 'phase': 'feedback', 'fact_ids': [section['facts'][0]['id']]},
             {'text': 'Interpretation: These totals describe recorded contributions.', 'phase': 'feedback', 'fact_ids': [section['facts'][0]['id']]},
-            {'text': 'Review question: What does playback show about these engagements?', 'phase': 'feedback', 'fact_ids': [section['facts'][0]['id']]}
-        ]} for name, section in sections.items()})
+            {'text': 'Practice 30 small corrections; aim for 24/30 first-shot head hits.' if section.get('practice_plan') else 'Review question: What does playback show about these engagements?',
+             'phase': 'feedback', 'fact_ids': [section['practice_plan'][0]['id'] if section.get('practice_plan') else section['facts'][0]['id']]}
+        ]} for name, section in sections.items()}
+        for name, section in sections.items():
+            if section.get('scene_style') == 'player_summary':
+                fid = section['facts'][0]['id']
+                result[name]['sentences'][0]['text'] = 'Focus on preparing your next recorded engagement.'
+                result[name]['sentences'][1]['text'] = 'Your live contributions included damage and completed objectives.'
+                result[name]['sentences'] += [{'text': text, 'phase': 'feedback', 'fact_ids': [fid]} for text in (
+                    'Track your objective contributions in the next match.',
+                    'Use those contributions as a baseline when planning the next objective attempt.')]
+        return json.dumps(result)
     def review(*args):
         if not supported: raise ValueError('Unsupported inference')
         return {'0': {'supported': True, 'reason': ''}}

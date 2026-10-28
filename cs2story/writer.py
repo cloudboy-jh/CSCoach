@@ -28,11 +28,18 @@ class GenerationError(ValueError):
         from pathlib import Path
         import uuid
         path = Path(__file__).resolve().parent.parent / 'output/generation-failures' / (uuid.uuid4().hex + '.json')
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(diagnostics, ensure_ascii=False, indent=2))
+        self.message = message
         self.diagnostics = diagnostics
-        self.diagnostics_path = str(path)
-        super().__init__(message + ' Diagnostics: ' + str(path))
+        self.diagnostics_path = None
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(diagnostics, ensure_ascii=False, indent=2), encoding='utf-8')
+        except (OSError, UnicodeError) as exc:
+            # Reporting a failed generation must not replace its original cause.
+            super().__init__(message + f' Diagnostics could not be saved ({type(exc).__name__}).')
+        else:
+            self.diagnostics_path = str(path)
+            super().__init__(message + ' Diagnostics: ' + str(path))
 
 
 def run_groups(groups, work, log):
@@ -127,7 +134,7 @@ def _request(model, key, sections, context, repair=None, *, instructions=None):
 def _send(body, key):
     body = copy.deepcopy(body)
     stage = body.get('text', {}).get('format', {}).get('name')
-    role = 'review' if stage in {'sentence_review', 'article_review'} else 'analyst' if stage == 'performance_feedback' else 'writer'
+    role = 'vision' if stage == 'visual_detection' else 'review' if stage in {'sentence_review', 'article_review'} else 'analyst' if stage == 'performance_feedback' else 'writer'
     if str(body['model']).startswith(('gpt-5', 'gpt-6')):
         body['reasoning'] = {'effort': os.environ.get('OPENAI_' + role.upper() + '_EFFORT', 'medium')}
     body['max_output_tokens'] = int(os.environ.get('CS2_' + role.upper() + '_MAX_OUTPUT_TOKENS', '10000'))
@@ -161,7 +168,7 @@ def _send(body, key):
         log.append({'role': role, 'stage': stage, 'model': body['model'], 'reasoning': body.get('reasoning'),
                     'seconds': round(time.monotonic() - started, 2), 'usage': data.get('usage', {}),
                     'max_output_tokens': body['max_output_tokens'], 'packet_mode': os.environ.get('CS2_LLM_PACKET', 'compact'),
-                    'input_bytes': len(body['input'].encode()), 'returned_model': data.get('model'),
+                    'input_bytes': len((body['input'] if isinstance(body['input'], str) else json.dumps(body['input'])).encode()), 'returned_model': data.get('model'),
                     'instruction_sha256': hashlib.sha256(body['instructions'].encode()).hexdigest(),
                     'effort': (os.environ.get('ANTHROPIC_' + role.upper() + '_EFFORT', 'provider_default') if anthropic else body.get('reasoning', {}).get('effort')),
                     'provider': model_provider(body['model']), 'status': data.get('stop_reason') if anthropic else data.get('status')})
@@ -183,9 +190,12 @@ def _review(model, key, section, sentences):
     instructions = AUDIT if section.get("contract_version") == 2 else REVIEW_INSTRUCTIONS
     if section['kind'] == 'feedback' and section.get('contract_version') == 2:
         instructions += '\nFeedback entries are displayed as short standalone bullet points, not a prose paragraph. Do not require paragraph transitions, an introduction or a narrative recap. Check each bullet against its citations and the full subject/round or match context. Preserve conditional review questions and reject invented tactical diagnoses.'
+        instructions += '\nPractice prescriptions contain suggested exercises and editorial goals, not observed match results. Accept direct practice instructions grounded in those facts without requiring playback first. Reject invented visible-threat, crosshair-height or aim-fault diagnoses from horizontal bearing geometry. When a practice plan is provided, require an actionable exercise with repetitions and a success target, not only a request to inspect playback.'
     if section['kind'] == 'feedback' and section.get('contract_version') != 2:
         instructions += '\nFor performance feedback, accept explicitly labelled Interpretation only when it follows directly from cited results. Review question is a conditional suggestion to inspect playback, not an assertion that a tactical mistake occurred. Reject invented positions, intent, available support, economy or counterfactual outcomes.'
         instructions += '\nThe tactical_reference supplies conditional review criteria, never evidence of an observed action. Accept an explicitly conditional playback question using applicable criteria, but reject claims that missing visibility, aim, support, map control or communication were observed. Respect uncovered map/mode coverage and principle exceptions.'
+    if section.get('scene_style') == 'player_summary':
+        instructions += '\nThese five closing points are, in order: one top focus, an evidenced strength, an actionable improvement for that focus, a routine to repeat the strength, and a conditional way to extend that same strength into team impact. Require all five functions and reject generic or disconnected advice. The consistency and extension points must refer to the strength in point 2. Check the selected subject and the full recorded match, not just highlights. Do not infer a stable skill or recurring flaw from isolated outcomes. If evidence is insufficient, accept an explicit limitation with conditional baseline practice instead of invented praise or a fault. Suggested tracking targets are future practice goals, not observed statistics or guarantees.'
     if section['kind'] == 'match_review':
         # Whole-article paragraphs often share supporting rounds. Send each fact
         # once in section_facts instead of repeating the complete round per paragraph.
@@ -196,11 +206,13 @@ def _review(model, key, section, sentences):
     if section.get('scene_style') == 'match_closing':
         instructions += '\nThese are nine closing bullets following a reviewed article: three win reasons, three loss reasons, three improvement priorities. Audit their evidence and consistency. Lists need no introduction or paragraph transitions. Improvements are priorities, not guarantees or proof of unseen tactical defects. Reject unsupported remedies.'
     elif section['kind'] == 'match_review':
-        instructions += '\nAlso read the entire assembled review in paragraph order as an unfamiliar spectator. Assess its argument and transitions, not just isolated factual sentences. Reject disconnected fact montages, unexplained jumps between examples, repeated conclusions, a late roster/stat dump, or clipped fragments that make the explanation hard to follow. Longer connected prose is acceptable; do not require brevity at the expense of comprehension. A chronological transition is acceptable when the reader understands how it develops the central explanation. For a coherence failure, identify the affected sentence index and give an actionable whole-passage revision reason. Do not require a forced chance disclaimer or a fixed quota of round examples.'
+        instructions += '\nAlso read the entire assembled review in paragraph order as a CS2 player who has not seen this match. Each block displays as a bullet. Assess its explanation and relationships, not prose transitions. Reject disconnected fact montages, unexplained jumps between examples, repeated conclusions, a late roster/stat dump, or clipped fragments that make the explanation hard to follow. Prefer concise standalone points; retain the explanation and meaningful qualifications when shortening. Standard CS2 terms and callouts need no glossary. A chronological transition is acceptable when the reader understands how it develops the central explanation. For a coherence failure, identify the affected sentence index and give an actionable whole-passage revision reason. Do not require a forced chance disclaimer or a fixed quota of round examples.'
     reviewer = role_model('review')
     review_key = model_key(reviewer, key if model_provider(reviewer) == model_provider(model) else None)
+    if section.get('scene_style') == 'match_review':
+        instructions += '\nFor this stage, supported means factually supported. A separate mandatory reader review checks organization, repetition, readability, and explanatory depth. Do not mark a supported claim false solely for those editorial concerns. Continue to reject unsupported causal claims, ambiguous numeric scope, incorrect counts, or invented actions; every factual requirement above still applies.'
     candidate = _send({"model": reviewer, "instructions": instructions, "store": False,
-        "input": json.dumps({"section_kind": section["kind"], "scene_style": section.get("scene_style"), "sentences": rows, "tactical_reference": section.get('tactical_reference'), "reader_dossier": section.get("reader_dossier"), "section_facts": generation_sections({"section": section})["section"]["facts"] if section.get("contract_version") == 2 else None}, ensure_ascii=False),
+        "input": json.dumps({"section_kind": section["kind"], "scene_style": section.get("scene_style"), "sentences": rows, "movement_method": section.get('movement_method'), "tactical_reference": section.get('tactical_reference'), "reader_dossier": section.get("reader_dossier"), "section_facts": generation_sections({"section": section})["section"]["facts"] if section.get("contract_version") == 2 else None}, ensure_ascii=False),
         "text": {"format": {"type": "json_schema", "name": "sentence_review", "strict": True,
                              "schema": review_schema(sentences)}}}, review_key)
     try:
@@ -240,6 +252,7 @@ def _rewrite_report(report: dict, model: str | None = None, section_kinds=None, 
         review = {"rejected_groups": [], "accepted_groups": 0, "sentence_reviews": []}
         pending = sections.copy()
         repair = None
+        correction_history = {}
         for attempt in range(3):
             if not pending: break
             candidate = _request(model, key, pending, output["match_context"], repair)
@@ -264,8 +277,13 @@ def _rewrite_report(report: dict, model: str | None = None, section_kinds=None, 
                 review["accepted_groups"] += 1
                 review["sentence_reviews"].append({"section": name, "fact_ids": [f["id"] for f in section["facts"]], "verdicts": verdicts})
             pending = {name: pending[name] for name in failures}
+            for name, reason in failures.items():
+                history = correction_history.setdefault(name, [])
+                if reason not in history:
+                    history.append(reason)
             repair = {"previous_candidate": candidate, "problems": failures,
-                      "instruction": "Revise the failed sections using only supported facts. Correct citation coverage and avoid unsupported inferences."}
+                      "correction_history": {name: correction_history[name].copy() for name in pending},
+                      "instruction": "Revise only the failed sections using supported facts. Resolve the latest problems and every earlier correction in correction_history; do not reintroduce removed filler or unsupported claims. Preserve supported content and citations while applying the requested edits. Word targets are not minimums: a short factual opening is complete when its available setup is stated. Never add metadata disclaimers or generic framing to fill space. Correct citation coverage and avoid unsupported inferences."}
         if pending:
             raise GenerationError('Narrative generation did not pass review; no report was published.',
                                   {'stage': 'writer', 'unresolved': list(pending), 'review': review, 'requests': request_log, 'sections': sections, 'match_context': output['match_context']})

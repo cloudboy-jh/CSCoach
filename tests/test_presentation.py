@@ -215,3 +215,21 @@ def test_caster_story_supports_short_beats_and_seven_paragraphs(match):
     rows[-1]['paragraph'] = 8
     with pytest.raises(ValueError, match='paragraphs'):
         validate_passage({**section,'required_fact_ids':[]},{'sentences':rows})
+
+
+@pytest.mark.parametrize('kind,total,point', [
+    ('life',180,45), ('opening',70,40), ('conclusion',90,40),
+    ('team_round',45,45), ('overview',120,40), ('feedback',120,55),
+    ('match_review',280,50),
+])
+def test_generation_rejects_long_bullets_and_passages_without_truncation(kind,total,point):
+    from cs2story.writing_style import validate_concision
+    rows = [{'text': 'word ' * (point+1), 'fact_ids': ['keep'], 'phase': kind}]
+    original = copy.deepcopy(rows)
+    with pytest.raises(ValueError, match='bullet 1|maximum'):
+        validate_concision(kind, rows)
+    assert rows == original
+    rows = [{'text': 'word ' * point}] * (total // point + 1)
+    with pytest.raises(ValueError, match=f'maximum {total}'):
+        validate_concision(kind, rows)
+    validate_concision(kind, [{'text': 'Short supported finding.'}])

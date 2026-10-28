@@ -68,8 +68,8 @@ def test_coaching_retries_retain_prior_corrections_and_accepted_subjects(match, 
         packet = json.loads(body['input'])
         packets.append(packet)
         return json.dumps({name: {'sentences': [{
-            'text': 'Review whether support was available.', 'phase': 'feedback',
-            'fact_ids': [section['facts'][0]['id']]}]}
+            'text': 'Practice 30 small corrections; aim for 24/30 first-shot head hits.' if section.get('practice_plan') else 'Review whether support was available.', 'phase': 'feedback',
+            'fact_ids': [section['practice_plan'][0]['id'] if section.get('practice_plan') else section['facts'][0]['id']]}]}
             for name, section in packet['sections'].items()})
 
     def review(model, key, section, sentences):

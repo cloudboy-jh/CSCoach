@@ -126,7 +126,7 @@ def analyst_facts(entry):
     if 'insight_candidates' not in entry: return entry['analysis_facts']
     ids = {fid for c in entry['insight_candidates'] for fid in [*c['observation_fact_ids'], *c['consequence_fact_ids']]}
     selected_rounds = {c['round'] for c in entry['insight_candidates']}
-    return [f for f in entry['analysis_facts'] if f['id'] in ids
+    return [f for f in entry['analysis_facts'] if f['id'] in ids or f['id'].startswith(('movement:', 'mechanics:', 'practice:', 'visual:', 'utility-coach:'))
             or (entry['round'] is not None and ':equipment:' in f['id'])
             or (any(f['id'].startswith(f'situation:{n}:') for n in selected_rounds)
                 and (' begins at ' in f['text'] or ' plays the ' in f['text'] or 'first recorded round after a side change' in f['text']))]

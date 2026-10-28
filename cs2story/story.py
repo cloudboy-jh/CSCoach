@@ -260,7 +260,7 @@ def build_story(match: Match, player: str | None = None, team: str | None = None
             evidence[e.id] = {"round": r.number, "phase": "freeze" if r.live_tick is None or e.tick < r.live_tick
                              else "post_round" if r.end_tick is not None and e.tick > r.end_tick else "live",
                              **e.model_dump()}
-        for s in r.samples:
+        for s in [*r.samples, *r.movement_samples]:
             evidence[s.id] = {"round": r.number, "kind": "sample", **s.model_dump()}
     scenes = []
     for r in match.rounds:
@@ -344,7 +344,10 @@ def build_story(match: Match, player: str | None = None, team: str | None = None
 
 
 def markdown(report: dict, citations: bool = True, include_feedback: bool = False) -> str:
-    def prose(facts):
+    def prose(facts, as_bullets=False):
+        if as_bullets:
+            return '\n'.join('- ' + f['text'].replace('\n', '\n  ') +
+                (' [' + ', '.join(f['evidence_ids']) + ']' if citations else '') for f in facts)
         parts = []
         previous = None
         previous_paragraph = None
@@ -357,36 +360,69 @@ def markdown(report: dict, citations: bool = True, include_feedback: bool = Fals
             previous_paragraph = f.get("paragraph")
         return "".join(parts)
     lines = [f"# {report['title']}", "", "Synthetic test data." if report["synthetic"] else f"Source: {report['source']}", "",
-             "## Match overview", "", prose(report.get("summary_narrative", report["summary_facts"]))]
+             "## Match overview", "", prose(report.get("summary_narrative", report["summary_facts"]), bool(report.get('summary_narrative')))]
     if report.get('opening_narrative'):
         c = report['match_context']
         lines = [f"# {' vs '.join(c['teams'].values())}", '',
                  f"Counter-Strike 2 · {report['map']} · {c['game_type']} · {c.get('game_mode', 'unknown')}",
-                 c['format'], '', '## The setting', '', prose(report['opening_narrative'])]
+                 c['format'], '', '## The setting', '', prose(report['opening_narrative'], True)]
         for tid, team in c['teams'].items():
             lines += ['', f'### {team}', ', '.join(p['name'] for p in c['roster'] if p['team'] == tid)]
         lines += ['', f"Following {report['title'].split(' — ')[0]}"]
     for scene in report["rounds"]:
         lines += ["", f"## Round {scene['round']}"]
         if not scene.get("team_narrative"):
-            lines += ["", prose(scene.get("context_narrative", scene["context_facts"]))]
+            lines += ["", prose(scene.get("context_narrative", scene["context_facts"]), bool(scene.get('context_narrative')))]
         for life in scene["lives"]:
-            lines += ["", f"### {life['player']} · {life['status'].replace('_', ' ')}", "", prose(life.get("narrative", life["facts"]))]
+            lines += ["", f"### {life['player']} · {life['status'].replace('_', ' ')}", "", prose(life.get("narrative", life["facts"]), bool(life.get('narrative')))]
         if scene.get("team_narrative"):
-            lines += ["", prose(scene["team_narrative"])]
+            lines += ["", prose(scene["team_narrative"], True)]
     if include_feedback:
         lines += ["", "## Performance review", "", report["feedback"]["method"], ""]
         for entry in report["feedback"]["rounds"]:
-            lines += [prose(entry['narrative']) if entry.get('narrative') else prose([entry["observation"], *entry.get('insight_observations', [])]), ""]
+            lines += practice_markdown(entry)
+            lines += [prose(entry['narrative'], True) if entry.get('narrative') else prose([entry["observation"], *entry.get('insight_observations', [])]), ""]
             if not entry.get('narrative'):
                 lines += [entry["review_prompt"]["label"] + ": " + entry["review_prompt"]["text"], ""]
         lines += ["", "## Overall performance review", ""]
         for entry in report["feedback"]["overall"]:
-            lines += [prose(entry['narrative']) if entry.get('narrative') else prose([entry["observation"], *entry.get('insight_observations', [])]), ""]
+            lines += practice_markdown(entry)
+            if not entry.get('player_summary'):
+                lines += [prose(entry['narrative'], True) if entry.get('narrative') else prose([entry["observation"], *entry.get('insight_observations', [])]), ""]
+            if entry.get('movement_analysis'):
+                movement = entry['movement_analysis']
+                lines += ['', '### Movement at shot: ' + entry['subject'], '', movement['text'],
+                          'Playback: ' + movement['playback_status'].replace('_', ' ')]
+                for pattern in movement['summary']['patterns']:
+                    lines += [pattern['practice'], pattern['target']]
+                lines += [f"[Weapon data]({movement['profile']['source']}) · [Reference criterion]({movement['profile']['criterion_source']})"]
             if not entry.get('narrative'):
                 lines += [entry['review_prompt']['label'] + ': ' + entry['review_prompt']['text'], '']
     if report.get('conclusion_narrative'):
-        lines += ['', '## Conclusion', '', prose(report['conclusion_narrative'])]
+        lines += ['', '## Conclusion', '', prose(report['conclusion_narrative'], True)]
+    if include_feedback:
+        from .player_summary import summary_markdown
+        lines += [summary_markdown([e.get('player_summary') for e in report['feedback']['overall']], citations)]
     lines += ["", "## Reading the narrative", "", *[f"- {note}" for note in report["notes"]],
               *[f"- {warning}" for warning in report["warnings"]], ""]
     return "\n".join(lines)
+
+
+def practice_markdown(entry):
+    lines=[]
+    for p in entry.get('utility_analysis', {}).get('priorities', []):
+        lines += [f"Utility timing · Round {p['round']} · {t['seconds']}s into live play · {t['weapon']} released (tick {t['tick']})" for t in p.get('timing', [])]
+        if p.get('assessment'):
+            lines += [p['assessment']['label'] + ': ' + p['assessment']['text']]
+        lines += ['', '#### Utility · '+p['title']+f" · Round {p['round']}",
+                  'What you did: '+p['observation'], 'What to try instead: '+p['alternative'],
+                  'Why: '+p['benefit'], 'Practice: '+p['practice'], 'Check: '+p['check'],
+                  *[x['text']+' '+x['source_url'] for x in p['pro_examples']], p['pro_status'], p['pro_scope']]
+    if entry.get('visual_analysis'):
+        v=entry['visual_analysis']
+        lines += ['', '### Visual review: '+entry['subject']+(f" · Round {entry['round']}" if entry['round'] else ''),
+                  f"{v['assessed_windows']}/{v['reviewed_windows']} rendered combat windows have assessable weapon-ready placement."]
+        lines += [f"Round {w['round']}: {f['text']}" for w in v['windows'] for f in w['findings']]
+    for d in entry.get('mechanics_analysis',{}).get('practice_plan',[]):
+        lines += ['', '#### '+d['title'],d['reason'],d['steps'],d['target']]
+    return lines

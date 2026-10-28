@@ -1,0 +1,363 @@
+{
+  "version": 1,
+  "scope": "Ten published Mirage T spawn positions and instant mid-Window recipes. Coordinate eligibility only; no universal spawn numbering, current-build guarantee, or CT arrival-time inference.",
+  "coordinate_basis": "Source setpos eye coordinates; compare standing demo origin with a 64-unit offset and 8-unit vertical tolerance. Require exact freeze-end sample and <=2 horizontal units.",
+  "spawns": [
+    {
+      "id": "mirage-csnades-spawn-1",
+      "source_spawn_number": 1,
+      "map": "de_mirage",
+      "side": 2,
+      "weapon": "smokegrenade",
+      "target": "Mid Window / Snipers Nest",
+      "target_nav_places": [
+        "SnipersNest"
+      ],
+      "title": "Mid Window from spawn #1 (CSNADES numbering)",
+      "job": "Practise the setup for your spawn #1",
+      "console_eye_position": [
+        1296,
+        32,
+        -103.96875
+      ],
+      "practice_angles": [
+        -28.912655,
+        -165.958206
+      ],
+      "source_url": "https://csnades.gg/mirage/smokes/window-from-t-spawn-1",
+      "guide_url": "https://csnades.gg/guides/mirage-instant-window-smokes",
+      "source_updated": "2025-02-24",
+      "checked_on": "2026-10-15",
+      "verification": "published_spawn_guide_not_current_build_rethrown",
+      "photos": [],
+      "steps": [
+        "Use this only when your freeze-end position matches this spawn. Spawn numbers belong to this guide; other sites may number them differently.",
+        "Match this spawn\u2019s aim reference in the linked guide. The practice angles are available in source evidence; a different working variant does not need to be replaced.",
+        "Prepare a full-strength smoke with left mouse during freeze time. As the round starts, briefly press forward, jump and release promptly; follow the guide video for the precise W/jump/release coordination.",
+        "Rehearse from the exact spawn and inspect mid Window coverage. Judge the time from round start to usable coverage, including setup and movement, rather than flight time alone."
+      ],
+      "attribution": "CSNADES spawn-specific learning reference; not independently verified professional use or current-build success."
+    },
+    {
+      "id": "mirage-csnades-spawn-2",
+      "source_spawn_number": 2,
+      "map": "de_mirage",
+      "side": 2,
+      "weapon": "smokegrenade",
+      "target": "Mid Window / Snipers Nest",
+      "target_nav_places": [
+        "SnipersNest"
+      ],
+      "title": "Mid Window from spawn #2 (CSNADES numbering)",
+      "job": "Practise the setup for your spawn #2",
+      "console_eye_position": [
+        1296,
+        -352,
+        -103.96875
+      ],
+      "practice_angles": [
+        -42.455078,
+        -173.246902
+      ],
+      "source_url": "https://csnades.gg/mirage/smokes/window-from-t-spawn-2",
+      "guide_url": "https://csnades.gg/guides/mirage-instant-window-smokes",
+      "source_updated": "2025-02-24",
+      "checked_on": "2026-10-15",
+      "verification": "published_spawn_guide_not_current_build_rethrown",
+      "photos": [],
+      "steps": [
+        "Use this only when your freeze-end position matches this spawn. Spawn numbers belong to this guide; other sites may number them differently.",
+        "Match this spawn\u2019s aim reference in the linked guide. The practice angles are available in source evidence; a different working variant does not need to be replaced.",
+        "Prepare a full-strength smoke with left mouse during freeze time. As the round starts, briefly press forward, jump and release promptly; follow the guide video for the precise W/jump/release coordination.",
+        "Rehearse from the exact spawn and inspect mid Window coverage. Judge the time from round start to usable coverage, including setup and movement, rather than flight time alone."
+      ],
+      "attribution": "CSNADES spawn-specific learning reference; not independently verified professional use or current-build success."
+    },
+    {
+      "id": "mirage-csnades-spawn-3",
+      "source_spawn_number": 3,
+      "map": "de_mirage",
+      "side": 2,
+      "weapon": "smokegrenade",
+      "target": "Mid Window / Snipers Nest",
+      "target_nav_places": [
+        "SnipersNest"
+      ],
+      "title": "Mid Window from spawn #3 (CSNADES numbering)",
+      "job": "Practise the setup for your spawn #3",
+      "console_eye_position": [
+        1216,
+        -16,
+        -102.953156
+      ],
+      "practice_angles": [
+        -42.52774,
+        -165.856476
+      ],
+      "source_url": "https://csnades.gg/mirage/smokes/window-from-t-spawn-3",
+      "guide_url": "https://csnades.gg/guides/mirage-instant-window-smokes",
+      "source_updated": "2025-02-24",
+      "checked_on": "2026-10-15",
+      "verification": "published_spawn_guide_not_current_build_rethrown",
+      "photos": [],
+      "steps": [
+        "Use this only when your freeze-end position matches this spawn. Spawn numbers belong to this guide; other sites may number them differently.",
+        "Match this spawn\u2019s aim reference in the linked guide. The practice angles are available in source evidence; a different working variant does not need to be replaced.",
+        "Prepare a full-strength smoke with left mouse during freeze time. As the round starts, briefly press forward, jump and release promptly; follow the guide video for the precise W/jump/release coordination.",
+        "Rehearse from the exact spawn and inspect mid Window coverage. Judge the time from round start to usable coverage, including setup and movement, rather than flight time alone."
+      ],
+      "attribution": "CSNADES spawn-specific learning reference; not independently verified professional use or current-build success."
+    },
+    {
+      "id": "mirage-csnades-spawn-4",
+      "source_spawn_number": 4,
+      "map": "de_mirage",
+      "side": 2,
+      "weapon": "smokegrenade",
+      "target": "Mid Window / Snipers Nest",
+      "target_nav_places": [
+        "SnipersNest"
+      ],
+      "title": "Mid Window from spawn #4 (CSNADES numbering)",
+      "job": "Practise the setup for your spawn #4",
+      "console_eye_position": [
+        1216,
+        -115,
+        -102.953156
+      ],
+      "practice_angles": [
+        -44.461876,
+        -167.666443
+      ],
+      "source_url": "https://csnades.gg/mirage/smokes/window-from-t-spawn-4",
+      "guide_url": "https://csnades.gg/guides/mirage-instant-window-smokes",
+      "source_updated": "2025-02-24",
+      "checked_on": "2026-10-15",
+      "verification": "published_spawn_guide_not_current_build_rethrown",
+      "photos": [
+        {
+          "role": "Aim reference for spawn #4",
+          "url": "https://assets.csnades.gg/nades/mirage-smoke-S7EHNmGtcB/lineup.webp",
+          "caption": "CSNADES published variant. Your working aim may differ."
+        }
+      ],
+      "steps": [
+        "Use this only when your freeze-end position matches this spawn. Spawn numbers belong to this guide; other sites may number them differently.",
+        "Match this spawn\u2019s aim reference in the linked guide. The practice angles are available in source evidence; a different working variant does not need to be replaced.",
+        "Prepare a full-strength smoke with left mouse during freeze time. As the round starts, briefly press forward, jump and release promptly; follow the guide video for the precise W/jump/release coordination.",
+        "Rehearse from the exact spawn and inspect mid Window coverage. Judge the time from round start to usable coverage, including setup and movement, rather than flight time alone."
+      ],
+      "attribution": "CSNADES spawn-specific learning reference; not independently verified professional use or current-build success."
+    },
+    {
+      "id": "mirage-csnades-spawn-5",
+      "source_spawn_number": 5,
+      "map": "de_mirage",
+      "side": 2,
+      "weapon": "smokegrenade",
+      "target": "Mid Window / Snipers Nest",
+      "target_nav_places": [
+        "SnipersNest"
+      ],
+      "title": "Mid Window from spawn #5 (CSNADES numbering)",
+      "job": "Practise the setup for your spawn #5",
+      "console_eye_position": [
+        1216,
+        -211,
+        -100.616211
+      ],
+      "practice_angles": [
+        -46.031891,
+        -170.316223
+      ],
+      "source_url": "https://csnades.gg/mirage/smokes/window-from-t-spawn-5",
+      "guide_url": "https://csnades.gg/guides/mirage-instant-window-smokes",
+      "source_updated": "2025-02-24",
+      "checked_on": "2026-10-15",
+      "verification": "published_spawn_guide_not_current_build_rethrown",
+      "photos": [],
+      "steps": [
+        "Use this only when your freeze-end position matches this spawn. Spawn numbers belong to this guide; other sites may number them differently.",
+        "Match this spawn\u2019s aim reference in the linked guide. The practice angles are available in source evidence; a different working variant does not need to be replaced.",
+        "Prepare a full-strength smoke with left mouse during freeze time. As the round starts, briefly press forward, jump and release promptly; follow the guide video for the precise W/jump/release coordination.",
+        "Rehearse from the exact spawn and inspect mid Window coverage. Judge the time from round start to usable coverage, including setup and movement, rather than flight time alone."
+      ],
+      "attribution": "CSNADES spawn-specific learning reference; not independently verified professional use or current-build success."
+    },
+    {
+      "id": "mirage-csnades-spawn-6",
+      "source_spawn_number": 6,
+      "map": "de_mirage",
+      "side": 2,
+      "weapon": "smokegrenade",
+      "target": "Mid Window / Snipers Nest",
+      "target_nav_places": [
+        "SnipersNest"
+      ],
+      "title": "Mid Window from spawn #6 (CSNADES numbering)",
+      "job": "Practise the setup for your spawn #6",
+      "console_eye_position": [
+        1216.000122,
+        -307.000244,
+        -100.814453
+      ],
+      "practice_angles": [
+        -46.432678,
+        -170.927353
+      ],
+      "source_url": "https://csnades.gg/mirage/smokes/window-from-t-spawn-6",
+      "guide_url": "https://csnades.gg/guides/mirage-instant-window-smokes",
+      "source_updated": "2025-02-24",
+      "checked_on": "2026-10-15",
+      "verification": "published_spawn_guide_not_current_build_rethrown",
+      "photos": [],
+      "steps": [
+        "Use this only when your freeze-end position matches this spawn. Spawn numbers belong to this guide; other sites may number them differently.",
+        "Match this spawn\u2019s aim reference in the linked guide. The practice angles are available in source evidence; a different working variant does not need to be replaced.",
+        "Prepare a full-strength smoke with left mouse during freeze time. As the round starts, briefly press forward, jump and release promptly; follow the guide video for the precise W/jump/release coordination.",
+        "Rehearse from the exact spawn and inspect mid Window coverage. Judge the time from round start to usable coverage, including setup and movement, rather than flight time alone."
+      ],
+      "attribution": "CSNADES spawn-specific learning reference; not independently verified professional use or current-build success."
+    },
+    {
+      "id": "mirage-csnades-spawn-7",
+      "source_spawn_number": 7,
+      "map": "de_mirage",
+      "side": 2,
+      "weapon": "smokegrenade",
+      "target": "Mid Window / Snipers Nest",
+      "target_nav_places": [
+        "SnipersNest"
+      ],
+      "title": "Mid Window from spawn #7 (CSNADES numbering)",
+      "job": "Practise the setup for your spawn #7",
+      "console_eye_position": [
+        1135.997314,
+        32.00264,
+        -100.788452
+      ],
+      "practice_angles": [
+        -45.47982,
+        -164.376617
+      ],
+      "source_url": "https://csnades.gg/mirage/smokes/window-from-t-spawn-7",
+      "guide_url": "https://csnades.gg/guides/mirage-instant-window-smokes",
+      "source_updated": "2025-02-24",
+      "checked_on": "2026-10-15",
+      "verification": "published_spawn_guide_not_current_build_rethrown",
+      "photos": [],
+      "steps": [
+        "Use this only when your freeze-end position matches this spawn. Spawn numbers belong to this guide; other sites may number them differently.",
+        "Match this spawn\u2019s aim reference in the linked guide. The practice angles are available in source evidence; a different working variant does not need to be replaced.",
+        "Prepare a full-strength smoke with left mouse during freeze time. As the round starts, briefly press forward, jump and release promptly; follow the guide video for the precise W/jump/release coordination.",
+        "Rehearse from the exact spawn and inspect mid Window coverage. Judge the time from round start to usable coverage, including setup and movement, rather than flight time alone."
+      ],
+      "attribution": "CSNADES spawn-specific learning reference; not independently verified professional use or current-build success."
+    },
+    {
+      "id": "mirage-csnades-spawn-8",
+      "source_spawn_number": 8,
+      "map": "de_mirage",
+      "side": 2,
+      "weapon": "smokegrenade",
+      "target": "Mid Window / Snipers Nest",
+      "target_nav_places": [
+        "SnipersNest"
+      ],
+      "title": "Mid Window from spawn #8 (CSNADES numbering)",
+      "job": "Practise the setup for your spawn #8",
+      "console_eye_position": [
+        1136.049194,
+        -63.972839,
+        -100.699768
+      ],
+      "practice_angles": [
+        -42.432495,
+        -166.298752
+      ],
+      "source_url": "https://csnades.gg/mirage/smokes/window-from-t-spawn-8",
+      "guide_url": "https://csnades.gg/guides/mirage-instant-window-smokes",
+      "source_updated": "2025-02-24",
+      "checked_on": "2026-10-15",
+      "verification": "published_spawn_guide_not_current_build_rethrown",
+      "photos": [],
+      "steps": [
+        "Use this only when your freeze-end position matches this spawn. Spawn numbers belong to this guide; other sites may number them differently.",
+        "Match this spawn\u2019s aim reference in the linked guide. The practice angles are available in source evidence; a different working variant does not need to be replaced.",
+        "Prepare a full-strength smoke with left mouse during freeze time. As the round starts, briefly press forward, jump and release promptly; follow the guide video for the precise W/jump/release coordination.",
+        "Rehearse from the exact spawn and inspect mid Window coverage. Judge the time from round start to usable coverage, including setup and movement, rather than flight time alone."
+      ],
+      "attribution": "CSNADES spawn-specific learning reference; not independently verified professional use or current-build success."
+    },
+    {
+      "id": "mirage-csnades-spawn-9",
+      "source_spawn_number": 9,
+      "map": "de_mirage",
+      "side": 2,
+      "weapon": "smokegrenade",
+      "target": "Mid Window / Snipers Nest",
+      "target_nav_places": [
+        "SnipersNest"
+      ],
+      "title": "Mid Window from spawn #9 (CSNADES numbering)",
+      "job": "Practise the setup for your spawn #9",
+      "console_eye_position": [
+        1136.052612,
+        -160.017456,
+        -100.667618
+      ],
+      "practice_angles": [
+        -42.8787,
+        -168.192429
+      ],
+      "source_url": "https://csnades.gg/mirage/smokes/window-from-t-spawn-9",
+      "guide_url": "https://csnades.gg/guides/mirage-instant-window-smokes",
+      "source_updated": "2025-02-24",
+      "checked_on": "2026-10-15",
+      "verification": "published_spawn_guide_not_current_build_rethrown",
+      "photos": [],
+      "steps": [
+        "Use this only when your freeze-end position matches this spawn. Spawn numbers belong to this guide; other sites may number them differently.",
+        "Match this spawn\u2019s aim reference in the linked guide. The practice angles are available in source evidence; a different working variant does not need to be replaced.",
+        "Prepare a full-strength smoke with left mouse during freeze time. As the round starts, briefly press forward, jump and release promptly; follow the guide video for the precise W/jump/release coordination.",
+        "Rehearse from the exact spawn and inspect mid Window coverage. Judge the time from round start to usable coverage, including setup and movement, rather than flight time alone."
+      ],
+      "attribution": "CSNADES spawn-specific learning reference; not independently verified professional use or current-build success."
+    },
+    {
+      "id": "mirage-csnades-spawn-10",
+      "source_spawn_number": 10,
+      "map": "de_mirage",
+      "side": 2,
+      "weapon": "smokegrenade",
+      "target": "Mid Window / Snipers Nest",
+      "target_nav_places": [
+        "SnipersNest"
+      ],
+      "title": "Mid Window from spawn #10 (CSNADES numbering)",
+      "job": "Practise the setup for your spawn #10",
+      "console_eye_position": [
+        1135.99585,
+        -256,
+        -100.836365
+      ],
+      "practice_angles": [
+        -27.582813,
+        -171.1586
+      ],
+      "source_url": "https://csnades.gg/mirage/smokes/window-from-t-spawn-10",
+      "guide_url": "https://csnades.gg/guides/mirage-instant-window-smokes",
+      "source_updated": "2025-02-24",
+      "checked_on": "2026-10-15",
+      "verification": "published_spawn_guide_not_current_build_rethrown",
+      "photos": [],
+      "steps": [
+        "Use this only when your freeze-end position matches this spawn. Spawn numbers belong to this guide; other sites may number them differently.",
+        "Match this spawn\u2019s aim reference in the linked guide. The practice angles are available in source evidence; a different working variant does not need to be replaced.",
+        "Prepare a full-strength smoke with left mouse during freeze time. As the round starts, briefly press forward, jump and release promptly; follow the guide video for the precise W/jump/release coordination.",
+        "Rehearse from the exact spawn and inspect mid Window coverage. Judge the time from round start to usable coverage, including setup and movement, rather than flight time alone."
+      ],
+      "attribution": "CSNADES spawn-specific learning reference; not independently verified professional use or current-build success."
+    }
+  ]
+}

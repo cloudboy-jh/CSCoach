@@ -91,6 +91,43 @@ def test_readability_failure_is_transactional_despite_supported_claims(match,mon
     assert [x[0] for x in seen].count('match_editorial_brief')==1
 
 
+def test_readability_retry_retains_earlier_factual_corrections(match,monkeypatch):
+    """A readability rewrite must not reintroduce the first draft's causal claim."""
+    import cs2story.review_article as article
+    import cs2story.writer as writer
+    seen,_=mock_stages(match,monkeypatch)
+    original=article.call
+    factual_problem='Some under-equipped wins do not prove the half was not equipment-dependent.'
+    reader_problem='Connect the opening-fight finding to its consequence.'
+    audits=[];revisions=[];reader_calls=[]
+    def audit(model,key,section,rows):
+        if section.get('scene_style')!='match_closing':
+            audits.append(rows)
+            if len(audits)==1:raise ValueError(factual_problem)
+        return {'0':{'supported':True,'reason':'Supported'}}
+    def request(model,key,stage,instructions,payload,schema):
+        result=original(model,key,stage,instructions,payload,schema)
+        if stage=='match_article':
+            revisions.append(copy.deepcopy(payload['revision']))
+            if len(revisions)==2:
+                history=payload['revision']['review_history']
+                assert [h['stage'] for h in history]==['combined_audit']
+                assert factual_problem in history[0]['reason']
+                assert reader_problem in history[0]['reason']
+                assert 'Review corrections override the editorial brief' in instructions
+        if stage=='article_review':
+            reader_calls.append(payload)
+            if len(reader_calls)==1:return {**result,'accepted':False,'problems':[reader_problem]}
+        return result
+    monkeypatch.setattr(writer,'_review',audit)
+    monkeypatch.setattr(article,'call',request)
+    result=generate_match_review(match)
+    assert len(revisions)==2 and len(audits)==2
+    assert len(revisions[1]['review_history'])==1  # Earlier payloads remain unchanged.
+    assert len(result['review']['rejections'])==1
+    assert result['review']['reader']['accepted'] is True
+
+
 def test_bounded_copyedit_rejects_changes_to_approved_paragraphs(match,monkeypatch):
     from cs2story.writer import GenerationError
     seen,_=mock_stages(match,monkeypatch)
@@ -99,6 +136,19 @@ def test_bounded_copyedit_rejects_changes_to_approved_paragraphs(match,monkeypat
     assert 'unaffected paragraph' in str(caught.value.diagnostics)
     assert [x[0] for x in seen].count('match_article')==3
     assert not any(x[0]=='match_article_citations' for x in seen)
+
+
+def test_reader_acceptance_cannot_override_failed_factual_audit(match,monkeypatch):
+    import cs2story.writer as writer
+    seen,_=mock_stages(match,monkeypatch)
+    def reject(*args):
+        raise ValueError('Unsupported match statistic')
+    monkeypatch.setattr(writer,'_review',reject)
+    with pytest.raises(writer.GenerationError) as caught:
+        generate_match_review(match)
+    assert [x[0] for x in seen].count('article_review')==3
+    assert [x[0] for x in seen].count('match_closing')==0
+    assert all('Unsupported match statistic' in row['reason'] for row in caught.value.diagnostics['rejections'])
 
 
 def test_closing_lists_require_three_supported_bullets_and_export_after_article(match):
@@ -111,7 +161,8 @@ def test_closing_lists_require_three_supported_bullets_and_export_after_article(
     assert all(b['evidence_ids'] for s in sections for b in s['bullets'])
     text=review_markdown({**packet,'text':'An unchanged article.','closing_sections':sections})
     assert text.index('An unchanged article.')<text.index('## '+sections[0]['title'])
-    assert text.count('\n- ')==9
+    assert '\n- An unchanged article.' in text
+    assert text[text.index('## '+sections[0]['title']):].count('\n- ')==9
     bad=copy.deepcopy(candidate);bad['improvements'].pop()
     with pytest.raises(ValueError,match='exactly three'):closing_sections(packet,bad)
     bad=copy.deepcopy(candidate);bad['improvements'][0]['fact_ids']=['unrecorded']
@@ -201,3 +252,23 @@ def test_writer_receives_selected_illustrations_not_all_round_logs(match,monkeyp
     assert {f['id'] for f in evidence if f['id'].startswith('review:round:')}=={'review:round:1'}
     assert 'review:round:2' in brief['source_fact_ids']  # Analyst still used the whole match.
     assert {f['id'] for f in evidence if f['id'].startswith('review:player:')}=={'review:player:'+p.id for p in match.players}
+
+
+def test_overlong_article_rewrites_prose_before_attaching_evidence(match, monkeypatch):
+    import cs2story.review_article as article
+    seen, paragraphs = mock_stages(match, monkeypatch)
+    original = article.call
+    attempts = []
+    def request(model, key, stage, instructions, payload, schema):
+        result = original(model, key, stage, instructions, payload, schema)
+        if stage == 'match_article':
+            attempts.append(payload)
+            if len(attempts) == 1:
+                return {'paragraphs': ['word ' * 51, *paragraphs[1:]]}
+            assert 'maximum 50' in payload['revision']['problems']
+        return result
+    monkeypatch.setattr(article, 'call', request)
+    review = generate_match_review(match)
+    assert review['article_paragraphs'] == paragraphs
+    assert [x[0] for x in seen].count('match_article') == 2
+    assert [x[0] for x in seen].count('match_article_citations') == 1

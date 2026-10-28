@@ -5,6 +5,10 @@ from .models import Match
 from .analysis import situation_facts
 from .round_state import reconstruct_round, consequence_facts
 from .insights import round_insights, select_candidates, local_insights, METHOD
+from .movement import round_movement, movement_feedback
+from .mechanics import round_encounters, mechanics_feedback
+from .utility import round_utility
+from .utility_decisions import utility_feedback
 
 
 def build_feedback(match: Match, chosen, enemy, states=None) -> dict:
@@ -16,6 +20,7 @@ def build_feedback(match: Match, chosen, enemy, states=None) -> dict:
     for kind, gid, label, members in groups:
         totals = {phase: Counter() for phase in ("live", "after_death", "post_round")}
         refs = []
+        utility_sequences = []
         for r in match.rounds:
             if r.live_tick is None:
                 continue
@@ -50,12 +55,35 @@ def build_feedback(match: Match, chosen, enemy, states=None) -> dict:
             entry['all_insight_candidates'] = insights['candidates']
             entry['insight_candidates'] = select_candidates(insights['candidates'], limit=3, per_round=3)
             entry['insight_observations'] = local_insights(entry)
+            if kind == 'player':
+                entry['movement_analysis'] = movement_feedback(round_movement(match, r, gid), f'{r.number}:{gid}')
+                entry['analysis_facts'] += entry['movement_analysis']['facts']
+                entry['mechanics_analysis'] = mechanics_feedback(round_encounters(match, r, gid), entry['movement_analysis'], f'{r.number}:{gid}')
+                entry['analysis_facts'] += entry['mechanics_analysis']['facts']
+                sequences, _ = round_utility(match, r, gid)
+                utility_sequences.extend(sequences)
+                entry['utility_analysis'] = utility_feedback(sequences, f'{r.number}:{gid}', limit=None)
+                entry['analysis_facts'] += entry['utility_analysis']['facts']
             rounds.append(entry)
         entry = _entry(kind, gid, label, totals, refs or ["m:context"], None, not match.complete)
         entry["analysis_facts"] = [f for row in rounds if row['subject_type'] == kind and row['subject_id'] == gid for f in row['analysis_facts']]
         entry['all_insight_candidates'] = [c for row in rounds if row['subject_type'] == kind and row['subject_id'] == gid for c in row['all_insight_candidates']]
         entry['insight_candidates'] = select_candidates(entry['all_insight_candidates'])
         entry['insight_observations'] = local_insights(entry)
+        if kind == 'player':
+            shots = [shot for row in rounds if row['subject_type'] == kind and row['subject_id'] == gid
+                     for shot in row['movement_analysis']['shots']]
+            entry['movement_analysis'] = movement_feedback(shots, f'overall:{gid}')
+            entry['analysis_facts'] = [f for f in entry['analysis_facts'] if not f['id'].startswith('movement:')]
+            entry['analysis_facts'] += entry['movement_analysis']['facts']
+            encounters = [e for row in rounds if row['subject_type'] == kind and row['subject_id'] == gid
+                          for e in row['mechanics_analysis']['encounters']]
+            entry['mechanics_analysis'] = mechanics_feedback(encounters, entry['movement_analysis'], f'overall:{gid}')
+            entry['analysis_facts'] = [f for f in entry['analysis_facts'] if not f['id'].startswith(('mechanics:', 'practice:'))]
+            entry['analysis_facts'] += entry['mechanics_analysis']['facts']
+            entry['utility_analysis'] = utility_feedback(utility_sequences, f'overall:{gid}')
+            entry['analysis_facts'] = [f for f in entry['analysis_facts'] if not f['id'].startswith('utility-coach:')]
+            entry['analysis_facts'] += entry['utility_analysis']['facts']
         overall.append(entry)
     return {"rounds": rounds, "overall": overall, 'insight_method': METHOD,
             "method": "Observed enemy eliminations, deaths, assists, capped enemy health damage and completed objectives. Live, after-death and post-round contributions are separate. No tactical rating is assigned."}

@@ -103,18 +103,18 @@ def test_real_nuke_review_uses_objectives_and_both_rosters():
     assert donk['metrics']['kills']==15 and donk['side_metrics']['CT']['kills']==13 and donk['side_metrics']['T']['kills']==2
 
 
-def test_review_allows_developed_prose_but_retains_a_length_bound(match):
+def test_review_bounds_bullets_and_total_length(match):
     from cs2story.presentation import validate_passage
     packet = review_packet(match)
     section = {'kind': 'match_review', 'scene_style': 'match_review',
                'facts': packet['facts'], 'required_fact_ids': ['review:outcome']}
     def candidate(words):
-        # Several citation entries can develop a paragraph without changing its order.
-        chunks = [min(150, words - offset) for offset in range(0, words, 150)]
+        # Short bullets retain their citations and reading order.
+        chunks = [min(40, words - offset) for offset in range(0, words, 40)]
         return {'sentences': [{'text': ' '.join(['supported'] * count),
                               'phase': 'match_review', 'paragraph': 1 + i // 2,
                               'fact_ids': ['review:outcome']}
                              for i, count in enumerate(chunks)]}
-    assert validate_passage(section, candidate(900))
-    with pytest.raises(ValueError, match='maximum 1100'):
-        validate_passage(section, candidate(1101))
+    assert validate_passage(section, candidate(280))
+    with pytest.raises(ValueError, match='maximum 280'):
+        validate_passage(section, candidate(281))

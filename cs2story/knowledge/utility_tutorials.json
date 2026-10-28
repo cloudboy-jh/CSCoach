@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "scope": "Source-attributed pro tutorials. Published usage is distinguished from locally replay-verified executions. Matching a target callout does not establish identical coverage.",
+  "tutorials": [
+    {
+      "id": "mirage-window-pro-run-jump",
+      "map": "de_mirage",
+      "side": 2,
+      "weapon": "smokegrenade",
+      "title": "Mid Window smoke from a T Spawn setup",
+      "job": "Cover Window for a mid take",
+      "target": "Mid Window / Snipers Nest",
+      "target_nav_places": [
+        "SnipersNest"
+      ],
+      "verification": "published_photos_and_pro_usage_inspected",
+      "checked_on": "2026-10-15",
+      "source_url": "https://nades.ai/mirage/smoke/window-from-t-spawn-run-jump-throw",
+      "flight_seconds": 6.0,
+      "pro_usage": "nades.ai records this setup in professional play, including magixx (Spirit vs MOUZ, round 15) and sh1ro (Spirit vs Falcons, round 6). Source inspected 15 October 2026; not independently replayed on this build.",
+      "pro_sources": [
+        {
+          "player": "magixx",
+          "round": 15,
+          "url": "https://www.hltv.org/matches/2398755/mouz-vs-spirit-esl-pro-league-season-24"
+        },
+        {
+          "player": "sh1ro",
+          "round": 6,
+          "url": "https://www.hltv.org/matches/2398753/falcons-vs-spirit-esl-pro-league-season-24"
+        }
+      ],
+      "photos": [
+        {
+          "role": "Stand here",
+          "url": "https://assets.nades.ai/lineups/6a9f361b5473d2c665aec8f2/image-variant/1920x1080/5c7aa9c4a4b9509bb899b11b408ad92a7fcf009c48f607bf1e2cbeaa380a3ca3.webp",
+          "caption": "Published setup photograph \u2014 nades.ai"
+        },
+        {
+          "role": "Aim here",
+          "url": "https://assets.nades.ai/lineups/6a9f361b5473d2c665aec8f2/image-variant/1920x1080/bd8af11bbec8f1237c21ea39d6eed958b045f844d0ace8ece57610b37f4cef56.webp",
+          "caption": "Published aim photograph \u2014 nades.ai"
+        },
+        {
+          "role": "Check the landing",
+          "url": "https://assets.nades.ai/lineups/6a9f361b5473d2c665aec8f2/image-variant/1920x1080/c42356c57e9c2e03a800ae4d0f8af33172169044694166aff841459384dc5056.webp",
+          "caption": "Published result photograph \u2014 nades.ai"
+        }
+      ],
+      "steps": [
+        "Set up at the position in the standing photograph; open it at full size to match your alignment.",
+        "Match the crosshair in the aim photograph against the left edge of the pale tower above the red B.",
+        "Hold left mouse for a full-strength smoke. This is a running jump throw: follow the linked video for the run distance and release timing. A still image does not specify those inputs.",
+        "In practice, check Window from mid after the smoke blooms. Time your teammates crossing after coverage is established."
+      ],
+      "setup_kind": "repositioned_setup_not_assigned_spawn_recipe",
+      "opening_timing_seconds": null,
+      "destination_verification": "Published landing photograph visually inspected: mid Window above underpass, not Market Window. Does not establish current-build coverage."
+    }
+  ]
+}

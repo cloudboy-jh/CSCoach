@@ -35,6 +35,7 @@ def test_parser_follows_team_swaps_and_caps_fatal_damage(match, monkeypatch, tmp
     class FakeParser:
         def __init__(self, path): pass
         def parse_header(self): return {"map_name": "de_mirage"}
+        def parse_grenades(self): return pd.DataFrame(columns=['x','y','z','steamid','grenade_entity_id','grenade_type','tick'])
         def list_game_events(self): return [k for k in frames if not synthesized or k not in {'round_start', 'round_end'}]
         def parse_events(self, wanted, **kw): return [(kind, pd.DataFrame(frames[kind])) for kind in wanted]
         def parse_ticks(self, wanted, **kw):
@@ -126,3 +127,40 @@ def test_professional_hltv_demo():
     assert stats['damage'] / 18 == 127.0
     assert report['rounds'][-1]['lives'][0]['stats']['kills'] == 4
     assert all(i in report['evidence'] for entry in report['feedback']['rounds'] + report['feedback']['overall'] for fact in entry['analysis_facts'] for i in fact['evidence_ids'])
+
+
+@pytest.mark.parametrize('with_combat', [False, True])
+def test_dense_ticks_are_retained_only_for_participants_and_clipped(monkeypatch,tmp_path,with_combat):
+    frames={
+        'round_start':[{'tick':90}], 'round_freeze_end':[{'tick':100}],
+        'round_end':[{'tick':140,'winner':2,'reason':9}],
+        'weapon_fire':[{'tick':105,'user_steamid':'1','weapon':'ak47'},
+                       {'tick':145,'user_steamid':'1','weapon':'ak47'}],
+        'round_officially_ended':[{'tick':160}]}
+    if with_combat:
+        frames['player_hurt']=[{'tick':125,'attacker_steamid':'1','user_steamid':'2',
+                               'attacker_team_num':2,'user_team_num':3,'weapon':'ak47'}]
+    for records in frames.values():
+        for d in records: d.update(game_time=d['tick']/64,total_rounds_played=0,is_warmup_period=False)
+    class Parser:
+        def __init__(self,path): pass
+        def parse_header(self): return {'map_name':'de_mirage'}
+        def list_game_events(self): return list(frames)
+        def parse_events(self,wanted,**kw): return [(k,pd.DataFrame(frames[k])) for k in wanted]
+        def parse_ticks(self,wanted,ticks):
+            assert set(range(98,119))<=set(ticks)
+            return pd.DataFrame([{'tick':t,'steamid':pid,'name':pid,'team_num':side,
+                'is_alive':True,'active_weapon_name':'AK-47','velocity_X':100,'velocity_Y':0,'velocity_Z':0,
+                'duck_amount':0,'is_airborne':False,'is_scoped':False,'is_in_reload':False}
+                for t in ticks if t!=107 for pid,side in [('1',2),('2',3)]])
+    monkeypatch.setattr('demoparser2.DemoParser',Parser)
+    path=tmp_path/'dense.dem';path.write_bytes(b'PBDEMS2\0')
+    m=parse_demo(path);r=m.rounds[0]
+    dense=r.movement_samples
+    assert dense and {s.player for s in dense}==({'1','2'} if with_combat else {'1'})
+    assert all(100<=s.tick<=(125 if with_combat else 118) for s in dense)
+    if with_combat:
+        assert {s.tick for s in [*r.samples,*dense] if s.player=='2'} >= set(range(109,126))
+    assert not any(s.tick==107 for s in [*r.samples,*dense])
+    assert len({s.id for s in [*r.samples,*dense]})==len(r.samples)+len(dense)
+    assert m.extraction['shooting_windows']['interpolated'] is False

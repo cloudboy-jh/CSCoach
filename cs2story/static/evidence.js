@@ -24,6 +24,9 @@
       add('Recorded location', record.place || 'Not recorded');
       add('Alive', typeof record.alive === 'boolean' ? (record.alive ? 'Yes' : 'No') : 'Not recorded');
       add('Health', record.health);
+      if (Array.isArray(record.inventory)) add('Recorded inventory', record.inventory.join(', ') || 'Empty');
+      if (Array.isArray(record.velocity)) add('Horizontal speed (u/s)', Math.hypot(...record.velocity.slice(0,2)).toFixed(3));
+      for(const [key,label] of [['airborne','Airborne'],['scoped','Scoped'],['reloading','Reloading'],['duck_amount','Duck amount']]) add(label,record[key]);
     } else if (record.kind === 'round_metadata') {
       add('Winner', present(record.winner) ? (teams[record.winner] || record.winner) : 'Not recorded');
       add('Result', record.reason);
@@ -39,6 +42,7 @@
       if (present(record.assister)) add('Credited assister', person(record.assister));
       if (record.kind === 'player_death') add('Headshot', record.headshot === true ? 'Yes' : record.headshot === false ? 'No' : 'Not recorded');
       if (record.kind === 'player_hurt') add('Health damage', record.damage);
+      if (record.kind === 'player_blind') add('Recorded blind duration (seconds)', record.duration ?? 'Not recorded');
     }
     if ('weapon' in record) add('Recorded weapon', knownWeapons[record.weapon] || record.weapon || 'Not recorded');
     return {title: present(record.kind) ? words(record.kind) : 'Source context', fields};

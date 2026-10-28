@@ -1,0 +1,82 @@
+{
+  "id": "rifle-movement-reference-2026-10-08",
+  "verified_on": "2026-10-12",
+  "source": "https://github.com/SteamTracking/GameTracking-CS2/blob/f68ba6aa2473367589e7cb249fc38814c9b90ff0/game/csgo/pak01_dir/scripts/weapons.vdata",
+  "source_sha256": "46e7a84b46c620e8daf11c403ee9152a5faa1a033407748b527862aa3147236b",
+  "criterion_source": "https://leetify.com/blog/leetify-stats-glossary/",
+  "movement_mode_source": "https://github.com/SteamTracking/GameTracking-CS2/blob/f68ba6aa2473367589e7cb249fc38814c9b90ff0/DumpSource2/schemas/client/MoveType_t.h",
+  "speed_fraction": 0.34,
+  "criterion_status": "Reference screening criterion from Leetify; not a verified per-build CS2 accuracy simulation. Visibility is not measured; this is not the Leetify counter-strafing statistic.",
+  "weapons": {
+    "ak47": {
+      "max_speed": [
+        215.0,
+        215.0
+      ],
+      "inaccuracy_move": [
+        0.17506,
+        0.17506
+      ]
+    },
+    "m4a1": {
+      "max_speed": [
+        225.0,
+        225.0
+      ],
+      "inaccuracy_move": [
+        0.13788,
+        0.122
+      ]
+    },
+    "m4a1_silencer": {
+      "max_speed": [
+        225.0,
+        225.0
+      ],
+      "inaccuracy_move": [
+        0.09288,
+        0.122
+      ]
+    },
+    "famas": {
+      "max_speed": [
+        220.0,
+        220.0
+      ],
+      "inaccuracy_move": [
+        0.09934,
+        0.09934
+      ]
+    },
+    "galilar": {
+      "max_speed": [
+        215.0,
+        215.0
+      ],
+      "inaccuracy_move": [
+        0.12356,
+        0.10652
+      ]
+    },
+    "aug": {
+      "max_speed": [
+        220.0,
+        150.0
+      ],
+      "inaccuracy_move": [
+        0.13545,
+        0.10545
+      ]
+    },
+    "sg556": {
+      "max_speed": [
+        210.0,
+        150.0
+      ],
+      "inaccuracy_move": [
+        0.13601,
+        0.13601
+      ]
+    }
+  }
+}

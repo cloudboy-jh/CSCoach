@@ -27,3 +27,49 @@
 .evidence-record dd { margin: 0; overflow-wrap: anywhere; }
 #evidence-raw { border-top: 1px solid #ccd3c0; padding-top: 16px; }
 #evidence-raw summary { cursor: pointer; }
+.movement-analysis { margin: 24px 0; padding: 20px; border: 1px solid var(--line); border-radius: 8px; }
+.movement-analysis p { line-height: 1.6; font-size: 14px; }
+.movement-analysis details { margin: 18px 0; }
+.movement-analysis details button { display: block; width: 100%; text-align: left; margin: 10px 0; padding: 12px; line-height: 1.5; }
+.movement-analysis a { font-size: 13px; }
+#movement-content { padding: 28px; }
+#movement-content > h2 { margin-top: 0; }
+.practice-plan { margin: 1.2rem 0; }
+.practice-card { border-left: 3px solid var(--accent, #b1d68a); padding: .75rem 1.25rem; margin: 1rem 0; background: rgba(130,160,130,.06); }
+.practice-card h5 { font-size: 1.05rem; margin: 0 0 .6rem; }
+.practice-target { font-weight: 600; }
+.practice-basis { display: block; font-size: .8rem; opacity: .7; margin-bottom: .5rem; }
+.visual-option{display:flex;gap:8px;font-size:13px;line-height:1.5;margin:16px 0}
+.visual-review{margin:24px 0;padding:20px;border:1px solid #507a76;border-radius:8px;background:rgba(57,122,117,.07)}
+.visual-review h4{margin-top:0}.visual-coverage{font-size:13px;color:#6e7e7c}.visual-finding{margin:16px 0;padding-bottom:12px;border-bottom:1px solid #507a7640}.visual-window{padding:8px 0}.visual-evidence{margin:12px 0 28px}.visual-image{position:relative;line-height:0}.visual-image img{width:100%;height:auto;display:block}.visual-image span{position:absolute;pointer-events:none;box-sizing:border-box}.visual-head-box{border:2px solid #00ffff}.visual-body-box{border:1px dashed #00ffff80}.visual-crosshair{border:2px solid #ffb744;border-radius:50%}.visual-evidence figcaption{font-size:13px;margin-top:8px;line-height:1.5}
+#utility-content{padding:32px;line-height:1.65}#utility-content h2{font:400 30px var(--serif)}#utility-content h3{margin:12px 0}#utility-content h4{font-size:19px;margin:5px 0 14px}.utility-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:24px 0}.utility-summary>div{background:#e7eddd;border:1px solid #ccd5c0;padding:16px;white-space:pre-line;border-radius:7px}.utility-note{font-size:13px;color:#59624f}.utility-filters{display:flex;gap:12px;margin:22px 0}.utility-filters select{min-width:0;flex:1}.utility-sequence{border-top:1px solid var(--line);padding:26px 0}.utility-card{background:#f7f7f0;border-left:3px solid #809763;margin:20px 0;padding:20px}.utility-card.flash{border-color:#c4a144}.utility-card.he{border-color:#ba7753}.utility-card.fire{border-color:#b5573e}.utility-card>strong{font-size:13px}.utility-card p{margin:5px 0 16px}.utility-timeline{font-size:13px;padding-left:22px}.utility-timeline li{margin:9px 0}.utility-sources,.utility-library{border-top:1px solid var(--line);padding:22px 0}.utility-sources small{display:block;margin-bottom:20px}.utility-library details{padding:14px 0;border-bottom:1px solid var(--line)}.utility-library summary{cursor:pointer;font-weight:600}.utility-library code{display:block;font-size:12px;overflow-wrap:anywhere;padding:12px;background:#e7eddd}.utility-library figure{margin:18px 0}.utility-aim-photo{position:relative;line-height:0}.utility-aim-photo img{width:100%;height:auto;display:block}.utility-crosshair{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:32px monospace;color:white;text-shadow:1px 1px 2px black}.utility-library figcaption{font-size:12px;line-height:1.6;margin-top:10px}#utility-content a{color:#496332;text-decoration:underline}@media(max-width:680px){#utility-content{padding:20px}.utility-summary{grid-template-columns:1fr}.utility-filters{flex-wrap:wrap}.utility-card{padding:14px}}
+.utility-photo-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1rem 0; }
+.utility-photo-pair figure { margin:0; min-width:0; }
+.utility-photo-pair img { display:block; width:100%; height:auto; border-radius:8px; margin:.5rem 0; }
+.utility-photo-pair figcaption { font-size:.8rem; line-height:1.5; opacity:.8; }
+.utility-recipe { margin:1rem 0; }
+.utility-card > strong { display:block; margin-top:1rem; }
+.utility-recipe code { display:block; white-space:normal; overflow-wrap:anywhere; margin-bottom:1rem; }
+.utility-card pre { max-height:320px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; font-size:12px; }
+.utility-card h5 { font-size:16px; margin:24px 0 10px; }
+.utility-priorities { margin:24px 0; line-height:1.6; }
+@media(max-width:700px) { .utility-photo-pair { grid-template-columns:1fr; } }
+.utility-comparison{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0}
+.utility-visual-card{min-width:0;padding:20px;border:1px solid var(--line,#d8d9d5);border-radius:14px;background:var(--paper,#faf9f5)}
+.utility-visual-card h4{font-size:1.25rem;margin:8px 0 18px}
+.utility-visual-card figure{margin:0 0 16px}
+.utility-visual-card img{width:100%;height:auto;display:block;border-radius:8px;background:#1d2225}
+.utility-visual-card figcaption{font-size:.85rem;margin-top:7px;line-height:1.5}
+.utility-photo-empty{min-height:180px;display:flex;align-items:center;padding:24px;background:#e9ece7;border-radius:8px;line-height:1.6}
+.utility-visual-card small{display:block;margin-top:12px}
+.utility-coaching-takeaway{font-size:1.1rem;line-height:1.7;padding:20px;border-left:4px solid #3d7664;background:#eaf0e9}
+.utility-tutorial-steps li{padding:6px 0;line-height:1.6}
+.utility-measurements,.utility-pro-lessons{margin-top:24px}
+.utility-visual-review pre{max-height:320px;overflow:auto;font-size:.75rem}
+@media(max-width:800px){.utility-comparison{grid-template-columns:1fr}}
+body.utility-focus .hero,body.utility-focus .workspace>aside{display:none}
+body.utility-focus .workspace{grid-template-columns:minmax(0,1fr)}
+body.utility-focus main{padding-top:24px}
+.utility-visual-card .eyebrow{min-height:20px}
+.utility-visual-card h4{min-height:55px}
+#utility-content>button{margin:0 0 16px}

@@ -7,7 +7,7 @@ from importlib.resources import files
 
 @lru_cache(maxsize=1)
 def _catalog():
-    return json.loads(files('cs2story').joinpath('knowledge/reference.json').read_text())
+    return json.loads(files('cs2story').joinpath('knowledge/reference.json').read_text(encoding='utf-8'))
 
 
 def tactical_reference(context):

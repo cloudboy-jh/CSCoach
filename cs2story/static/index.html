@@ -3,47 +3,70 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>CS2 Narrative · From demo to story</title>
-  <link rel="stylesheet" href="/static/style.css?v=coaching2">
+  <link rel="stylesheet" href="/static/style.css?v=chat1">
+  <link rel="stylesheet" href="/static/chat.css?v=compact1">
+  <link rel="stylesheet" href="/static/moments.css?v=compact1">
+  <link rel="stylesheet" href="/static/feed.css?v=1">
 </head>
 <body>
-  <header><a class="brand" href="/">CS2<span>NARRATIVE</span></a><span class="header-note">A match, told one life at a time</span><span class="local-badge">LOCAL PROTOTYPE</span></header>
+  <header><a id="brand-home" class="brand" href="/" aria-label="Home · return to your review">CS2<span>NARRATIVE</span></a><span class="header-note">Your match review</span><a href="/site/index.html" class="home-button">Website</a><button id="home" class="home-button">Home · return to review</button></header>
   <main>
-    <div class="hero"><p class="eyebrow">THE MATCH IS IN THE DETAILS</p><h1>Every life has<br>a <em>story.</em></h1><p class="lead">Turn a Counter-Strike 2 demo into cinematic writing.<br>Choose a player or a team. Follow the action, round by round.</p></div>
+    <div class="hero"><h1>Your match, at a glance.</h1><p class="lead">Start with key moments. See the play, compare your options, and find what to practise.</p></div>
     <div class="workspace">
       <aside>
-        <section class="control-section"><p class="step">01 <span>LOAD A MATCH</span></p>
+        <section class="control-section"><p class="step"><span>YOUR MATCH</span></p>
+          <p id="source" class="source-label">No match loaded</p>
+          <details id="match-files" class="match-files" open><summary>Load or change match</summary>
           <label class="upload-box" for="file"><span class="upload-icon">↑</span><strong>Choose a demo</strong><span>Extracted .dem or normalized .json</span><small>Up to 512 MB for demo files</small></label>
           <input id="file" type="file" accept=".dem,.json" hidden>
-          <p class="hint">Download a demo from HLTV or another source, then extract its archive first.</p>
-          <button id="sample" class="subtle-button">Explore a synthetic sample <span>↗</span></button>
+          <p class="hint">Unzip your downloaded demo before uploading.</p>
+          <button id="sample" class="subtle-button">Try a test match <span>↗</span></button>
           <button id="professional" class="subtle-button">Read Vitality–Spirit · Nuke <span>↗</span></button>
-          <p id="source" class="source-label">No match loaded</p>
+          </details>
         </section>
-        <section class="control-section"><p class="step">02 <span id="reading-scope">CHOOSE A PERSPECTIVE</span></p><p id="match-scope" class="hint" hidden>Whole-match review · both teams and every player.</p><div id="perspective-controls">
+        <section class="control-section"><p class="step"><span id="reading-scope">CHOOSE A PERSPECTIVE</span></p><p id="match-scope" class="hint" hidden>Whole-match review · both teams, with a closing plan for the player you select.</p><div id="perspective-controls">
           <div class="toggle" role="group" aria-label="Perspective"><button data-mode="player" class="active">Player</button><button data-mode="team">Team</button><button data-mode="all">All</button></div>
           <label for="selection" class="field-label">Follow</label><select id="selection" disabled><option>Load a match first</option></select>
-          <label for="detail" class="field-label">Detail</label><select id="detail"><option value="standard">Standard · a scene for each life</option><option value="compact">Compact · the key moments</option><option value="full">Full · every recorded beat</option></select>
-          </div><label for="writer" class="field-label">Writer</label><select id="writer"><option value="openai">Cinematic narrative</option></select>
-          <div id="model-controls"><label for="model" class="field-label">Model</label><input id="model" type="text" placeholder="gpt-6.1-sol"><label id="feedback-option"><input id="llm-feedback" type="checkbox" checked> Include player and team performance review</label><p class="hint">Generates the story through OpenAI using your API key. API charges apply.</p></div>
-          <div class="style-note"><span class="dot"></span>Cinematic but factual<span class="style-caption">Vivid verbs. Observable action.</span></div>
-          <p class="hint">A compressed match story: why one team wins, why the other loses, and who changes it.</p>
-          <button id="review-match" class="subtle-button" disabled>Review the whole match <span>→</span></button>
-          <button id="show-story" class="subtle-button" disabled>Read the round story <span>→</span></button>
-          <button id="generate" class="primary-button" disabled>Write the narrative <span>→</span></button>
+          </div><button id="generate" class="primary-button" disabled>Write match review <span>↑</span></button>
+          <details class="generation-settings"><summary>Review settings</summary>
+          <label for="detail" class="field-label">Story detail</label><select id="detail"><option value="standard">Standard · each round</option><option value="compact">Compact · key moments</option><option value="full">Full · all recorded action</option></select>
+          <label for="writer" class="field-label">Writer</label><select id="writer"><option value="openai">Match recap</option></select>
+          <div id="model-controls"><label for="model" class="field-label">Model</label><input id="model" type="text" placeholder="gpt-6.1-sol"><label id="feedback-option"><input id="llm-feedback" type="checkbox" checked> Include player &amp; team coaching</label><p class="hint">Uses your OpenAI API key. API charges apply.</p></div>
+          <label class="visual-option"><input id="include-visual" type="checkbox" checked> Check threats &amp; crosshair placement first</label>
+          <button id="analyze-visual" class="subtle-button" disabled>Capture &amp; analyse aim <span>→</span></button>
+          <p class="hint">Reviews CS2 POV frames through OpenAI. Close CS2 first. Image API charges apply; saved reviews are reused.</p>
+          </details>
+          <button id="browse-utility" class="subtle-button">Utility setup library <span>↗</span></button>
         </section>
-        <section class="trust-note"><span class="eyebrow">ROOTED IN THE DEMO</span><p>Every passage links to its source events. Movement is sampled; intent and emotion are never inferred.</p><p>No external account is needed. Files are processed by the local server.</p></section>
+        <section class="trust-note"><span class="eyebrow">ROOTED IN THE DEMO</span><p>Every passage links to source evidence. Visual findings include the reviewed replay frames.</p><p>Demo parsing stays local. Requested narrative and image analysis use your configured model service.</p></section>
       </aside>
       <section class="reader" aria-label="Narrative reader">
-        <div class="reader-toolbar"><span id="reader-label">THE NARRATIVE</span><div><button id="download-md" disabled>Text ↓</button><button id="download-json" disabled>Evidence ↓</button></div></div>
+        <div class="review-navigation">
+          <nav class="review-tabs" aria-label="Match review tools">
+            <button id="show-moments" data-view="moments" class="review-tab featured" disabled>Key moments</button>
+            <button id="analyze-utility" data-view="utility" class="review-tab" disabled>Utility</button>
+            <button id="analyze-movement" data-view="mechanics" class="review-tab" disabled>Mechanics</button>
+            <button id="show-story" data-view="story" class="review-tab" disabled>Round story</button>
+            <button id="review-match" data-view="review" class="review-tab" disabled>Match recap</button>
+          </nav>
+          <p id="review-nav-hint">Load a match to explore its key moments.</p>
+        </div>
+        <div class="reader-toolbar"><span id="reader-label">YOUR REVIEW</span><div><button id="download-md" disabled>Text ↓</button><button id="download-json" disabled>Evidence ↓</button></div></div>
         <p id="status" role="status" aria-live="polite"></p>
-        <div id="empty" class="empty"><div class="frame-mark">01 / ∞</div><h2>The action becomes<br>the scene.</h2><p>A rifle raised. A flash thrown. A life cut short.<br>Load a demo to find the story inside the data.</p><span class="empty-rule"></span><small>WRITING, ROUND BY ROUND · NO AUDIO GENERATED</small></div>
-        <div id="review-content" hidden></div><div id="content" hidden><p id="sample-warning" class="sample-warning" hidden>SYNTHETIC SAMPLE · NOT A REAL MATCH</p><p id="map-label" class="eyebrow"></p><h2 id="story-title"></h2><p id="writer-label" class="eyebrow"></p><div id="setting" class="match-setting"></div><div class="overview"><p class="eyebrow">THE SETTING</p><p id="opening"></p><div id="opening-evidence"></div></div><div id="rosters" class="rosters"></div><p id="perspective-label" class="eyebrow"></p><div id="scenes"></div><div id="overall-feedback"></div><section id="conclusion-section" class="conclusion"><p class="eyebrow">THE CONCLUSION</p><p id="conclusion"></p><div id="conclusion-evidence"></div></section><details class="notes"><summary>How to read this narrative</summary><ul id="notes"></ul></details></div>
+        <div id="moments-content" hidden></div>
+        <div id="utility-content" hidden></div>
+        <div id="movement-content" hidden></div>
+        <div id="empty" class="empty"><h2>Start with the key moments.</h2><p>Choose a match and player, then open <strong>Key moments</strong> above.</p><div class="review-preview"><div><strong>See the play</strong><span>Replay frames and aim findings</span></div><div><strong>Compare utility</strong><span>Good vs bad examples</span></div><div><strong>Try another option</strong><span>Available grenades and setup photos</span></div></div><small>No written story needed to open Key moments.</small></div>
+        <div id="review-content" hidden></div><div id="content" hidden><p id="sample-warning" class="sample-warning" hidden>SYNTHETIC SAMPLE · NOT A REAL MATCH</p><p id="map-label" class="eyebrow"></p><h2 id="story-title"></h2><p id="writer-label" class="eyebrow"></p><div id="setting" class="match-setting"></div><div class="overview"><p class="eyebrow">THE SETTING</p><div id="opening"></div><div id="opening-evidence"></div></div><div id="rosters" class="rosters"></div><p id="perspective-label" class="review-request"></p><div id="scenes"></div><div id="overall-feedback"></div><section id="conclusion-section" class="conclusion"><p class="eyebrow">THE CONCLUSION</p><div id="conclusion"></div><div id="conclusion-evidence"></div></section><div id="player-summary"></div><details class="notes"><summary>How to read this narrative</summary><ul id="notes"></ul></details></div>
       </section>
     </div>
-    <footer>CS2 NARRATIVE <span>Observable facts. A cinematic voice.</span></footer>
+    <footer><span id="session-note">Reviews are saved locally on this device</span><span>Source evidence, one round at a time.</span></footer>
   </main>
   <dialog id="evidence-dialog" aria-labelledby="evidence-heading"><div class="dialog-heading"><h3 id="evidence-heading">Source evidence</h3><button id="close-dialog" aria-label="Close evidence">×</button></div><p id="evidence-text"></p><p id="evidence-phase"></p><p id="evidence-preview-note"></p><div id="evidence-records"></div><details id="evidence-raw"><summary>Raw source data</summary><pre id="evidence-data"></pre></details></dialog>
-  <script src="/static/evidence.js?v=readable1"></script>
-  <script src="/static/app.js?v=coaching2"></script>
+  <script src="/static/evidence.js?v=movement1"></script>
+  <script src="/static/utility.js?v=6"></script>
+  <script src="/static/reader-session.js?v=1"></script>
+  <script src="/static/moments.js?v=feed1"></script>
+  <script src="/static/app.js?v=compact1"></script>
 </body>
 </html>
