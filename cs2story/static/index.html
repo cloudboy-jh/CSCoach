@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="/static/chat.css?v=compact1">
   <link rel="stylesheet" href="/static/moments.css?v=compact1">
   <link rel="stylesheet" href="/static/feed.css?v=1">
+  <link rel="stylesheet" href="/static/modern.css?v=1">
 </head>
 <body>
   <header><a id="brand-home" class="brand" href="/" aria-label="Home · return to your review">CS2<span>NARRATIVE</span></a><span class="header-note">Your match review</span><a href="/site/index.html" class="home-button">Website</a><button id="home" class="home-button">Home · return to review</button></header>
@@ -52,14 +53,16 @@
           <p id="review-nav-hint">Load a match to explore its key moments.</p>
         </div>
         <div class="reader-toolbar"><span id="reader-label">YOUR REVIEW</span><div><button id="download-md" disabled>Text ↓</button><button id="download-json" disabled>Evidence ↓</button></div></div>
+        <section id="task-progress" hidden aria-label="Processing progress"><div class="progress-heading"><strong id="task-phase">Working</strong><span id="task-percent"></span></div><progress id="task-meter" max="100" aria-label="Current task"></progress><p id="task-detail">Large demos can take a few minutes.</p></section>
         <p id="status" role="status" aria-live="polite"></p>
         <div id="moments-content" hidden></div>
         <div id="utility-content" hidden></div>
         <div id="movement-content" hidden></div>
-        <div id="empty" class="empty"><h2>Start with the key moments.</h2><p>Choose a match and player, then open <strong>Key moments</strong> above.</p><div class="review-preview"><div><strong>See the play</strong><span>Replay frames and aim findings</span></div><div><strong>Compare utility</strong><span>Good vs bad examples</span></div><div><strong>Try another option</strong><span>Available grenades and setup photos</span></div></div><small>No written story needed to open Key moments.</small></div>
+        <div id="empty" class="empty"><h2>Start with the key moments.</h2><p>Choose a match and player, then open <strong>Key moments</strong> above.</p><div class="review-preview"><div><strong>See the play</strong><span>Replay frames and aim findings</span></div><div><strong>Compare utility</strong><span>Purpose, timing and alternatives</span></div><div><strong>Try another option</strong><span>Available grenades and setup photos</span></div></div><small>No written story needed to open Key moments.</small></div>
         <div id="review-content" hidden></div><div id="content" hidden><p id="sample-warning" class="sample-warning" hidden>SYNTHETIC SAMPLE · NOT A REAL MATCH</p><p id="map-label" class="eyebrow"></p><h2 id="story-title"></h2><p id="writer-label" class="eyebrow"></p><div id="setting" class="match-setting"></div><div class="overview"><p class="eyebrow">THE SETTING</p><div id="opening"></div><div id="opening-evidence"></div></div><div id="rosters" class="rosters"></div><p id="perspective-label" class="review-request"></p><div id="scenes"></div><div id="overall-feedback"></div><section id="conclusion-section" class="conclusion"><p class="eyebrow">THE CONCLUSION</p><div id="conclusion"></div><div id="conclusion-evidence"></div></section><div id="player-summary"></div><details class="notes"><summary>How to read this narrative</summary><ul id="notes"></ul></details></div>
       </section>
     </div>
+    <section class="practice-hub"><div><p class="eyebrow">BUILD YOUR NEXT SESSION</p><h2>Turn a review into practice.</h2><p>Angle clearing, utility, team buys and pistol-round preparation.</p></div><button id="open-practice" class="subtle-button">Open practice plan ↗</button><div id="practice-content" hidden></div></section>
     <footer><span id="session-note">Reviews are saved locally on this device</span><span>Source evidence, one round at a time.</span></footer>
   </main>
   <dialog id="evidence-dialog" aria-labelledby="evidence-heading"><div class="dialog-heading"><h3 id="evidence-heading">Source evidence</h3><button id="close-dialog" aria-label="Close evidence">×</button></div><p id="evidence-text"></p><p id="evidence-phase"></p><p id="evidence-preview-note"></p><div id="evidence-records"></div><details id="evidence-raw"><summary>Raw source data</summary><pre id="evidence-data"></pre></details></dialog>

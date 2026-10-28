@@ -7,8 +7,8 @@ function hideUtility(){momentsActive=false;$('moments-content').hidden=true;util
 let match = null, report = null, mode = 'player', busy = false;
 let storyScroll = 0, restoringSession = false;
 function node(tag, text, cls) { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; }
-function status(text, error = false) { $('status').textContent = text; $('status').className = error ? 'error' : ''; }
-function setBusy(value) { busy = value; $('show-moments').disabled=value || !match || mode!=='player'; $('browse-utility').disabled=value; $('analyze-utility').disabled=value || !match || mode!=='player'; $('analyze-visual').disabled=value || !match || mode!=='player' || match.synthetic; $('include-visual').disabled=value || mode!=='player' || !match || match.synthetic; $('selection').disabled=value || !match || mode==='all'; $('analyze-movement').disabled=value || !match || mode!=='player'; $('review-match').disabled=value || !match; $('show-story').disabled=value || (!report && !matchReview); $('generate').disabled = value || !match; $('sample').disabled = value; $('professional').disabled = value; $('file').disabled = value; $('home').disabled=value; syncReviewNavigation(); if(!value)saveSession(); }
+function status(text, error = false) { if(busy && $('task-detail')){$('task-detail').textContent=text; if(error)$('task-progress').hidden=true;}  $('status').textContent = text; $('status').className = error ? 'error' : ''; }
+function setBusy(value) { busy = value; if($('task-progress')){$('task-progress').hidden=!value; $('task-phase').textContent='Demo analysis';$('task-meter').removeAttribute('value');$('task-percent').textContent='';} $('show-moments').disabled=value || !match || mode!=='player'; $('browse-utility').disabled=value; $('analyze-utility').disabled=value || !match || mode!=='player'; $('analyze-visual').disabled=value || !match || mode!=='player' || match.synthetic; $('include-visual').disabled=value || mode!=='player' || !match || match.synthetic; $('selection').disabled=value || !match || mode==='all'; $('analyze-movement').disabled=value || !match || mode!=='player'; $('review-match').disabled=value || !match; $('show-story').disabled=value || (!report && !matchReview); $('generate').disabled = value || !match; $('sample').disabled = value; $('professional').disabled = value; $('file').disabled = value; $('home').disabled=value; syncReviewNavigation(); if(!value)saveSession(); }
 function syncReviewNavigation(){
   const active=momentsActive?'moments':utilityActive?'utility':movementActive?'mechanics':reviewActive?'review':report&&!$('content').hidden?'story':null;
   for(const button of document.querySelectorAll('.review-tab'))button.setAttribute('aria-pressed',String(button.dataset.view===active));
@@ -36,7 +36,7 @@ async function api(url, options, recover=true) {
 }
 function resetStory(clearReview=true) { momentsReport=null;storyScroll=0; hideUtility();utilityReport=null; movementReport=null;movementActive=false;$('movement-content').hidden=true; setReaderScope(false); report = null; if(clearReview)matchReview=null; reviewActive=false; $('review-content').hidden=true; $('content').hidden = true; $('empty').hidden = false; $('download-md').disabled = $('download-json').disabled = true; }
 function choices() { $('analyze-utility').disabled=busy || !match || mode!=='player'; $('analyze-movement').disabled=busy || !match || mode!=='player'; const select = $('selection'); select.replaceChildren(); if (!match) return; select.disabled = mode === 'all'; if (mode === 'all') select.append(new Option('Every player in the recording', '')); else if (mode === 'team') Object.entries(match.teams).forEach(([id, name]) => select.append(new Option(name, id))); else match.players.forEach(p => select.append(new Option(`${p.name} · ${match.teams[p.team]}`, p.id))); }
-function loaded(data) { match = data; resetStory(); $('match-files').open=false; $('include-visual').checked=!!data.visual_source_available; $('source').textContent = `${data.source} · ${data.map} · ${data.rounds} recorded rounds${data.synthetic ? ' · synthetic' : ''}`; choices(); status(data.synthetic ? 'Synthetic test match loaded. Choose a player and open Key moments.' : 'Demo ready. Open Key moments for images and coaching, or write a match review.'); }
+function loaded(data) { if($('practice-content')){$('practice-content').hidden=true;$('practice-content').replaceChildren();} match = data; resetStory(); $('match-files').open=false; $('include-visual').checked=!!data.visual_source_available; $('source').textContent = `${data.source} · ${data.map} · ${data.rounds} recorded rounds${data.synthetic ? ' · synthetic' : ''}`; choices(); status(data.synthetic ? 'Synthetic test match loaded. Choose a player and open Key moments.' : 'Demo ready. Open Key moments for images and coaching, or write a match review.'); }
 $('sample').onclick = async () => { setBusy(true); status('Loading the synthetic test match…'); try { loaded(await api('/api/sample', {method:'POST'})); } catch(e) { status(e.message, true); } finally { setBusy(false); } };
 $('professional').onclick = async () => {
   setBusy(true);status('Opening the professional match…');
@@ -49,8 +49,8 @@ $('professional').onclick = async () => {
     status('');
   } catch(e){status(e.message,true);}finally{setBusy(false);}
 };
-$('file').onchange = async e => { const file = e.target.files[0]; if (!file) return; setBusy(true); status(`Parsing ${file.name}… Large demos can take a minute.`); try { loaded(await api(`/api/matches?filename=${encodeURIComponent(file.name)}`, {method:'POST', headers:{'Content-Type':'application/octet-stream'}, body:file})); } catch(e) { status(e.message, true); } finally { setBusy(false); e.target.value = ''; } };
-document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { if(busy)return; mode = b.dataset.mode; document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('active', x === b)); choices(); setBusy(false); if (report) status('Perspective changed. Write the narrative to update the story.'); });
+$('file').onchange = async e => { const file = e.target.files[0]; if (!file) return; setBusy(true); status(`Parsing ${file.name}… Large demos can take a minute.`); try { loaded(await uploadDemo(file)); } catch(e) { status(e.message, true); } finally { setBusy(false); e.target.value = ''; } };
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { if(busy)return; mode = b.dataset.mode; if($('practice-content'))$('practice-content').hidden=true; document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('active', x === b)); choices(); setBusy(false); if (report) status('Perspective changed. Write the narrative to update the story.'); });
 $('generate').onclick = async () => {
   if (!match || busy) return;
   setBusy(true);
@@ -490,6 +490,7 @@ async function ensureVisualReview(){
   let job=await api('/api/visual/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({match_id:match.match_id,player:$('selection').value})});
   while(!['complete','failed'].includes(job.status)){
     status(job.message+(job.total?` · ${job.completed}/${job.total}`:''));
+    if($('task-meter') && job.total>0 && Number.isFinite(job.completed)){$('task-meter').value=Math.min(100,job.completed/job.total*100);$('task-percent').textContent=job.completed+' / '+job.total+' windows';}
     await new Promise(resolve=>setTimeout(resolve,2500));
     job=await api('/api/visual/jobs/'+job.id);
   }
@@ -516,7 +517,7 @@ function visualPanel(entry,evidence=report?.evidence || {}){
   const findings=v.windows.flatMap(w=>w.findings.map(f=>({...f,window:w})));
   panel.append(node('p',`${v.assessed_windows} of ${v.reviewed_windows} rendered combat windows have assessable head placement with the weapon ready.`,'visual-coverage'));
   if(!findings.length)panel.append(node('p',v.reviewed_windows?'The reviewed frames did not support a placement diagnosis. The practice plan below still gives you a concrete exercise for the recorded situation.':'No combat window was available to render in this scope.'));
-  const labels={needs_attention:'Placement: adjustment to practise',prepared_in_assessed_frames:'Placement: prepared in assessed frames',no_supported_diagnosis:'Placement: no supported diagnosis'};
+  const labels={context_review_needed:'Placement: review clearing order and context',needs_attention:'Placement: adjustment to practise',prepared_in_assessed_frames:'Placement: prepared in assessed frames',no_supported_diagnosis:'Placement: no supported diagnosis'};
   if(v.placement_assessment)panel.append(node('p',labels[v.placement_assessment],'visual-rating'));
   const more=node('details');more.append(node('summary',`More visual findings · ${Math.max(0,findings.length-3)}`));
   findings.forEach((f,index)=>{
@@ -671,3 +672,35 @@ async function captureMoment(moment,onProgress,player=$('selection').value){
     await fetchMoments(player);renderMoments();status('Replay frames ready. Step through the moment below.');
   }finally{setBusy(false);}
 }
+
+// Upload bytes are measurable; parser and model work have no reliable percentage.
+function uploadDemo(file){
+  return new Promise((resolve,reject)=>{
+    const xhr=new XMLHttpRequest();
+    xhr.open('POST',`/api/matches?filename=${encodeURIComponent(file.name)}`);
+    xhr.setRequestHeader('Content-Type','application/octet-stream');
+    $('task-phase').textContent='Uploading demo';
+    xhr.upload.onprogress=e=>{if(e.lengthComputable){const percent=Math.round(e.loaded/e.total*100);$('task-meter').value=percent;$('task-percent').textContent=percent+'%';}};
+    xhr.upload.onload=()=>{$('task-phase').textContent='Parsing demo';$('task-meter').removeAttribute('value');$('task-percent').textContent='';status('Reading rounds, players and recorded events. Parsing time depends on demo size.');};
+    xhr.onerror=()=>reject(new Error('Connection lost. Check the server and try uploading again.'));
+    xhr.onload=()=>{try{const data=JSON.parse(xhr.responseText);if(xhr.status>=200&&xhr.status<300)resolve(data);else reject(new Error(typeof data.detail==='string'?data.detail:'The demo could not be loaded.'));}catch{reject(new Error('The server returned an unreadable response. Try uploading again.'));}};
+    xhr.send(file);
+  });
+}
+if($('open-practice'))$('open-practice').onclick=async()=>{
+  if(busy)return;
+  if(!match||mode!=='player'){status('Load a match and choose Player to open your practice plan.');return;}
+  setBusy(true);status('Preparing your practice plan…');
+  try{
+    const data=await api('/api/practice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({match_id:match.match_id,player:$('selection').value})});
+    const root=$('practice-content');root.replaceChildren(node('h3',data.player+' · Practice plan'),node('p',data.scope));root.hidden=false;
+    const evidence=node('section',null,'practice-observations');evidence.append(node('h3','Utility before death'),node('p',data.coverage));
+    if(!data.observations.length)evidence.append(node('p','No qualifying inventory snapshots found. This does not mean you used every grenade.'));
+    for(const row of data.observations){const card=node('article');card.append(node('h4','Round '+row.round),node('p',row.text),node('p',row.next_step),node('small','Source records: '+row.evidence_ids.join(', ')));evidence.append(card);}
+    root.append(evidence);
+    for(const drill of data.drills){const card=node('details');card.append(node('summary',drill.title),node('p',drill.steps),node('p',drill.goal));root.append(card);}
+    root.scrollIntoView({block:'start',behavior:'smooth'});status('Practice plan ready. Choose one drill for your next session.');
+  }catch(e){status(e.message,true);}finally{setBusy(false);}
+};
+
+$('selection').addEventListener?.('change',()=>{if($('practice-content'))$('practice-content').hidden=true;});

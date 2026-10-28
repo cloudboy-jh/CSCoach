@@ -157,6 +157,19 @@ must prescribe an exercise from that plan, cite its practice fact, and include a
 repetition count and success goal. Allow up to 55 words for this actionable bullet; maximum 120 words for all takeaways.
 The visible practice card supplies the full steps. A request to establish threats,
 inspect crosshair placement, or review playback is not a completed practice priority.
+A crosshair offset alone cannot establish an aim mistake: the player may be
+clearing another angle, transitioning between heights, or meeting an off-angle.
+Distinguish observed separation from a hypothesis about clearing order. Recommend
+preparation or a different clearing sequence only conditionally unless the
+preceding view and available information support it. Do not use hindsight or
+spectator knowledge as information the player had. Held utility at death is an
+option to investigate, not proof it should have been thrown; account for time to
+equip, cover, teammates and the intended next phase. Utility quality includes
+sightline denial, timing and space, not only damage. An exact lineup needs a
+verified position, aim point and current map; do not invent one. Buy advice must
+account for team equipment and the next round, not balance alone. Pistol plans
+must distinguish T entry/trading/plant responsibilities from CT information,
+site support and retake/defuse responsibilities.
 Do not invent a mistake to justify a drill. A scenario_practice prescription trains
 a situation seen in the round; it does not diagnose poor aim. Say 'Practise...' and
 give the exercise directly, even when visibility is unavailable. Measured alignment

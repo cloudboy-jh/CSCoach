@@ -4,8 +4,8 @@ from .visual_capture import fingerprint, capture_plan
 
 
 TITLES = {
-    'placement_low': 'Set your crosshair higher', 'placement_high': 'Set your crosshair lower',
-    'placement_wide': 'Reduce the aim correction', 'correction_reversal': 'Settle the crosshair',
+    'placement_low': 'Review elevation and clearing order', 'placement_high': 'Review elevation and clearing order',
+    'placement_wide': 'Review the angle you were clearing', 'correction_reversal': 'Settle the crosshair',
     'multiple_visible_threats': 'Practise isolating one duel', 'placement_ready': 'Keep this preparation',
 }
 
@@ -44,7 +44,7 @@ def visual_moments(review, tick_rate):
                     box = row['target']['head_box']
                     annotations.append({'kind': 'arrow', 'start': row['crosshair'],
                                         'end': [(box[0]+box[2])/2, (box[1]+box[3])/2],
-                                        'label': 'Suggested aim adjustment'})
+                                        'label': 'Observed crosshair-to-head separation'})
             finding_ticks = [f['tick'] for f in window['frames'] if f['frame_id'] in finding['frame_ids']]
             label = ('Finding' if row['frame_id'] in finding['frame_ids'] else
                      'Before' if finding_ticks and row['tick'] < min(finding_ticks) else
@@ -58,7 +58,7 @@ def visual_moments(review, tick_rate):
                         'title': TITLES.get(finding['kind'], 'Review the exchange'), 'text': finding['text'],
                         'frames': frames, 'focus': next((i for i,f in enumerate(frames) if f['label']=='Finding'), 0),
                         'source': 'Your first-person replay', 'capture': None,
-                        'note': 'Arrows suggest an aim adjustment in this frame, not a guaranteed hit or a safe movement route.',
+                        'note': 'Arrows measure separation in this frame. They do not prove where you should have aimed: review clearing order, elevation, off-angles and what you knew before contact.',
                         'priority': 3 if not findings else 5 if finding['kind']=='placement_ready' else 20})
     return moments
 

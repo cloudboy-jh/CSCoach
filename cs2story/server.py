@@ -34,7 +34,8 @@ MATCH_STORE = ROOT / 'output/match-sessions'
 
 def parse_worker(path: str):
     try:
-        return parse_demo(path)
+        from .parse_cache import cached_parse
+        return cached_parse(path, parse_demo, ROOT / 'output/parsed-cache')
     except BaseException as exc:
         # A native parser panic can inherit BaseException. Keep it inside the worker.
         raise ValueError(f"The demo could not be parsed ({type(exc).__name__}). Check that it is an intact CS2 SourceTV demo.") from None
@@ -237,6 +238,18 @@ class StoryRequest(BaseModel):
 class MovementRequest(BaseModel):
     match_id: str
     player: str
+
+
+@app.post('/api/practice')
+def practice(req: MovementRequest):
+    match = session_match(req.match_id)
+    if match is None:
+        raise HTTPException(404, 'This demo session expired. Load the demo again.')
+    from .practice import practice_report
+    try:
+        return practice_report(match, req.player)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from None
 
 
 @app.get('/api/utility/library')

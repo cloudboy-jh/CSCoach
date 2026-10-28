@@ -1,0 +1,22 @@
+/* Shared neutral surface, restrained hierarchy, clear keyboard focus. */
+:root{--bg:#f5f5f6;--paper:#fff;--ink:#202124;--muted:#62646b;--line:#dedfe3;--accent:#292b30;color-scheme:light;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{background:var(--bg);color:var(--ink)}
+body>header{background:#fff;border-bottom:1px solid var(--line);padding-block:18px}
+.brand,.hero h1,h2,h3{color:#202124;letter-spacing:-.035em}.brand span{letter-spacing:.16em;color:#65666c}
+.header-note,.eyebrow,.step,.source-label,.hint{color:#62646b}
+.workspace>aside{background:#fafafa;border:1px solid var(--line);border-radius:16px}
+.workspace>section,.reader{background:white;border-color:var(--line);border-radius:16px}
+.control-section,.review-nav,.reader-toolbar,.moment-replay,.moment-card{border-color:var(--line)}
+.review-nav{background:#fff;padding:16px}.review-tab{border-color:#dedfe3;background:#f6f6f7;color:#494b52;border-radius:9px}
+.review-tab[aria-pressed=true],#generate,.segmented .active{background:#25262b;color:#fff;border-color:#25262b}
+input,select,textarea{background:white;color:#24252b;border-color:#cdd0d5;border-radius:9px}
+button{transition:background .15s,border-color .15s}button:disabled{opacity:.48;cursor:wait}
+a{color:#34363d}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #737781;outline-offset:3px}
+.coaching-feed,.moment-card,.feed-card{background:#fff;color:#282a30}.feed-card,.moment-card{border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 14px #14151a04}
+.feed-ready,.moments-status,.practice-panel,.practice-focus{background:#f1f2f4;color:#41444c;border-color:#dedfe3}
+#task-progress{margin:20px;padding:20px;background:#f7f7f8;border:1px solid #dedfe3;border-radius:12px}
+#task-progress[hidden]{display:none}.progress-heading{display:flex;justify-content:space-between;gap:16px;font-size:14px}#task-progress p{font-size:12px;color:#65666c;margin:10px 0 0}
+progress{display:block;width:100%;height:8px;margin-top:14px;border:0;border-radius:8px;overflow:hidden;accent-color:#34363d}progress::-webkit-progress-bar{background:#e2e3e7}progress::-webkit-progress-value{background:#34363d}progress:indeterminate{background:repeating-linear-gradient(100deg,#dddfe4 0 25%,#53565e 25% 45%,#dddfe4 45% 70%);background-size:200% 100%;animation:processing 1.8s linear infinite}progress:indeterminate::-webkit-progress-bar{background:transparent}
+.practice-hub{margin:32px 0;padding:28px;border:1px solid var(--line);border-radius:16px;background:white;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}.practice-hub h2{margin:6px 0;font-size:26px}.practice-hub p{color:#62646b;line-height:1.7}.practice-hub button{border:1px solid #d3d5da;border-radius:9px;padding:12px 18px}
+#practice-content{width:100%;border-top:1px solid var(--line);padding-top:24px}#practice-content details{border-bottom:1px solid var(--line);padding:18px 0}#practice-content summary{font-weight:600;cursor:pointer}#practice-content article{padding:16px;background:#f6f6f8;border-radius:10px;margin:12px 0}#practice-content small{overflow-wrap:anywhere;color:#6b6e76}
+@keyframes processing{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){progress:indeterminate{animation:none}button{transition:none}}@media(max-width:700px){.practice-hub{padding:20px}.review-nav{padding:12px}.review-tab{padding:10px}body>header{flex-wrap:wrap;gap:10px}}

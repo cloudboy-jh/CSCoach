@@ -85,6 +85,7 @@ def test_single_frame_and_nonconsecutive_errors_are_not_a_diagnosis(receipt):
     b=measured(receipt,128,1)
     assert summarize_window(receipt,[a,b])['findings'][0]['kind']=='placement_low'
     assert summarize_window(receipt,[a,b])['findings'][0]['duration_seconds']==.125
+    assert 'does not establish a mistake' in summarize_window(receipt,[a,b])['findings'][0]['text']
 
 
 def test_switching_to_a_different_enemy_does_not_form_an_error_streak(receipt):
@@ -124,6 +125,7 @@ def make_review(match,receipt):
 
 def test_visual_findings_replace_drills_and_enter_coaching_citations(match,receipt):
     review=make_review(match,receipt)
+    assert visual_feedback(review)['placement_assessment'] == 'context_review_needed'
     report=build_story(match,match.players[0].id)
     e=report['feedback']['overall'][0]
     e.update(narrative=[{'text':'Old text'}],coaching_contract='practice_v1',sentence_review={})

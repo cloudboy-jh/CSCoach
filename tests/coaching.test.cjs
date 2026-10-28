@@ -6,6 +6,7 @@ const vm = require('node:vm');
 function reader() {
   class Element {
     constructor(tag='div') { this.tagName=tag; this.children=[]; this.textContent=''; this.options=[{}]; this.style={}; this.ownerDocument=document; }
+    removeAttribute(name) { delete this[name]; }
     append(...items) { this.children.push(...items); }
     replaceChildren(...items) { this.children=items; }
   }
@@ -229,4 +230,18 @@ test('utility advice is visible beneath takeaways without changing saved text or
   assert.match(text(utility),/Coordinate the teammate flash/);
   assert.match(vm.runInContext('readingText()',ctx),/Coordinate the teammate flash/);
   assert.equal(JSON.stringify(ctx.fixture),before);
+});
+
+
+test('upload progress uses bytes then returns to indeterminate parsing',async()=>{
+  const ctx=reader();let request;
+  ctx.XMLHttpRequest=class {constructor(){request=this;this.upload={};}open(){}setRequestHeader(){}send(){}};
+  const promise=vm.runInContext("uploadDemo({name:'test.dem'})",ctx);
+  request.upload.onprogress({lengthComputable:true,loaded:50,total:100});
+  assert.equal(vm.runInContext("$('task-meter').value",ctx),50);
+  request.upload.onload();
+  assert.equal(vm.runInContext("$('task-meter').value",ctx),undefined);
+  assert.equal(vm.runInContext("$('task-phase').textContent",ctx),'Parsing demo');
+  request.status=200;request.responseText=JSON.stringify({match_id:'ready'});request.onload();
+  assert.equal((await promise).match_id,'ready');
 });

@@ -1,36 +1,36 @@
 /* Coaching feed: readable moments with a quiet, contextual practice rail. */
-:root{--bg:#f2f4ef;--paper:#fafbf8;--ink:#24362c;--line:#d9e0d7}
+:root{--bg:#f2f2f2;--paper:#fafafa;--ink:#2d2d2d;--line:#dbdbdb}
 body{background:var(--bg);color:var(--ink)}
-body>header{background:#fafbf8;border-bottom:1px solid var(--line);color:var(--ink)}
-.brand,.brand span,.header-note{color:#395043}
-.home-button{background:#fff;color:#344a3c;border-color:#ced8cc}
-.workspace>aside{background:#e9eee5;border:1px solid #d4ddce;color:#344a3c;box-shadow:none}
-.workspace>aside .control-section{border-color:#d2dccb}
-.workspace>aside .step,.workspace>aside .step span,.workspace>aside .field-label,.workspace>aside .hint,.workspace>aside .source-label,.workspace>aside summary,.workspace>aside .subtle-button,.workspace>aside .visual-option{color:#50624b}
-.workspace>aside .upload-box{background:#f8faf5;border-color:#aebda5;color:#344a3c}
-.workspace>aside select,.workspace>aside #model{background:#fff;color:#344a3c;border-color:#b9c8b0}
-.workspace>aside .toggle{border-color:#bac8b1}.workspace>aside .toggle button{color:#44573b}.workspace>aside .toggle button.active{background:#d7e4cd}
-.workspace>aside .primary-button{background:#34553e;color:#fff}.workspace>aside .subtle-button{border-color:#c7d3c0}
-.hero .lead,footer{color:#586b51}.reader{box-shadow:none;background:#f8faf6}
+body>header{background:#fafafa;border-bottom:1px solid var(--line);color:var(--ink)}
+.brand,.brand span,.header-note{color:#444444}
+.home-button{background:#fff;color:#3e3e3e;border-color:#d1d1d1}
+.workspace>aside{background:#e9e9e9;border:1px solid #d5d5d5;color:#3e3e3e;box-shadow:none}
+.workspace>aside .control-section{border-color:#d3d3d3}
+.workspace>aside .step,.workspace>aside .step span,.workspace>aside .field-label,.workspace>aside .hint,.workspace>aside .source-label,.workspace>aside summary,.workspace>aside .subtle-button,.workspace>aside .visual-option{color:#545454}
+.workspace>aside .upload-box{background:#f8f8f8;border-color:#b0b0b0;color:#3e3e3e}
+.workspace>aside select,.workspace>aside #model{background:#fff;color:#3e3e3e;border-color:#bbbbbb}
+.workspace>aside .toggle{border-color:#bcbcbc}.workspace>aside .toggle button{color:#474747}.workspace>aside .toggle button.active{background:#d8d8d8}
+.workspace>aside .primary-button{background:#424242;color:#fff}.workspace>aside .subtle-button{border-color:#c9c9c9}
+.hero .lead,footer{color:#5c5c5c}.reader{box-shadow:none;background:#f8f8f8}
 #moments-content{padding:28px}
-.feed-eyebrow{font:600 10px/1.5 var(--sans);letter-spacing:1.25px;color:#4b6d4f;margin:0 0 8px}
+.feed-eyebrow{font:600 10px/1.5 var(--sans);letter-spacing:1.25px;color:#585858;margin:0 0 8px}
 .moment-gallery>h2{font-size:28px;letter-spacing:-.65px;line-height:1.2;margin:0 0 10px}
 .coaching-feed{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:26px;align-items:start;margin-top:24px}
-.coaching-stream{min-width:0}.coaching-stream .moment-card{padding:24px;margin:0 0 22px;background:#fff;border:1px solid #d7e0d3;border-radius:12px}
+.coaching-stream{min-width:0}.coaching-stream .moment-card{padding:24px;margin:0 0 22px;background:#fff;border:1px solid #d9d9d9;border-radius:12px}
 .coaching-stream .moment-heading{font-size:20px;line-height:1.4;letter-spacing:-.25px}
-.coaching-stream .moment-takeaway{font-size:14px;color:#4c5f45;margin:12px 0 18px;line-height:1.7}
-.coaching-practice{position:sticky;top:200px;min-width:0;padding:8px 0;background:transparent;color:#344a3c}
+.coaching-stream .moment-takeaway{font-size:14px;color:#505050;margin:12px 0 18px;line-height:1.7}
+.coaching-practice{position:sticky;top:200px;min-width:0;padding:8px 0;background:transparent;color:#3e3e3e}
 .coaching-practice h3{font-size:19px;line-height:1.4;margin:12px 0}
 .coaching-practice>p:not(.feed-eyebrow){font-size:14px;line-height:1.7;overflow-wrap:anywhere}
-.coaching-practice .moment-index{grid-template-columns:1fr;border-top:1px solid #d6dfd0;padding-top:20px;margin-top:24px}
+.coaching-practice .moment-index{grid-template-columns:1fr;border-top:1px solid #d7d7d7;padding-top:20px;margin-top:24px}
 .coaching-practice .moment-jump{background:transparent;border:0;border-radius:0;padding:9px 0}
-.coaching-practice .moment-jump:hover{background:#edf3e7}
-.feed-replay{margin:18px 0;border-top:1px solid #e1e7db;border-bottom:1px solid #e1e7db;padding:14px 0}
-.feed-replay>summary{font-size:13px;font-weight:600;color:#41603c;cursor:pointer;min-height:24px}
-.feed-cue{padding:14px 16px;background:#edf4e8;border-left:3px solid #718f61;margin:18px 0 10px}
-.feed-cue strong{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:#49663e}.feed-cue p{font-size:14px;line-height:1.65;margin:5px 0 0;overflow-wrap:anywhere}
-.moment-card>.feed-focus{background:transparent;border:0;padding:8px 0;color:#45643b;font-size:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.coaching-practice .moment-jump:hover{background:#ededed}
+.feed-replay{margin:18px 0;border-top:1px solid #e1e1e1;border-bottom:1px solid #e1e1e1;padding:14px 0}
+.feed-replay>summary{font-size:13px;font-weight:600;color:#4a4a4a;cursor:pointer;min-height:24px}
+.feed-cue{padding:14px 16px;background:#eeeeee;border-left:3px solid #767676;margin:18px 0 10px}
+.feed-cue strong{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:#4f4f4f}.feed-cue p{font-size:14px;line-height:1.65;margin:5px 0 0;overflow-wrap:anywhere}
+.moment-card>.feed-focus{background:transparent;border:0;padding:8px 0;color:#4c4c4c;font-size:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .coaching-stream .moment-tabs{border:0;margin-top:16px;padding-bottom:4px}.coaching-stream .moment-tabs button{font-size:12px}
-.coaching-stream .moment-example-pair{grid-template-columns:repeat(2,minmax(0,1fr))}.coaching-stream .moment-example-pair img{background:#edf1e8}
-@media(max-width:1180px){.coaching-feed{grid-template-columns:minmax(0,1fr)}.coaching-practice{position:static;border-top:1px solid #d6dfd0;padding-top:20px}.coaching-practice .moment-index{grid-template-columns:repeat(2,minmax(0,1fr))}.coaching-stream .moment-card{padding:20px}}
-@media(max-width:720px){#moments-content{padding:20px 14px}.moment-gallery>h2{font-size:24px}.coaching-feed{gap:12px;margin-top:18px}.coaching-stream .moment-card{padding:16px}.coaching-stream .moment-heading{font-size:18px}.coaching-stream .moment-example-pair{grid-template-columns:1fr}.coaching-practice .moment-index{grid-template-columns:1fr}.workspace>aside .control-section+.control-section{border-color:#c7d3c0}.feed-replay>summary{min-height:36px}.moment-card>.feed-focus{min-height:44px}}
+.coaching-stream .moment-example-pair{grid-template-columns:repeat(2,minmax(0,1fr))}.coaching-stream .moment-example-pair img{background:#ededed}
+@media(max-width:1180px){.coaching-feed{grid-template-columns:minmax(0,1fr)}.coaching-practice{position:static;border-top:1px solid #d7d7d7;padding-top:20px}.coaching-practice .moment-index{grid-template-columns:repeat(2,minmax(0,1fr))}.coaching-stream .moment-card{padding:20px}}
+@media(max-width:720px){#moments-content{padding:20px 14px}.moment-gallery>h2{font-size:24px}.coaching-feed{gap:12px;margin-top:18px}.coaching-stream .moment-card{padding:16px}.coaching-stream .moment-heading{font-size:18px}.coaching-stream .moment-example-pair{grid-template-columns:1fr}.coaching-practice .moment-index{grid-template-columns:1fr}.workspace>aside .control-section+.control-section{border-color:#c9c9c9}.feed-replay>summary{min-height:36px}.moment-card>.feed-focus{min-height:44px}}
