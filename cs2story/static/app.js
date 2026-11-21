@@ -8,7 +8,7 @@ let match = null, report = null, mode = 'player', busy = false;
 let storyScroll = 0, restoringSession = false;
 function node(tag, text, cls) { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; }
 function status(text, error = false) { if(busy && $('task-detail')){$('task-detail').textContent=text; if(error)$('task-progress').hidden=true;}  $('status').textContent = text; $('status').className = error ? 'error' : ''; }
-function setBusy(value) { busy = value; if($('task-progress')){$('task-progress').hidden=!value; $('task-phase').textContent='Demo analysis';$('task-meter').removeAttribute('value');$('task-percent').textContent='';} $('show-moments').disabled=value || !match || mode!=='player'; $('browse-utility').disabled=value; $('analyze-utility').disabled=value || !match || mode!=='player'; $('analyze-visual').disabled=value || !match || mode!=='player' || match.synthetic; $('include-visual').disabled=value || mode!=='player' || !match || match.synthetic; $('selection').disabled=value || !match || mode==='all'; $('analyze-movement').disabled=value || !match || mode!=='player'; $('review-match').disabled=value || !match; $('show-story').disabled=value || (!report && !matchReview); $('generate').disabled = value || !match; $('sample').disabled = value; $('professional').disabled = value; $('file').disabled = value; $('home').disabled=value; syncReviewNavigation(); if(!value)saveSession(); }
+function setBusy(value) { busy = value; if($('review-now'))$('review-now').disabled=value||!match||mode!=='player'; if($('task-progress')){$('task-progress').hidden=!value; $('task-phase').textContent='Demo analysis';$('task-meter').removeAttribute('value');$('task-percent').textContent='';} $('show-moments').disabled=value || !match || mode!=='player'; $('browse-utility').disabled=value; $('analyze-utility').disabled=value || !match || mode!=='player'; $('analyze-visual').disabled=value || !match || mode!=='player' || match.synthetic; $('include-visual').disabled=value || mode!=='player' || !match || match.synthetic; $('selection').disabled=value || !match || mode==='all'; $('analyze-movement').disabled=value || !match || mode!=='player'; $('review-match').disabled=value || !match; $('show-story').disabled=value || (!report && !matchReview); $('generate').disabled = value || !match; $('sample').disabled = value; $('professional').disabled = value; $('file').disabled = value; $('home').disabled=value; syncReviewNavigation(); if(!value)saveSession(); }
 function syncReviewNavigation(){
   const active=momentsActive?'moments':utilityActive?'utility':movementActive?'mechanics':reviewActive?'review':report&&!$('content').hidden?'story':null;
   for(const button of document.querySelectorAll('.review-tab'))button.setAttribute('aria-pressed',String(button.dataset.view===active));
@@ -36,7 +36,7 @@ async function api(url, options, recover=true) {
 }
 function resetStory(clearReview=true) { momentsReport=null;storyScroll=0; hideUtility();utilityReport=null; movementReport=null;movementActive=false;$('movement-content').hidden=true; setReaderScope(false); report = null; if(clearReview)matchReview=null; reviewActive=false; $('review-content').hidden=true; $('content').hidden = true; $('empty').hidden = false; $('download-md').disabled = $('download-json').disabled = true; }
 function choices() { $('analyze-utility').disabled=busy || !match || mode!=='player'; $('analyze-movement').disabled=busy || !match || mode!=='player'; const select = $('selection'); select.replaceChildren(); if (!match) return; select.disabled = mode === 'all'; if (mode === 'all') select.append(new Option('Every player in the recording', '')); else if (mode === 'team') Object.entries(match.teams).forEach(([id, name]) => select.append(new Option(name, id))); else match.players.forEach(p => select.append(new Option(`${p.name} · ${match.teams[p.team]}`, p.id))); }
-function loaded(data) { if($('practice-content')){$('practice-content').hidden=true;$('practice-content').replaceChildren();} match = data; resetStory(); $('match-files').open=false; $('include-visual').checked=!!data.visual_source_available; $('source').textContent = `${data.source} · ${data.map} · ${data.rounds} recorded rounds${data.synthetic ? ' · synthetic' : ''}`; choices(); status(data.synthetic ? 'Synthetic test match loaded. Choose a player and open Key moments.' : 'Demo ready. Open Key moments for images and coaching, or write a match review.'); }
+function loaded(data) { globalThis.guidedReview?.contextChanged(); if($('practice-content')){$('practice-content').hidden=true;$('practice-content').replaceChildren();} match = data; resetStory(); $('match-files').open=false; $('include-visual').checked=!!data.visual_source_available; $('source').textContent = `${data.source} · ${data.map} · ${data.rounds} recorded rounds${data.synthetic ? ' · synthetic' : ''}`; choices(); try{const preferred=localStorage.getItem('cs2-preferred-player');if(mode==='player'&&data.players.some(p=>p.id===preferred))$('selection').value=preferred;}catch{} globalThis.guidedReview?.contextChanged(); status(data.synthetic ? 'Test match loaded. Confirm your player and select Review my match.' : 'Demo ready. Confirm your player and select Review my match.'); }
 $('sample').onclick = async () => { setBusy(true); status('Loading the synthetic test match…'); try { loaded(await api('/api/sample', {method:'POST'})); } catch(e) { status(e.message, true); } finally { setBusy(false); } };
 $('professional').onclick = async () => {
   setBusy(true);status('Opening the professional match…');
@@ -50,7 +50,7 @@ $('professional').onclick = async () => {
   } catch(e){status(e.message,true);}finally{setBusy(false);}
 };
 $('file').onchange = async e => { const file = e.target.files[0]; if (!file) return; setBusy(true); status(`Parsing ${file.name}… Large demos can take a minute.`); try { loaded(await uploadDemo(file)); } catch(e) { status(e.message, true); } finally { setBusy(false); e.target.value = ''; } };
-document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { if(busy)return; mode = b.dataset.mode; if($('practice-content'))$('practice-content').hidden=true; document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('active', x === b)); choices(); setBusy(false); if (report) status('Perspective changed. Write the narrative to update the story.'); });
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { if(busy)return; mode = b.dataset.mode;globalThis.guidedReview?.contextChanged(); if($('practice-content'))$('practice-content').hidden=true; document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('active', x === b)); choices(); setBusy(false); if (report) status('Perspective changed. Write the narrative to update the story.'); });
 $('generate').onclick = async () => {
   if (!match || busy) return;
   setBusy(true);
@@ -441,7 +441,7 @@ async function restoreSession() {
         if (!data.match.players.some(p=>p.id===link.get('player'))) throw new Error('This player is not in the linked match.');
         $('selection').value=link.get('player');
       }
-      status('Linked match ready. Choose a review tool to begin.');
+      status('Linked match ready. Confirm your player and select Review my match.');
       return;
     }
     const saved=await ReaderSession.read();
@@ -460,7 +460,7 @@ async function restoreSession() {
       restoringSession=false;setBusy(false);await $('professional').onclick();
     }
   } catch(e) { status(new URLSearchParams(location.search).has('match') ? 'Could not open linked match: '+e.message : 'Saved review could not be restored. You can load a match or open the saved example.',true); }
-  finally { restoringSession=false;setBusy(false); }
+  finally { restoringSession=false;setBusy(false);globalThis.guidedReview?.restore(); }
 }
 if(typeof window!=='undefined') {
   let scrollSave;
@@ -723,3 +723,14 @@ $('open-match-stats').onclick=()=>{
   const query=mode==='player'?'?player='+encodeURIComponent($('selection').value):'';
   location.href='/matches/'+encodeURIComponent(match.match_id)+query;
 };
+
+
+if(typeof ReviewFlow!=='undefined' && $('guided-review')){
+  globalThis.guidedReview=ReviewFlow.mount({host:$('guided-review'),startButton:$('review-now'),
+    getContext:()=>({match,player:mode==='player'?$('selection').value:null,written:$('guided-written').checked,model:$('model').value||null}),
+    selectReview:data=>{mode='player';document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x.dataset.mode==='player'));loaded(data.match);$('selection').value=data.player_id;choices();$('selection').value=data.player_id;setBusy(false);saveSession();},
+    onReview:()=>{momentsActive=false;utilityActive=false;movementActive=false;reviewActive=false;status('');for(const id of ['empty','content','review-content','moments-content','utility-content','movement-content'])$(id).hidden=true;$('download-md').disabled=$('download-json').disabled=true;syncReviewNavigation();},
+    onMoments:data=>{momentsReport=data;renderMoments();$('review-tools').open=true;$('moments-content').scrollIntoView({block:'start'});}
+  });
+  $('selection').addEventListener('change',()=>{globalThis.guidedReview.contextChanged();try{localStorage.setItem('cs2-preferred-player',$('selection').value);}catch{}});
+}

@@ -17,7 +17,7 @@ from pathlib import Path
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from .models import Match
 from .parser import parse_demo
@@ -31,6 +31,7 @@ CURRENT_REPORT = ROOT / 'output/vivid-trace/report.json'
 CURRENT_REVIEW = ROOT / 'output/match-review/review.json'
 DEMO_STORE = ROOT / 'output/local-inputs'
 MATCH_STORE = ROOT / 'output/match-sessions'
+REVIEW_STORE = ROOT / 'output/reviews.sqlite3'
 
 
 def parse_worker(path: str):
@@ -58,7 +59,10 @@ async def lifespan(app):
     app.state.moment_jobs = {}
     app.state.visual_lock = asyncio.Lock()
     app.state.visual_tasks = set()
+    from .review_service import ReviewService
+    app.state.review_service = ReviewService(REVIEW_STORE, session_match, match_metadata)
     yield
+    app.state.review_service.close()
     app.state.pool.shutdown(wait=False, cancel_futures=True)
 
 
@@ -218,11 +222,16 @@ def sample():
 @app.post("/api/matches")
 async def upload(request: Request, filename: str = "uploaded.dem"):
     suffix = Path(filename).suffix.lower()
-    if suffix not in {".dem", ".json"}:
-        raise HTTPException(400, "Choose an extracted .dem or normalized .json file. Extract HLTV archives first.")
+    from .demo_upload import SUFFIXES, unpack
+    if suffix not in SUFFIXES:
+        raise HTTPException(400, "Choose a .dem, .json, .dem.bz2, .dem.gz, or ZIP containing one demo.")
     # Dense recorded-tick windows make normalized matches larger than 20 MB.
     limit = 256 * 1024 * 1024 if suffix == ".json" else MAX_UPLOAD
-    if int(request.headers.get("content-length", 0)) > limit:
+    try:
+        content_length = int(request.headers.get("content-length", 0))
+    except ValueError:
+        raise HTTPException(400, "The upload size could not be read. Try choosing the file again.") from None
+    if content_length > limit:
         raise HTTPException(413, "File exceeds the local prototype's upload limit.")
     if app.state.parse_lock.locked():
         raise HTTPException(409, "A demo is already being parsed. Please wait for it to finish.")
@@ -237,13 +246,14 @@ async def upload(request: Request, filename: str = "uploaded.dem"):
                         raise HTTPException(413, "File exceeds the local prototype's upload limit.")
                     f.write(chunk)
             try:
+                path, source_name = unpack(path, filename, MAX_UPLOAD)
                 if suffix == ".json":
                     match = Match.model_validate_json(path.read_text(encoding="utf-8"))
                 else:
                     match = await asyncio.get_running_loop().run_in_executor(app.state.pool, parse_worker, str(path))
                     DEMO_STORE.mkdir(parents=True,exist_ok=True)
                     shutil.copyfile(path,DEMO_STORE/(match.extraction['demo_sha256']+'.dem'))
-                match.source = Path(filename).name
+                match.source = source_name
             except (ValueError, OSError) as exc:
                 raise HTTPException(400, str(exc)[:400]) from None
     return remember(match)
@@ -599,3 +609,81 @@ def utility_example_image(key: str, filename: str):
         'Cache-Control': 'private, max-age=31536000, immutable',
         'X-Content-Type-Options': 'nosniff',
         'Content-Security-Policy': "default-src 'none'; sandbox"})
+
+
+class GuidedReviewRequest(BaseModel):
+    match_id: str
+    player: str
+    written: bool = False
+    model: str | None = None
+
+
+class ReviewRetryRequest(BaseModel):
+    stage: str | None = None
+
+
+class AdviceFeedbackRequest(BaseModel):
+    card_id: str = Field(max_length=300)
+    reason: str
+    note: str = Field(default='', max_length=1500)
+
+
+class PracticeGoalRequest(BaseModel):
+    card_id: str = Field(max_length=300)
+
+
+class PracticeLogRequest(BaseModel):
+    goal_review_id: str
+    goal_card_id: str
+    request_id: str = Field(min_length=8, max_length=100)
+    note: str = Field(default='', max_length=1000)
+
+
+def review_call(action, *args):
+    try:
+        return action(*args)
+    except LookupError as exc:
+        raise HTTPException(404, str(exc)) from None
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from None
+
+
+@app.post('/api/reviews')
+def start_guided_review(req: GuidedReviewRequest):
+    from .writer import role_model
+    model = req.model or role_model('analyst')
+    if req.written and not os.environ.get('OPENAI_API_KEY') and not os.environ.get('ANTHROPIC_API_KEY'):
+        raise HTTPException(400, 'Written coaching is not configured. Turn it off to review recorded moments and practice now.')
+    return review_call(app.state.review_service.start, req.match_id, req.player, req.written, model)
+
+
+@app.get('/api/reviews')
+def review_history(player: str | None = None):
+    rows = app.state.review_service.store.history(player, compact=True)
+    return {'reviews': [{k: r[k] for k in ('id', 'match_id', 'player_id', 'player', 'map', 'created', 'status', 'synthetic')} for r in rows]}
+
+
+@app.get('/api/reviews/{rid}')
+def get_guided_review(rid: str):
+    return review_call(app.state.review_service.get, rid)
+
+
+@app.post('/api/reviews/{rid}/retry')
+def retry_guided_review(rid: str, req: ReviewRetryRequest):
+    return review_call(app.state.review_service.retry, rid, req.stage)
+
+
+@app.post('/api/reviews/{rid}/feedback')
+def flag_review_advice(rid: str, req: AdviceFeedbackRequest):
+    return review_call(app.state.review_service.flag, rid, req.card_id, req.reason, req.note)
+
+
+@app.post('/api/reviews/{rid}/goal')
+def choose_practice_goal(rid: str, req: PracticeGoalRequest):
+    return review_call(app.state.review_service.set_goal, rid, req.card_id)
+
+
+@app.post('/api/reviews/{rid}/practice')
+def record_practice(rid: str, req: PracticeLogRequest):
+    review = review_call(app.state.review_service.get, rid)
+    return review_call(app.state.review_service.log_practice, review['player_id'], req.request_id, req.note, req.goal_review_id, req.goal_card_id)

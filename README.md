@@ -55,15 +55,37 @@ utility lab or library. They do not regenerate the story or load another match.
 The completed narrative, evidence, match review and selected perspective are saved
 in IndexedDB on this browser/device and restored on reload. Starting another match
 replaces the current saved reading session. If browser storage is unavailable, a
-footer notice recommends exporting the review. After a server restart, saved
-reviews remain readable; fresh analysis requires loading the demo again because
-the server's parsed-match cache is temporary.
+footer notice recommends exporting the review. After a server restart, saved reviews remain readable. Parsed matches are also
+retained under `output/match-sessions`; if those files are removed, import the
+original demo again before starting fresh analysis.
 
 Browser regression (local server on port 8000, Playwright and Edge installed):
 `node scripts/check_reader.cjs`. It creates a synthetic fixture, intercepts narrative
 generation, checks both utility return paths, reload, reading position, intentional
 match reset and mobile overflow, and saves screenshots under
 `output/reader-validation/`. It makes no paid model requests.
+
+## Guided player review
+
+Open `/coach`, load a match and confirm your player, then choose **Review my match**.
+Recorded stats, up to three evidence-backed practice options and key moments arrive
+in stages. **Include a written coaching recap** opts into model generation; it is off
+by default. **Explore all review tools** retains the existing detailed tools.
+
+Reviews, feedback, practice goals and self-reported sessions persist on the server
+in `output/reviews.sqlite3`. Opening the same match/player/model reuses saved stages.
+A failed stage can be retried without repeating completed work. After a restart,
+interrupted work waits for an explicit retry; restarting does not trigger paid calls.
+Match history reopens reviews, including their selected player. Keep the database
+and parsed match/replay files together when backing up this local installation.
+
+Imports accept `.dem`, normalized `.json`, `.dem.bz2`, `.dem.gz`, and a ZIP containing
+exactly one demo. Decompression is bounded and does not extract archive paths.
+
+This remains a **single-server, single-user local app**: run one Uvicorn worker.
+The review queue is process-local and the database has no account isolation.
+Do not expose this build as a public multiuser service. See
+[guided review validation](docs/guided-review-validation.md) for checks and limits.
 
 ## Review why a match went this way
 

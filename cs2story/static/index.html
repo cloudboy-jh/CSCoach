@@ -19,9 +19,9 @@
           <button id="open-match-stats" class="subtle-button">Open match stats ↗</button>
           <p id="source" class="source-label">No match loaded</p>
           <details id="match-files" class="match-files" open><summary>Load or change match</summary>
-          <label class="upload-box" for="file"><span class="upload-icon">↑</span><strong>Choose a demo</strong><span>Extracted .dem or normalized .json</span><small>Up to 512 MB for demo files</small></label>
-          <input id="file" type="file" accept=".dem,.json" hidden>
-          <p class="hint">Unzip your downloaded demo before uploading.</p>
+          <label class="upload-box" for="file"><span class="upload-icon">↑</span><strong>Choose a demo</strong><span>Demo or compressed demo archive</span><small>Up to 512 MB for demo files</small></label>
+          <input id="file" type="file" accept=".dem,.json,.bz2,.gz,.zip" hidden>
+          <p class="hint">Choose a .dem, .dem.bz2, .dem.gz or ZIP with one demo. We unpack it for you.</p>
           <button id="sample" class="subtle-button">Try a test match <span>↗</span></button>
           <button id="professional" class="subtle-button">Read Vitality–Spirit · Nuke <span>↗</span></button>
           </details>
@@ -29,7 +29,7 @@
         <section class="control-section"><p class="step"><span id="reading-scope">CHOOSE A PERSPECTIVE</span></p><p id="match-scope" class="hint" hidden>Whole-match review · both teams, with a closing plan for the player you select.</p><div id="perspective-controls">
           <div class="toggle" role="group" aria-label="Perspective"><button data-mode="player" class="active">Player</button><button data-mode="team">Team</button><button data-mode="all">All</button></div>
           <label for="selection" class="field-label">Follow</label><select id="selection" disabled><option>Load a match first</option></select>
-          </div><button id="generate" class="primary-button" disabled>Write match review <span>↑</span></button>
+          </div><button id="review-now" class="primary-button" disabled>Review my match <span>→</span></button><label class="visual-option"><input id="guided-written" type="checkbox"> Include a written coaching recap</label><p id="review-announcement" role="status" aria-live="polite"></p><details class="generation-settings"><summary>Advanced writing tools</summary><button id="generate" class="subtle-button" disabled>Write detailed round story <span>→</span></button>
           <details class="generation-settings"><summary>Review settings</summary>
           <label for="detail" class="field-label">Story detail</label><select id="detail"><option value="standard">Standard · each round</option><option value="compact">Compact · key moments</option><option value="full">Full · all recorded action</option></select>
           <label for="writer" class="field-label">Writer</label><select id="writer"><option value="openai">Match recap</option></select>
@@ -37,13 +37,14 @@
           <label class="visual-option"><input id="include-visual" type="checkbox" checked> Check threats &amp; crosshair placement first</label>
           <button id="analyze-visual" class="subtle-button" disabled>Capture &amp; analyse aim <span>→</span></button>
           <p class="hint">Reviews CS2 POV frames through OpenAI. Close CS2 first. Image API charges apply; saved reviews are reused.</p>
-          </details>
+          </details></details>
           <button id="browse-utility" class="subtle-button">Utility setup library <span>↗</span></button>
         </section>
-        <section class="trust-note"><span class="eyebrow">ROOTED IN THE DEMO</span><p>Every passage links to source evidence. Visual findings include the reviewed replay frames.</p><p>Demo parsing stays local. Requested narrative and image analysis use your configured model service.</p></section>
+        <section class="control-section"><details><summary>Match history &amp; practice</summary><button id="refresh-review-history" class="subtle-button">Refresh history</button><div id="review-history-list"></div></details></section><section class="trust-note"><span class="eyebrow">ROOTED IN THE DEMO</span><p>Every passage links to source evidence. Visual findings include the reviewed replay frames.</p><p>Demo parsing stays local. Requested narrative and image analysis use your configured model service.</p></section>
       </aside>
       <section class="reader" aria-label="Narrative reader">
-        <div class="review-navigation">
+        <section id="guided-review" class="guided-review" aria-label="Your guided review"></section>
+        <details id="review-tools"><summary>Explore all review tools</summary><div class="review-navigation">
           <nav class="review-tabs" aria-label="Match review tools">
             <button id="show-moments" data-view="moments" class="review-tab featured" disabled>Key moments</button>
             <button id="analyze-utility" data-view="utility" class="review-tab" disabled>Utility</button>
@@ -53,13 +54,13 @@
           </nav>
           <p id="review-nav-hint">Load a match to explore its key moments.</p>
         </div>
-        <div class="reader-toolbar"><span id="reader-label">YOUR REVIEW</span><div><button id="download-md" disabled>Text ↓</button><button id="download-json" disabled>Evidence ↓</button></div></div>
+        </details><div class="reader-toolbar"><span id="reader-label">YOUR REVIEW</span><div><button id="download-md" disabled>Text ↓</button><button id="download-json" disabled>Evidence ↓</button></div></div>
         <section id="task-progress" hidden aria-label="Processing progress"><div class="progress-heading"><strong id="task-phase">Working</strong><span id="task-percent"></span></div><progress id="task-meter" max="100" aria-label="Current task"></progress><p id="task-detail">Large demos can take a few minutes.</p></section>
         <p id="status" role="status" aria-live="polite"></p>
         <div id="moments-content" hidden></div>
         <div id="utility-content" hidden></div>
         <div id="movement-content" hidden></div>
-        <div id="empty" class="empty"><h2>Start with the key moments.</h2><p>Choose a match and player, then open <strong>Key moments</strong> above.</p><div class="review-preview"><div><strong>See the play</strong><span>Replay frames and aim findings</span></div><div><strong>Compare utility</strong><span>Purpose, timing and alternatives</span></div><div><strong>Try another option</strong><span>Available grenades and setup photos</span></div></div><small>No written story needed to open Key moments.</small></div>
+        <div id="empty" class="empty"><h2>Start with the key moments.</h2><p>Choose a match and confirm your player, then select <strong>Review my match</strong>.</p><div class="review-preview"><div><strong>See the play</strong><span>Replay frames and aim findings</span></div><div><strong>Compare utility</strong><span>Purpose, timing and alternatives</span></div><div><strong>Try another option</strong><span>Available grenades and setup photos</span></div></div><small>No written story needed to open Key moments.</small></div>
         <div id="review-content" hidden></div><div id="content" hidden><p id="sample-warning" class="sample-warning" hidden>SYNTHETIC SAMPLE · NOT A REAL MATCH</p><p id="map-label" class="eyebrow"></p><h2 id="story-title"></h2><p id="writer-label" class="eyebrow"></p><div id="setting" class="match-setting"></div><div class="overview"><p class="eyebrow">THE SETTING</p><div id="opening"></div><div id="opening-evidence"></div></div><div id="rosters" class="rosters"></div><p id="perspective-label" class="review-request"></p><div id="scenes"></div><div id="overall-feedback"></div><section id="conclusion-section" class="conclusion"><p class="eyebrow">THE CONCLUSION</p><div id="conclusion"></div><div id="conclusion-evidence"></div></section><div id="player-summary"></div><details class="notes"><summary>How to read this narrative</summary><ul id="notes"></ul></details></div>
       </section>
     </div>
@@ -71,6 +72,7 @@
   <script src="/static/utility.js?v=6"></script>
   <script src="/static/reader-session.js?v=1"></script>
   <script src="/static/moments.js?v=feed1"></script>
+  <script src="/static/review-flow.js?v=1"></script>
   <script src="/static/app.js?v=compact1"></script>
 </body>
 </html>
