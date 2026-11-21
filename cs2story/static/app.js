@@ -431,6 +431,19 @@ function saveSession() {
 async function restoreSession() {
   restoringSession=true;setBusy(true);
   try {
+    const link = new URLSearchParams(location.search);
+    if (link.has('match')) {
+      // An explicit match link takes precedence over the last browser session.
+      const data = await api('/api/matches/' + encodeURIComponent(link.get('match')) + '/stats');
+      mode='player'; loaded(data.match);
+      document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode==='player'));
+      if (link.has('player')) {
+        if (!data.match.players.some(p=>p.id===link.get('player'))) throw new Error('This player is not in the linked match.');
+        $('selection').value=link.get('player');
+      }
+      status('Linked match ready. Choose a review tool to begin.');
+      return;
+    }
     const saved=await ReaderSession.read();
     if(saved?.version===1 && saved.match) {
       loaded(saved.match);report=saved.report;matchReview=saved.matchReview;momentsReport=saved.momentsReport||null;mode=saved.mode;
@@ -446,7 +459,7 @@ async function restoreSession() {
     } else if(new URLSearchParams(location.search).get('example')==='current') {
       restoringSession=false;setBusy(false);await $('professional').onclick();
     }
-  } catch(e) { status('Saved review could not be restored. You can load a match or open the saved example.',true); }
+  } catch(e) { status(new URLSearchParams(location.search).has('match') ? 'Could not open linked match: '+e.message : 'Saved review could not be restored. You can load a match or open the saved example.',true); }
   finally { restoringSession=false;setBusy(false); }
 }
 if(typeof window!=='undefined') {
@@ -704,3 +717,9 @@ if($('open-practice'))$('open-practice').onclick=async()=>{
 };
 
 $('selection').addEventListener?.('change',()=>{if($('practice-content'))$('practice-content').hidden=true;});
+
+$('open-match-stats').onclick=()=>{
+  if(!match || busy)return;
+  const query=mode==='player'?'?player='+encodeURIComponent($('selection').value):'';
+  location.href='/matches/'+encodeURIComponent(match.match_id)+query;
+};

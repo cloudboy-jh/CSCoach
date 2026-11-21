@@ -3,6 +3,7 @@ from __future__ import annotations
 import math
 import hashlib
 import statistics
+from importlib.metadata import version
 from collections import Counter
 from pathlib import Path
 
@@ -317,7 +318,7 @@ def parse_demo(path: str | Path, sample_seconds: float = 0.25) -> Match:
     warnings.append(f"General movement is sampled every {sample_seconds:g} {unit}; short movements outside dense shooting windows can be missed. Place labels come directly from the demo.")
     with path.open('rb') as source_file:
         demo_sha256 = hashlib.file_digest(source_file, 'sha256').hexdigest()
-    return Match(extraction={'version': 'utility_context_v1', 'parser': 'demoparser2==0.42.0',
+    return Match(extraction={'version': 'utility_context_v1', 'parser': 'demoparser2==' + version('demoparser2'),
                  'available_events': sorted(available),
                  'derived_throw_count': sum(e.data.get('release_basis') == 'native_projectile_spawn' for r in normalized_rounds for e in r.events),
                  'throw_coverage': 'native_event_stream' if 'grenade_thrown' in available else 'unique_input_projectile_pairs_partial',

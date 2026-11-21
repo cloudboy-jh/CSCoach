@@ -26,7 +26,7 @@ def main():
             venv.EnvBuilder(with_pip=True).create(environment)
         if not marker.exists() or args.install:
             print("Installing the development project and dependencies…", flush=True)
-            subprocess.run([str(executable), "-m", "pip", "install", "-e", ".[test]"], cwd=root, check=True)
+            subprocess.run([str(executable), "-m", "pip", "install", "--find-links", str(root / "vendor/demoparser2-fixed8"), "-e", ".[test]"], cwd=root, check=True)
             marker.touch()
         if args.test:
             subprocess.run([str(executable), "-m", "pytest", "-q"], cwd=root, check=True)

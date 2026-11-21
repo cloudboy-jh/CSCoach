@@ -13,6 +13,11 @@ also use bullets, with evidence and phase labels preserved.
 
 ## Clone and set up
 
+The bundled reader fix for recent CS2 `fixed8` replays targets **Windows x64,
+Python 3.12**. The launcher installs the prebuilt wheel without compiling it.
+Build provenance and the source patch are in `vendor/demoparser2-fixed8`.
+Windows parser workers are capped at 3 GB of committed memory and 20% CPU.
+
 ```bash
 git clone https://github.com/EvandersEar/cs2-narrative.git
 cd cs2-narrative

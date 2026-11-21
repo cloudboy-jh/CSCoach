@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import multiprocessing
 import os
 import re
@@ -34,10 +35,15 @@ MATCH_STORE = ROOT / 'output/match-sessions'
 
 def parse_worker(path: str):
     try:
+        from .resource_limits import limit_parser_worker
+        limit_parser_worker()
         from .parse_cache import cached_parse
         return cached_parse(path, parse_demo, ROOT / 'output/parsed-cache')
     except BaseException as exc:
         # A native parser panic can inherit BaseException. Keep it inside the worker.
+        logging.getLogger(__name__).exception("Demo parsing failed in worker")
+        if "IllegalPathOp" in str(exc):
+            raise ValueError("The demo reader failed to decode this replay (IllegalPathOp). This replay needs parser compatibility investigation.") from None
         raise ValueError(f"The demo could not be parsed ({type(exc).__name__}). Check that it is an intact CS2 SourceTV demo.") from None
 
 
@@ -108,6 +114,10 @@ def remember(match: Match):
     app.state.matches[mid] = match
     while len(app.state.matches) > 3:
         app.state.matches.popitem(last=False)
+    return match_metadata(mid, match)
+
+
+def match_metadata(mid, match):
     return {"match_id": mid, "map": match.map_name, "source": match.source,
             "synthetic": match.synthetic, "rounds": len(match.rounds), "teams": match.teams,
             "players": [p.model_dump() for p in match.players], "warnings": match.warnings,
@@ -127,6 +137,22 @@ def session_match(mid):
         while len(app.state.matches) > 3:
             app.state.matches.popitem(last=False)
     return match
+
+
+@app.get('/matches/{mid}')
+def match_stats_page(mid: str):
+    if session_match(mid) is None:
+        raise HTTPException(404, 'This match is unavailable. Import its demo to create a new report.')
+    return FileResponse(STATIC / 'match.html')
+
+
+@app.get('/api/matches/{mid}/stats')
+def match_stats(mid: str):
+    match = session_match(mid)
+    if match is None:
+        raise HTTPException(404, 'This match is unavailable. Import its demo to create a new report.')
+    from .match_stats import summarize
+    return {'match': match_metadata(mid, match), **summarize(match)}
 
 
 class RestoreMatchRequest(BaseModel):

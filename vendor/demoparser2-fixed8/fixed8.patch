@@ -1,0 +1,100 @@
+diff --git a/src/csgoproto/build.rs b/src/csgoproto/build.rs
+index c7a3dda..e752c68 100644
+--- a/src/csgoproto/build.rs
++++ b/src/csgoproto/build.rs
+@@ -1,38 +1,3 @@
+-use std::{io::Result, process::Command};
+-
+-fn main() -> Result<()> {
+-    println!("cargo::rerun-if-changed=GameTracking-CS2/Protobufs/demo.proto");
+-
+-    Command::new("git")
+-        .args([
+-            "clone",
+-            "https://github.com/SteamDatabase/GameTracking-CS2.git",
+-            "--depth=1",
+-        ])
+-        .status()?;
+-
+-    let protos = vec![
+-        "GameTracking-CS2/Protobufs/steammessages.proto",
+-        "GameTracking-CS2/Protobufs/gcsdk_gcmessages.proto",
+-        "GameTracking-CS2/Protobufs/demo.proto",
+-        "GameTracking-CS2/Protobufs/cstrike15_gcmessages.proto",
+-        "GameTracking-CS2/Protobufs/cstrike15_usermessages.proto",
+-        "GameTracking-CS2/Protobufs/usermessages.proto",
+-        "GameTracking-CS2/Protobufs/networkbasetypes.proto",
+-        "GameTracking-CS2/Protobufs/engine_gcmessages.proto",
+-        "GameTracking-CS2/Protobufs/netmessages.proto",
+-        "GameTracking-CS2/Protobufs/network_connection.proto",
+-        "GameTracking-CS2/Protobufs/cs_usercmd.proto",
+-        "GameTracking-CS2/Protobufs/usercmd.proto",
+-        "GameTracking-CS2/Protobufs/gameevents.proto",
+-        "GameTracking-CS2/Protobufs/cs_gameevents.proto",
+-    ];
+-
+-    prost_build::Config::new()
+-        .format(false)
+-        .out_dir("src")
+-        .default_package_filename("protobuf")
+-        .bytes(["."])
+-        .enum_attribute(".", "#[derive(::strum::EnumIter)]")
+-        .compile_protos(&protos, &["GameTracking-CS2/Protobufs/"])
+-}
++// Use the generated protobuf.rs committed at the pinned upstream revision.
++// Do not fetch mutable schemas during a reproducible local build.
++fn main() { println!("cargo::rerun-if-changed=src/protobuf.rs"); }
+diff --git a/src/parser/src/first_pass/sendtables.rs b/src/parser/src/first_pass/sendtables.rs
+index 15cbdf4..e65a388 100644
+--- a/src/parser/src/first_pass/sendtables.rs
++++ b/src/parser/src/first_pass/sendtables.rs
+@@ -654,6 +654,9 @@ impl ConstructorField {
+                 dc
+             }
+         };
++        if self.encoder == "fixed8" {
++            return if dec == SignedDecoder { SignedFixed8Decoder } else { Fixed8Decoder };
++        }
+         dec
+     }
+     pub fn find_qangle_decoder(&self) -> Decoder {
+diff --git a/src/parser/src/second_pass/decoder.rs b/src/parser/src/second_pass/decoder.rs
+index 3db4793..fe56f94 100644
+--- a/src/parser/src/second_pass/decoder.rs
++++ b/src/parser/src/second_pass/decoder.rs
+@@ -21,6 +21,8 @@ pub enum Decoder {
+     FloatCoordDecoder,
+     FloatSimulationTimeDecoder,
+     Fixed64Decoder,
++    Fixed8Decoder,
++    SignedFixed8Decoder,
+     QanglePitchYawDecoder,
+     Qangle3Decoder(u8),
+     QangleVarDecoder,
+@@ -57,6 +59,8 @@ impl<'a> Bitreader<'a> {
+             VectorNormalDecoder => Ok(Variant::VecXYZ(self.decode_normal_vec()?)),
+             Unsigned64Decoder => Ok(Variant::U64(self.read_varint_u_64()?)),
+             Fixed64Decoder => Ok(Variant::U64(self.decode_uint64()?)),
++            Fixed8Decoder => Ok(Variant::U32(self.read_nbits(8)?)),
++            SignedFixed8Decoder => Ok(Variant::I32(self.read_nbits(8)? as u8 as i8 as i32)),
+             VectorFloatCoordDecoder => Ok(Variant::VecXYZ(self.decode_vector_float_coord()?)),
+             AmmoDecoder => Ok(Variant::U32(self.decode_ammo()?)),
+             QanglePresDecoder => Ok(Variant::VecXYZ(self.decode_qangle_variant_pres()?)),
+diff --git a/src/python/Cargo.lock b/src/python/Cargo.lock
+index ec3a7f2..367a6af 100644
+--- a/src/python/Cargo.lock
++++ b/src/python/Cargo.lock
+@@ -299,12 +299,11 @@ dependencies = [
+ 
+ [[package]]
+ name = "demoparser2"
+-version = "0.42.0"
++version = "0.42.1"
+ dependencies = [
+  "ahash",
+  "csgoproto",
+  "derive_more",
+- "ethnum",
+  "itertools 0.13.0",
+  "memmap2 0.9.9",
+  "parser",
