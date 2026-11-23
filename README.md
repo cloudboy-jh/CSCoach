@@ -1,5 +1,8 @@
 # CS2 Narrative
 
+Preparing to host the app? Start with [the launch instructions](docs/LAUNCH.md).
+The `deploy/` scripts prepare private Windows staging; they do not enable public multiuser access.
+
 A local prototype for readable, cinematic and factual stories from a CS2 demo, with player and team performance review. The current reader uses model-generated passages. It does not substitute a local timeline when generation fails.
 
 New reviews use concise CS2 language for readers who already know the game. Busy
