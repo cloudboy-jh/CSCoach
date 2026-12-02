@@ -1,6 +1,6 @@
 const {test}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const os=require('node:os');const path=require('node:path');
 const c=require('./watcher-core.cjs');
-const seed='CSGO-GDFfK-J5bhG-OyXmA-yCzct-uMOcF',next='CSGO-AAAAA-AAAAA-AAAAA-AAAAA-AAAAA',third='CSGO-BBBBB-BBBBB-BBBBB-BBBBB-BBBBB',recipient='76561198387492117';
+const seed='CSGO-SSSSS-SSSSS-SSSSS-SSSSS-SSSSS',next='CSGO-AAAAA-AAAAA-AAAAA-AAAAA-AAAAA',third='CSGO-BBBBB-BBBBB-BBBBB-BBBBB-BBBBB',recipient='76561198000000001';
 const fresh=()=>({version:1,recipient,cursor:seed,jobs:{}});
 test('discovery saves jobs and cursor together, then sends only once',async()=>{
  const state=fresh();let writes=0,sends=0,imports=0;

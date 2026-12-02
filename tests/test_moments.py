@@ -9,7 +9,7 @@ def review():
     target={'head_box':[.48,.42,.52,.46]}
     rows=[{'frame_id':f'f{i}', 'tick':100+i*8, 'file':f'frame-{i:04d}.jpg',
            'status':'measured','prefire':True,'crosshair':[.5,.6], 'target':target,'targets':[target]} for i in range(3)]
-    return {'match_signature':'a'*64,'player_id':'76561198387492117','windows':[
+    return {'match_signature':'a'*64,'player_id':'76561198000000001','windows':[
         {'id':'r1-t100-124','round':1,'start_tick':100,'frames':rows,
          'findings':[{'kind':'placement_low','text':'Your crosshair was below the visible head.', 'frame_ids':['f1','f2']}]}]}
 

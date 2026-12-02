@@ -130,7 +130,7 @@ test('visual review leads with actual frames, hides measurements and wires captu
   assert.match(text(host),/Matching tutorial not verified yet/);
   assert.ok(all(host,'details').every(x=>!x.open));
   await all(host,'button').find(x=>x.textContent==='Capture my setup and aim').onclick();assert.equal(requested,'t1');
-  report.visual_comparisons[0].photos=[{role:'Your aim',url:'/api/visual/frame/'+'a'.repeat(64)+'/76561198387492117/r2-t100-200/frame-0005.jpg'}];
+  report.visual_comparisons[0].photos=[{role:'Your aim',url:'/api/visual/frame/'+'a'.repeat(64)+'/76561198000000001/r2-t100-200/frame-0005.jpg'}];
   ui.render(report,host,()=>{});assert.ok(all(host,'img').some(x=>x.alt==='Your aim'));
   assert.equal(ui.safeUrl('/api/visual/frame/../../secret.jpg',true),null);
   assert.equal(ui.safeUrl('https://assets.nades.ai.evil.test/photo.jpg',true),null);

@@ -15,7 +15,7 @@ function dom(){
 }
 const all=(e,tag)=>(e.tagName===tag?[e]:[]).concat(e.children.flatMap(c=>all(c,tag)));
 const text=e=>[e.textContent,...e.children.map(text)].join(' ');
-function fixture(){return {player_id:'76561198387492117',moments:[{id:'utility:throw1',kind:'utility',round:3,title:'Flash timing',text:'Review your sequence.',frames:[],capture:{kind:'utility',throw_id:'throw1'},examples:{
+function fixture(){return {player_id:'76561198000000001',moments:[{id:'utility:throw1',kind:'utility',round:3,title:'Flash timing',text:'Review your sequence.',frames:[],capture:{kind:'utility',throw_id:'throw1'},examples:{
   scope:'Practice illustrations; schematic positions.',observation:'Friendly exposure recorded.',application:'Call the pop.',
   images:['good','bad'].map(role=>({role,url:`/api/utility/examples/${'a'.repeat(64)}/${role}.svg`,alt:`${role} example`}))
 }}]};}
@@ -78,14 +78,14 @@ test('feed keeps all moments visible and preserves practice focus and replay exp
   assert.equal(cards[0].hidden,false);assert.equal(cards[1].hidden,false);
   assert.equal(all(cards[1],'details').find(e=>e.className==='feed-replay').open,true);
   assert.equal(host.momentState.focus,'utility:throw2');
-  data.player_id='76561198387492118';ui.render(data,host);
+  data.player_id='76561198000000002';ui.render(data,host);
   assert.equal(all(host,'article')[0].open,true);
   assert.equal(all(all(host,'article')[0],'details').find(e=>e.className==='feed-replay').open,false);
   assert.equal(all(all(host,'article')[0],'button').find(e=>e.textContent==='Good vs bad')['aria-pressed'],'true');
 });
 test('fight takeaway stays beside replay and frame stepping retains the assessed overlays',()=>{
-  const url=i=>`/api/visual/frame/${'a'.repeat(64)}/76561198387492117/r1-t100-200/frame-000${i}.jpg`;
-  const data={player_id:'76561198387492117',moments:[{id:'fight1',kind:'combat',round:1,title:'Aim preparation',text:'Set the crosshair before contact.',frames:[0,1].map(i=>({url:url(i),tick:100+i,label:'Before',status:'measured',annotations:[{kind:'arrow',start:[.5,.7],end:[.5,.4]}]}))}]};
+  const url=i=>`/api/visual/frame/${'a'.repeat(64)}/76561198000000001/r1-t100-200/frame-000${i}.jpg`;
+  const data={player_id:'76561198000000001',moments:[{id:'fight1',kind:'combat',round:1,title:'Aim preparation',text:'Set the crosshair before contact.',frames:[0,1].map(i=>({url:url(i),tick:100+i,label:'Before',status:'measured',annotations:[{kind:'arrow',start:[.5,.7],end:[.5,.4]}]}))}]};
   const host=dom();ui.render(data,host);
   const card=all(host,'article')[0];assert.ok(card.children.some(e=>e.className==='moment-takeaway'&&e.textContent==='Set the crosshair before contact.'));
   assert.equal(all(card,'details')[0].open,false);

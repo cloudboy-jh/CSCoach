@@ -4,7 +4,7 @@ This is a single-player, Windows-local watcher for Valve matchmaking. It polls e
 
 ## Setup and start
 
-Run `setup-and-start.ps1 -Setup` interactively in PowerShell. Subsequent runs omit `-Setup`. Use the dedicated bot Steam login, the tracked main account's Game Authentication Code, a Steam Web API key, and a recent match share code. The current recipient is 76561198387492117. Both Steam accounts must have accepted the friendship; the bot needs access to CS2 for the coordinator connection.
+Run `setup-and-start.ps1 -Setup` interactively in PowerShell. Subsequent runs omit `-Setup`. Setup asks for the dedicated bot Steam login, the main account's SteamID64 (it receives the review links), that account's Game Authentication Code, a Steam Web API key, and the main account's most recent match sharing code. Both Steam accounts must have accepted the friendship; the bot needs access to CS2 for the coordinator connection.
 
 The setup stores SecureString credentials with Windows DPAPI in `%LOCALAPPDATA%\CS2Narrative\steam-watcher\profile.clixml`, outside the repository and OneDrive. Only this Windows account on this PC can normally decrypt them. The Node process receives them in its environment and removes those environment entries after reading them. Steam Guard is prompted locally; Steam sessions/tokens are not persisted by the library. Do not copy the encrypted profile to another machine expecting it to work.
 

@@ -12,6 +12,8 @@ try {
     if ($Setup -or !(Test-Path -LiteralPath $profileFile)) {
         Write-Host 'Credentials are encrypted for your Windows account in LocalAppData, outside OneDrive.'
         Write-Host 'Use the BOT account below, not your main Steam account.'
+        $recipient = Read-Host 'Main account SteamID64 (17 digits, receives the review links)'
+        if ($recipient -notmatch '^7656119\d{10}$') { throw 'Enter the main account SteamID64, for example from its profile URL.' }
         $botName = Read-Host 'Bot Steam LOGIN name'
         $botPassword = Read-Host 'Bot password' -AsSecureString
         Write-Host 'Main account match access: https://help.steampowered.com/en/wizard/HelpWithGameIssue/?appid=730&issueid=128'
@@ -19,12 +21,11 @@ try {
         Write-Host 'Steam Web API key: https://steamcommunity.com/dev/apikey'
         Write-Host 'Use your own registered key. This is different from the Game Authentication Code.'
         $apiKey = Read-Host 'Steam Web API key' -AsSecureString
-        $seed = Read-Host 'Recent CSGO- match code (Enter uses the code you provided)'
-        if (!$seed) { $seed = 'CSGO-GDFfK-J5bhG-OyXmA-yCzct-uMOcF' }
+        $seed = Read-Host 'Most recent CSGO- match sharing code of the main account'
         if ($seed -cnotmatch '^CSGO(-[A-Za-z0-9]{5}){5}$') { throw 'Invalid match sharing code format.' }
         if (!$botName -or !$botPassword.Length -or !$auth.Length -or !$apiKey.Length) { throw 'All credential fields are required.' }
         $profile = [pscustomobject]@{
-            Recipient = '76561198387492117'; Seed = $seed; BotName = $botName
+            Recipient = $recipient; Seed = $seed; BotName = $botName
             BotPassword = $botPassword; Auth = $auth; ApiKey = $apiKey
         }
         $profile | Export-Clixml -LiteralPath $profileFile
@@ -34,8 +35,7 @@ try {
     $repo = Split-Path -Parent $PSScriptRoot
     $python = Join-Path $repo '.venv\Scripts\python.exe'
     $node = (Get-Command node -ErrorAction SilentlyContinue).Source
-    if (!$node) { $node = Join-Path $env:USERPROFILE '.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe' }
-    if (!(Test-Path -LiteralPath $node)) { throw 'Node.js was not found.' }
+    if (!$node) { throw 'Node.js was not found. Install Node.js and try again.' }
     $running = $false
     try {
         $health = Invoke-RestMethod -Uri 'http://127.0.0.1:8000/openapi.json' -TimeoutSec 3

@@ -35,12 +35,12 @@ const assert=require('node:assert/strict');
     }
     let request;
     await page.route('**/api/visual/jobs',route=>{request=route.request().postDataJSON();return route.fulfill({json:{id:'fixture',status:'complete'}});});
-    await page.evaluate(()=>MomentUI.render({player_id:'76561198387492117',moments:[{id:'capture',round:3,title:'Capture test',text:'A capture candidate.',frames:[],capture:{kind:'combat',round:3}}]},document.getElementById('moments-content'),{onCapture:captureMoment}));
+    await page.evaluate(()=>MomentUI.render({player_id:'76561198000000001',moments:[{id:'capture',round:3,title:'Capture test',text:'A capture candidate.',frames:[],capture:{kind:'combat',round:3}}]},document.getElementById('moments-content'),{onCapture:captureMoment}));
     await page.locator('.feed-replay > summary').click();
     await page.getByRole('button',{name:'Capture and review this round'}).click();
     await page.waitForFunction(()=>document.getElementById('status').textContent.includes('Replay frames ready'));
     assert.deepEqual(request.rounds,[3]);
-    assert.equal(request.player,'76561198387492117'); // Card owner, not a changed selector.
+    assert.equal(request.player,'76561198000000001'); // Card owner, not a changed selector.
     await page.click('#browse-utility');
     await page.waitForSelector('#utility-content:not([hidden])');
     assert.equal(await page.locator('#moments-content').isVisible(),false);

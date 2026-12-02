@@ -1,4 +1,4 @@
-"""Set up and run the development project on Windows, macOS, or Linux."""
+"""Set up and run the development project (Windows x64, Python 3.12: the bundled parser wheel requires it)."""
 from __future__ import annotations
 
 import argparse

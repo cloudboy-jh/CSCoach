@@ -13,7 +13,7 @@ if __name__=='__main__':
     cli=argparse.ArgumentParser()
     cli.add_argument('--demo',required=True)
     cli.add_argument('--match',default='output/practice-validation/match.json')
-    cli.add_argument('--player',default='mustbeinsane2')
+    cli.add_argument('--player',required=True)
     cli.add_argument('--rounds',type=int,nargs='+')
     cli.add_argument('--coach-round',type=int,help='Also make paid coaching/reviewer calls for this round and the overall review')
     args=cli.parse_args()
